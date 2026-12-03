@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-transformer"
+version = "0.1.0"
+description = "Self-improving data transformation engine: a model maps customer data to a target schema once, a locked script runs it afterwards."
+requires-python = ">=3.11"
+dependencies = ["fsspec"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow"]
+zstd = ["zstandard"]
+s3 = ["s3fs"]
+gcs = ["gcsfs"]
+azure = ["adlfs"]
+excel = ["openpyxl", "defusedxml"]
+mcp = ["mcp"]
+all = ["pyarrow", "zstandard", "s3fs", "gcsfs", "adlfs", "mcp", "openpyxl", "defusedxml"]
+dev = ["moto[server]", "gcp-storage-emulator"]
+
+[tool.setuptools]
+packages = ["transformer"]
+
+[tool.setuptools.package-data]
+transformer = ["web/*"]

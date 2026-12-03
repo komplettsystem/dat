@@ -1,0 +1,235 @@
+{
+  "name": "ga4_event_name",
+  "kind": "closed",
+  "description": "Event names of the Google Analytics 4 recommended events (gtag.js / Firebase reference) and the Measurement Protocol events page. Custom event names are also allowed by Google Analytics and are not listed here.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/analytics/devguides/collection/ga4/reference/events",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The list is every event that has its own section on the two events pages. Automatically collected events (page_view, session_start, first_visit ...) are not listed on those pages and are left out; page_view in particular is not a recommended event there.",
+    "ad_impression, campaign_details, in_app_purchase and screen_view appear only on the Measurement Protocol events page; level_end and level_start only on the gtag.js recommended events page. The Measurement Protocol reference says ad_impression, in_app_purchase and screen_view are allowed only for App streams.",
+    "All spellings other than the canonical names are customer-spelling guesses, not taken from the documentation."
+  ],
+  "values": {
+    "ad_impression": [
+      "ad impression",
+      "ad impressions"
+    ],
+    "add_payment_info": [
+      "add payment info",
+      "payment info added",
+      "zahlungsinformationen hinzugefügt",
+      "zahlungsinfo hinzugefügt",
+      "ajout des informations de paiement"
+    ],
+    "add_shipping_info": [
+      "add shipping info",
+      "shipping info added",
+      "versandinformationen hinzugefügt",
+      "ajout des informations de livraison"
+    ],
+    "add_to_cart": [
+      "atc",
+      "add to cart",
+      "added to cart",
+      "cart add",
+      "in den warenkorb",
+      "zum warenkorb hinzugefügt",
+      "ajout au panier",
+      "ajouter au panier"
+    ],
+    "add_to_wishlist": [
+      "add to wishlist",
+      "add to wish list",
+      "added to wishlist",
+      "zur wunschliste hinzugefügt",
+      "ajout à la liste de souhaits"
+    ],
+    "begin_checkout": [
+      "begin checkout",
+      "start checkout",
+      "checkout start",
+      "checkout started",
+      "initiate checkout",
+      "checkout begonnen",
+      "début de la commande"
+    ],
+    "campaign_details": [
+      "campaign details"
+    ],
+    "close_convert_lead": [
+      "close convert lead",
+      "lead converted",
+      "lead won"
+    ],
+    "close_unconvert_lead": [
+      "close unconvert lead",
+      "lead unconverted",
+      "lead lost"
+    ],
+    "disqualify_lead": [
+      "disqualify lead",
+      "lead disqualified"
+    ],
+    "earn_virtual_currency": [
+      "earn virtual currency"
+    ],
+    "generate_lead": [
+      "lead",
+      "new lead",
+      "generate lead",
+      "lead generated",
+      "lead generation"
+    ],
+    "in_app_purchase": [
+      "in app purchase",
+      "iap"
+    ],
+    "join_group": [
+      "join group"
+    ],
+    "level_end": [
+      "level end"
+    ],
+    "level_start": [
+      "level start"
+    ],
+    "level_up": [
+      "level up"
+    ],
+    "login": [
+      "log in",
+      "sign in",
+      "signin",
+      "anmeldung",
+      "einloggen",
+      "connexion"
+    ],
+    "post_score": [
+      "post score"
+    ],
+    "purchase": [
+      "buy",
+      "order",
+      "checkout complete",
+      "checkout completed",
+      "bestellung",
+      "kauf",
+      "achat",
+      "commande",
+      "ecommerce purchase",
+      "transaction"
+    ],
+    "qualify_lead": [
+      "qualify lead",
+      "lead qualified"
+    ],
+    "refund": [
+      "refunds",
+      "rückerstattung",
+      "erstattung",
+      "remboursement"
+    ],
+    "remove_from_cart": [
+      "remove from cart",
+      "removed from cart",
+      "cart remove",
+      "aus dem warenkorb entfernt",
+      "retrait du panier"
+    ],
+    "screen_view": [
+      "screen view",
+      "screenview"
+    ],
+    "search": [
+      "site search",
+      "suche",
+      "recherche"
+    ],
+    "select_content": [
+      "select content",
+      "content click"
+    ],
+    "select_item": [
+      "select item",
+      "item click",
+      "product click",
+      "produkt ausgewählt"
+    ],
+    "select_promotion": [
+      "select promotion",
+      "promotion click",
+      "promo click"
+    ],
+    "share": [
+      "shared",
+      "teilen",
+      "partager"
+    ],
+    "sign_up": [
+      "sign up",
+      "signup",
+      "register",
+      "registration",
+      "registrierung",
+      "inscription"
+    ],
+    "spend_virtual_currency": [
+      "spend virtual currency"
+    ],
+    "tutorial_begin": [
+      "tutorial begin",
+      "tutorial start",
+      "tutorial started"
+    ],
+    "tutorial_complete": [
+      "tutorial complete",
+      "tutorial completed"
+    ],
+    "unlock_achievement": [
+      "unlock achievement",
+      "achievement unlocked"
+    ],
+    "view_cart": [
+      "view cart",
+      "cart view",
+      "warenkorb ansehen",
+      "voir le panier"
+    ],
+    "view_item": [
+      "view item",
+      "view product",
+      "product view",
+      "product detail",
+      "produkt ansehen",
+      "voir le produit"
+    ],
+    "view_item_list": [
+      "view item list",
+      "product list view",
+      "category view",
+      "listing view",
+      "kategorie ansehen"
+    ],
+    "view_promotion": [
+      "view promotion",
+      "promotion view",
+      "promo view"
+    ],
+    "view_search_results": [
+      "view search results",
+      "search results",
+      "search results viewed"
+    ],
+    "working_lead": [
+      "working lead"
+    ]
+  }
+}

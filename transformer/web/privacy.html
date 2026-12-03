@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  {{draft}}
+  <h1>Privacy</h1>
+  <p class="hint">What this service stores, why, who receives it, for how long, and what you can do. Last updated 1 December 2026.</p>
+
+  <h2>Who is responsible</h2>
+  <p>{{name}} is responsible for the data on this site. Address and email are on the <a href="/imprint">imprint</a>.</p>
+
+  <h2>If you only open a page</h2>
+  <p>The service's own program keeps no log of requests. The web server in front of it may keep network addresses in its own logs for a short time. The pages set no cookies, use no analytics, advertising or tracking, and load nothing from another site.</p>
+  {{request_section}}
+  <h2>If you have an invitation and use the service</h2>
+  <p>An account is a customer name, the plan it is on and an access token. The service keeps the following, until the account is closed unless a line says otherwise:</p>
+  <ul>
+    <li><strong>The token</strong> as a one-way hash only (the token itself is shown once and not kept), with a label, its scope, when it was made, last used and revoked.</li>
+    <li><strong>Your jobs and layouts</strong>: a job's name, the target layout it uses, the names of the files it reads, its schedule if any, and any target layout you wrote yourself (field names, types, allowed values and descriptions). They hold no rows and are kept until you delete them.</li>
+    <li><strong>A record of each run</strong>: the time, the job, how it went, the number of rows, and the model cost. It is used for the limits of your plan.</li>
+    <li><strong>The rules for each file structure</strong> the service has learned for your job: the names of your columns, how they map to the target layout, and a profile of the result (the share of rows that have each value, and the names of categories), not the rows themselves. They are kept as long as the job exists, because they are what lets later files run without a model.</li>
+    <li><strong>Your confirmation</strong> of the notice about the language model that you see before you get your token: the version of the notice and the time you confirmed it.</li>
+    <li><strong>Problem reports</strong> you send: the field, your note, and an example row. The example is erased after the holding time below.</li>
+  </ul>
+  <p>The legal basis is the contract you enter by using the service (Article 6(1)(b) of the GDPR).</p>
+
+  <h2>The files you send</h2>
+  <p>Uploaded files, result files, and the details of a review (for example values that failed a check) are deleted after {{retention_days}} day(s). A plan may set a different time, shown on the usage line of the upload page. Results that are written to your own storage, if your job does that, stay there until you delete them.</p>
+  <p>You decide what is in your files and why it is processed; the service processes it on your behalf. If they hold personal data about other people (leads, customers, employees), you need a data processing agreement with the operator before you send them. Ask by email first.</p>
+
+  <h2>What goes to a model</h2>
+  <p>When a file with a new structure arrives, the column names and up to 8 example values for each column go to a language model, so that it can propose the rules, then up to 15 values of each field of the result so that it can check them, and, to find more values in free text (enrichment, on unless switched off), about 25 whole rows. The description of the target layout (field names and descriptions, including those you wrote yourself) goes along, and the text of any problem report you make. This happens again if the result needs repair. Values the service recognises as personal are replaced by their shape before that: email addresses, IBANs, phone numbers with an international prefix, columns named like personal data, and columns you name yourself. It cannot recognise everything, for example names written inside free text. A later file with the same structure runs without any model. The model is reached through {{model_route}}; its own terms apply to what it receives.</p>
+
+  <h2>Who receives data</h2>
+  <p>The host of this service, {{hosting}}, which stores the data on its servers; and the model provider named above, for the samples described there. Nobody else. Data is not sold.{{backup_recipient}}</p>
+
+  <h2>Your browser</h2>
+  <p>The upload page keeps your token in the session storage of the browser tab until you close the tab, and the result format you chose in the browser's local storage. The invitation page puts your token into the same session storage when you press the button that opens the upload page. This is needed for the pages to work as you asked, and it is never sent anywhere except to this service. The other pages store nothing.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask for access to your data, correction, deletion, restriction and a copy in a portable form, and you can object to processing that rests on a legitimate interest. Write to {{email_link}}. You can also complain to a data protection authority, for example where you live or work. Backups can still hold deleted data for a short time until they expire: {{backup_days}} days for the operator's own nightly backup, if there is one, and the host's own backups on their own schedule.</p>
+
+  <p><a href="/">Back to the start page</a></p>
+</main>
+<footer class="hint"><a href="/imprint">Imprint</a> · <a href="/privacy">Privacy</a></footer>
+</body>
+</html>

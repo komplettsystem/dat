@@ -1,0 +1,115 @@
+{
+ "name": "lead_product_type",
+ "kind": "closed",
+ "description": "Financial and insurance products a lead can ask for. Own list, no external standard.",
+ "sources": [],
+ "unverified": [
+  "Own definition: the values and the spellings are not taken from any specification."
+ ],
+ "values": {
+  "car_insurance": [
+   "car",
+   "auto",
+   "kfz",
+   "car insurance",
+   "autoversicherung",
+   "kfz-versicherung",
+   "assurance auto",
+   "assicurazione auto",
+   "seguro de coche"
+  ],
+  "health_insurance": [
+   "health",
+   "gesundheit",
+   "krankenversicherung",
+   "private health insurance",
+   "assurance santé",
+   "assicurazione sanitaria",
+   "seguro de salud"
+  ],
+  "life_insurance": [
+   "life",
+   "leben",
+   "lebensversicherung",
+   "assurance vie",
+   "assicurazione vita",
+   "seguro de vida"
+  ],
+  "home_insurance": [
+   "home",
+   "haus",
+   "hausrat",
+   "wohngebäude",
+   "hausratversicherung",
+   "assurance habitation",
+   "assicurazione casa",
+   "seguro de hogar"
+  ],
+  "liability_insurance": [
+   "liability",
+   "haftpflicht",
+   "haftpflichtversicherung",
+   "responsabilité civile",
+   "responsabilità civile"
+  ],
+  "legal_insurance": [
+   "legal",
+   "rechtsschutz",
+   "rechtsschutzversicherung",
+   "protection juridique",
+   "tutela legale"
+  ],
+  "travel_insurance": [
+   "travel",
+   "reise",
+   "reiseversicherung",
+   "assurance voyage",
+   "assicurazione viaggio"
+  ],
+  "pet_insurance": [
+   "pet",
+   "tier",
+   "tierversicherung",
+   "haustier",
+   "assurance animaux"
+  ],
+  "personal_loan": [
+   "loan",
+   "kredit",
+   "ratenkredit",
+   "personal loan",
+   "prêt personnel",
+   "prestito personale"
+  ],
+  "credit_card": [
+   "credit card",
+   "kreditkarte",
+   "carte de crédit",
+   "carta di credito"
+  ],
+  "mortgage": [
+   "mortgage",
+   "baufinanzierung",
+   "hypothek",
+   "immobilienkredit",
+   "prêt immobilier",
+   "mutuo"
+  ],
+  "savings": [
+   "savings",
+   "sparen",
+   "tagesgeld",
+   "festgeld",
+   "compte épargne",
+   "risparmio"
+  ],
+  "pension": [
+   "pension",
+   "retirement",
+   "rente",
+   "altersvorsorge",
+   "retraite",
+   "pensione"
+  ]
+ }
+}

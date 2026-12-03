@@ -1,0 +1,111 @@
+{
+  "name": "google_size_system",
+  "kind": "closed",
+  "description": "Values of the size_system attribute (country of the size system). Up to 2 values per product.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The page's line 'if you don't submit the attribute, the default value is regular' under size_system looks like a copy of the size_type line and was not carried over.",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "US": [
+      "usa",
+      "united states",
+      "us size",
+      "american",
+      "amerikanisch",
+      "états-unis",
+      "etats-unis",
+      "stati uniti",
+      "estados unidos"
+    ],
+    "UK": [
+      "gb",
+      "great britain",
+      "united kingdom",
+      "british",
+      "england",
+      "vereinigtes königreich",
+      "vereinigtes koenigreich",
+      "royaume-uni",
+      "regno unito",
+      "reino unido"
+    ],
+    "EU": [
+      "eur",
+      "european",
+      "europe",
+      "europa",
+      "europäisch",
+      "europaeisch",
+      "européen",
+      "europeo"
+    ],
+    "DE": [
+      "germany",
+      "german",
+      "deutschland",
+      "deutsch",
+      "allemagne",
+      "germania",
+      "alemania"
+    ],
+    "FR": [
+      "france",
+      "french",
+      "frankreich",
+      "francais",
+      "français",
+      "francia"
+    ],
+    "JP": [
+      "japan",
+      "japanese",
+      "japon",
+      "giappone",
+      "japón"
+    ],
+    "CN": [
+      "china",
+      "chinese",
+      "chine",
+      "cina"
+    ],
+    "IT": [
+      "italy",
+      "italian",
+      "italia",
+      "italien",
+      "italie"
+    ],
+    "BR": [
+      "brazil",
+      "brasil",
+      "brazilian",
+      "brasilien",
+      "brésil",
+      "bresil",
+      "brasile"
+    ],
+    "MEX": [
+      "mx",
+      "mexico",
+      "méxico",
+      "mexiko",
+      "mexique",
+      "messico"
+    ],
+    "AU": [
+      "australia",
+      "australian",
+      "australien",
+      "australie",
+      "australia"
+    ]
+  }
+}

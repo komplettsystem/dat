@@ -1,0 +1,68 @@
+{
+  "name": "meta_home_availability",
+  "kind": "closed",
+  "description": "Values of the home listing field availability (for commerce only for_rent is supported).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "for_sale": [
+      "for sale",
+      "sale",
+      "zu verkaufen",
+      "à vendre",
+      "a vendre",
+      "in vendita",
+      "en venta"
+    ],
+    "for_rent": [
+      "for rent",
+      "rent",
+      "to rent",
+      "zu vermieten",
+      "à louer",
+      "a louer",
+      "in affitto",
+      "en alquiler"
+    ],
+    "sale_pending": [
+      "sale pending",
+      "pending",
+      "sale-pending",
+      "verkauf ausstehend",
+      "vente en cours",
+      "vendita in corso",
+      "venta pendiente"
+    ],
+    "recently_sold": [
+      "recently sold",
+      "sold",
+      "verkauft",
+      "vendu",
+      "venduto",
+      "vendido"
+    ],
+    "off_market": [
+      "off market",
+      "not available",
+      "nicht verfügbar",
+      "hors marché",
+      "hors marche",
+      "fuori mercato",
+      "fuera del mercado"
+    ],
+    "available_soon": [
+      "available soon",
+      "coming soon",
+      "bald verfügbar",
+      "bientôt disponible",
+      "bientot disponible",
+      "presto disponibile",
+      "próximamente"
+    ]
+  }
+}

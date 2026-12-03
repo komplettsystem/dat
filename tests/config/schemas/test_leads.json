@@ -1,0 +1,12 @@
+{
+  "schema": "test_leads", "vertical": "leads", "kind": "leads", "family": "own",
+  "description": "Lead generation for insurance products, tests.",
+  "fields": {
+    "lead_id": {"type": "string", "required": true, "description": "Unique lead id."},
+    "email": {"type": "string", "required": true, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "description": "Contact email address."},
+    "product_type": {"type": "enum", "values": ["car", "health", "life", "home"], "required": true, "description": "Insurance product asked for."},
+    "requested_at": {"type": "datetime", "required": true, "description": "When the lead was created, ISO 8601."},
+    "country": {"type": "string", "required": false, "pattern": "^[A-Z]{2}$", "description": "ISO 3166 alpha-2 country code."},
+    "consent": {"type": "boolean", "required": true, "description": "Did the person consent to be contacted."}
+  }
+}

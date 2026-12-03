@@ -1,0 +1,251 @@
+{
+  "schema": "google_hotel",
+  "vertical": "hotel",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Hotel Ads hotel list (property data) feed: one listing per hotel, no prices. Flat field names are the XML elements joined with dots.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/hotels/hotel-prices/xml-reference/hotel-list-feed",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Scope: this schema covers only the hotel list (property data) feed. The price/availability feeds (ARI pages under the same XML reference, such as Transaction, OTA_HotelRateAmountNotifRQ) were not fetched. The Google Ads dynamic remarketing hotels and rentals feed (Property ID, Property name, ...) was also read but is a separate feed and not part of this schema.",
+    "Vacation-rental-only attributes (the vr-attributes page) and the <review> element were not read; only the markers on the hotel list page that they are Vacation Rentals only are recorded.",
+    "The contents of the Lodging proto behind content.client_attr.lodging were not fetched.",
+    "Google's two-letter language and country code lists (pages linked from the reference) were not fetched; iso_language and iso_country are assumed to match them.",
+    "Flat field names are this project's mapping of nested XML (listing/address/component, content/text, image attributes); the XML nesting, element order rules and the xmlns/xsi root attributes are not modelled.",
+    "No maximum lengths are stated on the page, so none are set. The deprecated custom_[0-4] attributes were left out.",
+    "The listing requirements (physical presence, fixed walls and plumbing, minimum stay of at most 7 days, cruises/apartments/campsites/RV parks ineligible) are rules about the property, not feed fields, and are not encoded."
+  ],
+  "fields": {
+    "language": {
+      "type": "string",
+      "required": true,
+      "description": "The language in which your feed is written. Set the value of this element to a two-letter language code. For example, en for English.",
+      "vocabulary": "iso_language",
+      "note": "Element <listings>/<language>; one value for the whole file. Google's own language code list was not fetched."
+    },
+    "datum": {
+      "type": "enum",
+      "required": false,
+      "description": "The geodetic datum or reference model for the latitude/longitude coordinates provided in the feed. If no datum value is provided, the default value is WGS84. The Tokyo datum is only applicable to addresses in Japan.",
+      "values": [
+        "WGS84",
+        "wgs84",
+        "TOKYO",
+        "tokyo"
+      ],
+      "note": "Element <listings>/<datum>; one value for the whole file"
+    },
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "A unique identifier for the hotel. This value must be unique to your site for all time. Don't re-use IDs."
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "The name of the hotel."
+    },
+    "address.addr1": {
+      "type": "string",
+      "required": true,
+      "description": "The primary street address of the hotel.",
+      "note": "At a minimum, you must provide the street address, city, state or region, and postal code. A free-form address string is allowed but not recommended; P.O. boxes or other mailing-only addresses are not full physical addresses."
+    },
+    "address.addr2": {
+      "type": "string",
+      "required": false,
+      "description": "The secondary street address, if necessary."
+    },
+    "address.addr3": {
+      "type": "string",
+      "required": false,
+      "description": "A third portion of the street address, if necessary."
+    },
+    "address.city": {
+      "type": "string",
+      "required": true,
+      "description": "The name of the hotel's city."
+    },
+    "address.province": {
+      "type": "string",
+      "required": true,
+      "description": "The name of the hotel's state, region, or province."
+    },
+    "address.postal_code": {
+      "type": "string",
+      "required": true,
+      "description": "The hotel's postal code."
+    },
+    "country": {
+      "type": "string",
+      "required": true,
+      "description": "The country that this listing is located in. The value must be a two-letter country code. For example, United States is \"US\" and Canada is \"CA\".",
+      "vocabulary": "iso_country",
+      "note": "Google's own country code list was not fetched."
+    },
+    "latitude": {
+      "type": "number",
+      "required": false,
+      "description": "The latitude that corresponds to the location of the listing. For example: 37.423738",
+      "required_when": "Either a phone number or latitude/longitude is required. We recommend that you define both."
+    },
+    "longitude": {
+      "type": "number",
+      "required": false,
+      "description": "The longitude that corresponds to the location of the listing. For example: -122.090101",
+      "required_when": "Either a phone number or latitude/longitude is required. We recommend that you define both."
+    },
+    "location_precision": {
+      "type": "integer",
+      "required": false,
+      "description": "Precision of the location of the property sent in meters when the property latitude and longitude is obfuscated. Zero (0) means there is no obfuscation and that it is the exact location.",
+      "note": "Applies to Vacation Rentals only"
+    },
+    "phone": {
+      "type": "string",
+      "required": false,
+      "description": "One or more contact numbers for the hotel. If the listing is a business branch, provide the phone number specific to the branch location. At a minimum, you should provide a main type.",
+      "required_when": "Either a phone number or latitude/longitude is required. We recommend that you define both.",
+      "repeated": true
+    },
+    "phone.type": {
+      "type": "enum",
+      "required": false,
+      "description": "The type attribute of the phone element: fax, main (main voice), mobile, tdd (Telecommunications Device for the Deaf) or tollfree.",
+      "values": [
+        "fax",
+        "main",
+        "mobile",
+        "tdd",
+        "tollfree"
+      ],
+      "note": "One type per phone number; at a minimum provide a main number"
+    },
+    "category": {
+      "type": "string",
+      "required": false,
+      "description": "The type of property, such as a hotel. Partners may use whatever internal categories they have to describe their property, such as \"business hotels,\" \"resorts,\" \"motels,\" and similar."
+    },
+    "content.text.body": {
+      "type": "string",
+      "required": false,
+      "description": "The body of the description (required if a text description is sent).",
+      "note": "Element <content>/<text type=\"description\">. Children must appear in the order link, title, author, body, date."
+    },
+    "content.text.link": {
+      "type": "url",
+      "required": false,
+      "description": "A link to the description. Include the \"http://\" or \"https://\" in this element (optional)."
+    },
+    "content.text.title": {
+      "type": "string",
+      "required": false,
+      "description": "The title for the description (optional)."
+    },
+    "content.text.author": {
+      "type": "string",
+      "required": false,
+      "description": "The author of the description (optional)."
+    },
+    "content.text.date": {
+      "type": "date",
+      "required": false,
+      "description": "The date of the description (optional).",
+      "note": "Written in the feed as <date month=\"MM\" day=\"DD\" year=\"YYYY\"/>"
+    },
+    "content.website": {
+      "type": "url",
+      "required": false,
+      "description": "The primary website for the hotel. If present, it must be positioned before the first client_attr element.",
+      "note": "Element <attributes>/<website>"
+    },
+    "content.client_attr.alternate_hotel_id": {
+      "type": "string",
+      "required": false,
+      "description": "An alternate identifier for your property. Having separate IDs is useful if you might need one property identifier for your feed information and another property identifier for your booking engine."
+    },
+    "content.client_attr.hotel_brand": {
+      "type": "string",
+      "required": false,
+      "description": "The brand to which this hotel belongs. For example, \"Marriott\" or \"Hilton\". This is not displayed to users but can be used for grouping hotels.",
+      "pattern": "^[A-Za-z0-9\\-_.~ ]*$",
+      "note": "Follow RFC 3986: allowed characters A-Z a-z 0-9 - _ . ~ (space); restricted characters : / ? # [ ] @ ! $ & ' ( ) * + , ; = %"
+    },
+    "content.client_attr.lodging": {
+      "type": "string",
+      "required": false,
+      "description": "Encoded representation of all fields available in the Lodging proto.",
+      "note": "Base64-encoded string of the encoded Lodging proto"
+    },
+    "content.client_attr.rating": {
+      "type": "number",
+      "required": false,
+      "description": "A floating point number representing the aggregate property rating.",
+      "note": "Typically from 0-5, 0-10, or 0-100, but any range that represents your rating system. The default rating_scale is 0-10 if unspecified."
+    },
+    "content.client_attr.num_reviews": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of reviews of the listing. Any non-negative integer.",
+      "note": "Should only be sent for Vacation Rental feeds"
+    },
+    "image.url": {
+      "type": "url",
+      "required": false,
+      "description": "The URL of the full-sized image. Use the url attribute to specify the image to use on that page.",
+      "required_when": "Required for every image element that is sent",
+      "repeated": true,
+      "note": "Element <image>, a repeated tag. Only partners configured for showing their images to end users can have images listed on Google surfaces. Recommended aspect ratio 4:3."
+    },
+    "image.type": {
+      "type": "enum",
+      "required": false,
+      "description": "An image must be one of: \"ad\" if the image is an advertisement, \"menu\" if the image is a restaurant menu, \"photo\" if the image is a photo of the business.",
+      "values": [
+        "ad",
+        "menu",
+        "photo"
+      ],
+      "required_when": "Required for every image element that is sent"
+    },
+    "image.width": {
+      "type": "integer",
+      "required": false,
+      "description": "Width of the image, in pixels (greater than 720 pixels is recommended). A non-negative integer.",
+      "required_when": "Required for every image element that is sent"
+    },
+    "image.height": {
+      "type": "integer",
+      "required": false,
+      "description": "Height of the image, in pixels (greater than 720 pixels is recommended). A non-negative integer.",
+      "required_when": "Required for every image element that is sent"
+    },
+    "image.link": {
+      "type": "url",
+      "required": false,
+      "description": "The valid and up-to-date URL of the page on your site that the relevant image is on. It doesn't contain the URL for the image itself.",
+      "note": "Requested, but required for local photo listings"
+    },
+    "image.title": {
+      "type": "string",
+      "required": false,
+      "description": "The title of the image (requested)."
+    },
+    "image.author": {
+      "type": "string",
+      "required": false,
+      "description": "The name of the author of the content, a username or \"Firstname Lastname\" (not required)."
+    },
+    "image.date": {
+      "type": "date",
+      "required": false,
+      "description": "The date that the content item was created. You must enter a year, month, and day.",
+      "required_when": "Required for every image element that is sent",
+      "note": "Written in the feed as <date month=\"6\" day=\"7\" year=\"2023\"/>"
+    }
+  }
+}

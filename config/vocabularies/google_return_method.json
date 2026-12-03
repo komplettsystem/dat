@@ -1,0 +1,55 @@
+{
+  "name": "google_return_method",
+  "kind": "closed",
+  "description": "Values of the method sub-attribute of return.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "BY_MAIL": [
+      "by mail",
+      "mail",
+      "post",
+      "by post",
+      "per post",
+      "par courrier",
+      "per posta",
+      "por correo"
+    ],
+    "IN_STORE": [
+      "in store",
+      "in-store",
+      "store",
+      "im geschäft",
+      "im geschaeft",
+      "en magasin",
+      "in negozio",
+      "en tienda"
+    ],
+    "AT_A_KIOSK": [
+      "at a kiosk",
+      "kiosk",
+      "kiosque",
+      "chiosco",
+      "quiosco"
+    ],
+    "DROP_OFF_LOCATION": [
+      "drop off location",
+      "drop-off location",
+      "drop off",
+      "dropoff",
+      "drop-off",
+      "abgabestelle",
+      "point de dépôt",
+      "point de depot",
+      "punto di consegna",
+      "punto de entrega"
+    ]
+  }
+}

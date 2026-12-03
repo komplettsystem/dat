@@ -1,0 +1,46 @@
+{
+  "name": "google_vehicle_condition",
+  "kind": "closed",
+  "description": "Values of the vehicle ads condition attribute (new or used; no refurbished).",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/6324469",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The data source specification writes the values as `New` and `Used` (capitalised); the retail condition values are lower case. Lower case is used to match google_condition; whether Google reads the values case-insensitively is not stated on the fetched pages. The condition attribute page (answer 6324469) was not fetched.",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "new": [
+      "brand new",
+      "neu",
+      "neuwagen",
+      "neuf",
+      "neuve",
+      "nouveau",
+      "nuovo",
+      "nuevo"
+    ],
+    "used": [
+      "second hand",
+      "secondhand",
+      "second-hand",
+      "pre-owned",
+      "preowned",
+      "pre owned",
+      "gebraucht",
+      "gebrauchtwagen",
+      "occasion",
+      "d'occasion",
+      "usato",
+      "usado",
+      "de segunda mano"
+    ]
+  }
+}

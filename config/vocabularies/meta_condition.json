@@ -1,0 +1,94 @@
+{
+  "name": "meta_condition",
+  "kind": "closed",
+  "description": "Ingestion values of the retail catalog field condition.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://www.facebook.com/business/help/120325381656392",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The Business Help Center page lists only new, refurbished and used; the extra values come from the developer fields page."
+  ],
+  "values": {
+    "new": [
+      "brand new",
+      "neu",
+      "neuf",
+      "nuovo",
+      "nuevo",
+      "nagelneu"
+    ],
+    "refurbished": [
+      "refurb",
+      "renewed",
+      "reconditioned",
+      "generalüberholt",
+      "generalueberholt",
+      "aufgearbeitet",
+      "reconditionné",
+      "reconditionne",
+      "ricondizionato",
+      "rigenerato",
+      "reacondicionado"
+    ],
+    "used": [
+      "second hand",
+      "secondhand",
+      "pre-owned",
+      "preowned",
+      "gebraucht",
+      "occasion",
+      "d'occasion",
+      "usato",
+      "usado",
+      "segunda mano",
+      "di seconda mano"
+    ],
+    "used_like_new": [
+      "used like new",
+      "used - like new",
+      "like new",
+      "wie neu",
+      "comme neuf",
+      "come nuovo",
+      "como nuevo"
+    ],
+    "used_good": [
+      "used good",
+      "used - good",
+      "gut erhalten",
+      "bon état",
+      "bon etat",
+      "buono stato",
+      "buen estado"
+    ],
+    "used_fair": [
+      "used fair",
+      "used - fair",
+      "fair",
+      "acceptable",
+      "akzeptabel",
+      "état correct",
+      "etat correct",
+      "discreto stato",
+      "estado aceptable"
+    ],
+    "cpo": [
+      "certified pre-owned",
+      "certified preowned",
+      "certified pre owned",
+      "certified used"
+    ],
+    "open_box_new": [
+      "open box",
+      "open-box",
+      "open box new"
+    ]
+  }
+}

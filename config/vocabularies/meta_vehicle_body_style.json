@@ -1,0 +1,95 @@
+{
+  "name": "meta_vehicle_body_style",
+  "kind": "closed",
+  "description": "Values of the vehicle field body_style for automotive inventory ads (case-insensitive in the spec).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The automotive model ads (vehicle offers) feed on the same page has a different body_style list and is not modelled here."
+  ],
+  "values": {
+    "CONVERTIBLE": [
+      "cabrio",
+      "cabriolet",
+      "descapotable"
+    ],
+    "COUPE": [
+      "coupé"
+    ],
+    "HATCHBACK": [
+      "hatch",
+      "steilheck",
+      "5 door hatchback"
+    ],
+    "MINIVAN": [
+      "mini van",
+      "mini-van",
+      "monospace",
+      "mpv"
+    ],
+    "TRUCK": [
+      "pickup",
+      "pick-up",
+      "pick up",
+      "pickup truck",
+      "lkw",
+      "camion",
+      "camioneta"
+    ],
+    "SUV": [
+      "sport utility vehicle",
+      "geländewagen",
+      "gelaendewagen"
+    ],
+    "SEDAN": [
+      "saloon",
+      "limousine",
+      "berline",
+      "berlina",
+      "stufenheck",
+      "sedán"
+    ],
+    "VAN": [
+      "transporter",
+      "kastenwagen",
+      "lieferwagen",
+      "fourgon",
+      "furgone",
+      "furgoneta"
+    ],
+    "WAGON": [
+      "estate",
+      "station wagon",
+      "stationwagon",
+      "kombi",
+      "break",
+      "familiare",
+      "giardinetta"
+    ],
+    "CROSSOVER": [
+      "cuv",
+      "crossover suv"
+    ],
+    "SMALL_CAR": [
+      "small car",
+      "small-car",
+      "kleinwagen",
+      "citadine",
+      "city car",
+      "citycar",
+      "utilitaria"
+    ],
+    "OTHER": [
+      "sonstige",
+      "sonstiges",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

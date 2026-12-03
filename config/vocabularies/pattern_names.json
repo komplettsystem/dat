@@ -1,0 +1,65 @@
+{
+ "name": "pattern_names",
+ "kind": "closed",
+ "description": "Common patterns, for finding a pattern in free text.",
+ "sources": [],
+ "unverified": [
+  "Own definition: values and spellings are not taken from any specification. Used to find values in free text."
+ ],
+ "values": {
+  "solid": [
+   "plain",
+   "uni",
+   "einfarbig",
+   "unie",
+   "tinta unita",
+   "liso"
+  ],
+  "striped": [
+   "stripes",
+   "stripe",
+   "gestreift",
+   "rayé",
+   "a righe",
+   "rayas"
+  ],
+  "checked": [
+   "plaid",
+   "check",
+   "tartan",
+   "kariert",
+   "carreaux",
+   "a quadri",
+   "cuadros"
+  ],
+  "floral": [
+   "flowers",
+   "geblümt",
+   "blumenmuster",
+   "fleuri",
+   "a fiori"
+  ],
+  "polka dot": [
+   "dotted",
+   "gepunktet",
+   "à pois",
+   "a pois",
+   "lunares"
+  ],
+  "paisley": [],
+  "camouflage": [
+   "camo",
+   "tarnmuster"
+  ],
+  "animal print": [
+   "leopard",
+   "zebra",
+   "leo print"
+  ],
+  "geometric": [
+   "geometrisch",
+   "géométrique",
+   "geometrico"
+  ]
+ }
+}

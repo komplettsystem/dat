@@ -1,0 +1,25 @@
+{
+  "name": "meta_dealer_communication_channel",
+  "kind": "closed",
+  "description": "Values of the dealership field dealer_communication_channel.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "CHAT": [
+      "messenger",
+      "messaging",
+      "message"
+    ],
+    "LEAD_FORM": [
+      "lead form",
+      "leadform",
+      "form",
+      "formular"
+    ]
+  }
+}

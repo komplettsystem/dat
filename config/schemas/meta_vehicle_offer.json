@@ -1,0 +1,239 @@
+{
+  "schema": "meta_vehicle_offer",
+  "vertical": "vehicle",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta automotive model ads feed (vehicle models and offers): one row per offer or model, as opposed to the vehicle inventory feed.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/guides/aoa.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/guides/catalog.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Automotive inventory ads and automotive model ads are two feeds on the same Meta reference page; the guide at auto-ads/guides/catalog.md lists them as 'Inventory Ads' and 'Inventory Offer Ads' with one field table each. No separate automotive inventory spec exists, so no meta_automotive_inventory schema was written.",
+    "The Business Help Center page 'Vehicle offers' was not fetched; everything here comes from the developers.facebook.com .md reference and guide pages (English).",
+    "The spec mixes models and offers in one table. Which rows are models and which are offers is not a field value, so 'required for offers' and 'required for models' are written as required_when, not as required.",
+    "The spec says all enum values are case-insensitive; the canonical spelling is the one in the field table (the pixel parameter list on the guide writes PLUGIN_HYBRID, the feed table PlugIn_Hybrid).",
+    "term_length: the spec's example text repeats text from amount_qualifier (/mo, APR); the meaning (a number in units of term_qualifier) is taken from its first sentence and the 3 years example.",
+    "amount_qualifier is typed as a free string: the spec says valid values can be per month or APR, but its own sample feed uses a month and cash.",
+    "amount_percentage is a string in the spec; the sample feed writes it as 4.9 with amount_qualifier APR, the description as 3.9% APR.",
+    "comscore_market_codes is modelled as json (array of strings); the list of valid Comscore market IDs is on a Help Center page that was not fetched.",
+    "image[n].url and image[n].tag[m] are modelled through image[0].url and image[0].tag[0] as in meta_vehicle; the spec allows images 0 to 20 in sequential order.",
+    "Pixel event parameters on the model ads guide (content_ids, preferred_price_range, market_ids and others) are event data, not feed fields, and are not modelled.",
+    "The product catalog for this feed is created with vertical=vehicle_offers (curl example on the reference page); this is not a field."
+  ],
+  "fields": {
+    "vehicle_offer_id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique ID for the vehicle that advertisers use to identify an offer; the same value is passed as content_id in the pixel."
+    },
+    "make": {
+      "type": "string",
+      "required": true,
+      "description": "Make or brand of the vehicle."
+    },
+    "model": {
+      "type": "string",
+      "required": true,
+      "description": "Model of the vehicle."
+    },
+    "year": {
+      "type": "integer",
+      "required": true,
+      "description": "Year the vehicle was launched, in yyyy format.",
+      "pattern": "^\\d{4}$"
+    },
+    "offer_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of offer: lease, finance or cash.",
+      "vocabulary": "meta_vehicle_offer_offer_type",
+      "required_when": "Required for offers; optional for models."
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Title of the ad/offer."
+    },
+    "offer_description": {
+      "type": "string",
+      "required": true,
+      "description": "Description of the offer."
+    },
+    "url": {
+      "type": "url",
+      "required": true,
+      "description": "Link to the external site where the offer can be viewed."
+    },
+    "offer_disclaimer": {
+      "type": "string",
+      "required": false,
+      "description": "Disclaimer associated with the offer.",
+      "required_when": "Required for offers."
+    },
+    "image[0].url": {
+      "type": "url",
+      "required": true,
+      "description": "URL of the vehicle image used in the ad creative; more images are image[1].url up to image[20].url in sequential order. Carousel ads need square 1:1 images (600x600 px), single-vehicle ads 1.91:1 images (1200x630 px).",
+      "repeated": true
+    },
+    "image[0].tag[0]": {
+      "type": "string",
+      "required": false,
+      "description": "String that represents what is in the image, such as Lease Offer or Financing; several tags per image are allowed (image[n].tag[m]).",
+      "repeated": true
+    },
+    "amount_price": {
+      "type": "money",
+      "required": false,
+      "description": "Amount of the lease or cash offer: the cost, a space and the ISO currency code, for example 329 USD.",
+      "note": "Marked Recommended in the spec."
+    },
+    "amount_percentage": {
+      "type": "string",
+      "required": false,
+      "description": "Percentage value if the offer has one instead of an amount, for example 3.9% APR.",
+      "note": "Marked Recommended for offers."
+    },
+    "amount_qualifier": {
+      "type": "string",
+      "required": false,
+      "description": "Qualifier for the amount or the percentage; the spec names per month and APR.",
+      "note": "Marked Recommended for offers. The sample feed also uses values such as a month and cash."
+    },
+    "term_length": {
+      "type": "integer",
+      "required": false,
+      "description": "Duration for which the offer applies, in units of term_qualifier: 3 with years for a lease of 3 years.",
+      "note": "Marked Recommended for offers."
+    },
+    "term_qualifier": {
+      "type": "enum",
+      "required": false,
+      "description": "Units for the term of the offer: months or years.",
+      "vocabulary": "meta_vehicle_offer_term_qualifier",
+      "note": "Marked Recommended for offers."
+    },
+    "downpayment": {
+      "type": "money",
+      "required": false,
+      "description": "Down payment at the time of purchase or lease: the cost, a space and the ISO currency code, for example 1500 USD.",
+      "note": "Marked Recommended for offers."
+    },
+    "downpayment_qualifier": {
+      "type": "string",
+      "required": false,
+      "description": "Qualifier for the downpayment value, for example due at signing + 1 month payment.",
+      "note": "Marked Recommended for offers."
+    },
+    "trim": {
+      "type": "string",
+      "required": false,
+      "description": "Trim of the vehicle.",
+      "note": "Marked Recommended."
+    },
+    "price": {
+      "type": "money",
+      "required": false,
+      "description": "MSRP of the vehicle with currency: the cost, a space and the ISO currency code.",
+      "required_when": "Required for vehicles (models); optional for offers."
+    },
+    "body_style": {
+      "type": "enum",
+      "required": false,
+      "description": "Body style of the vehicle.",
+      "vocabulary": "meta_vehicle_offer_body_style",
+      "required_when": "Required for models; optional for offers."
+    },
+    "start_date": {
+      "type": "date",
+      "required": false,
+      "description": "Date from which an offer is valid, in yyyy-mm-dd format."
+    },
+    "end_date": {
+      "type": "date",
+      "required": false,
+      "description": "Date after which an offer is no longer valid, in yyyy-mm-dd format."
+    },
+    "market_name": {
+      "type": "string",
+      "required": false,
+      "description": "Name of the market."
+    },
+    "comscore_market_codes": {
+      "type": "json",
+      "required": false,
+      "description": "List of Comscore market codes for geographic targeting of the market, for example ['2079', '2080']. Leave empty for national offers.",
+      "required_when": "Required for regional offers; optional for national offers."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    },
+    "generation": {
+      "type": "string",
+      "required": false,
+      "description": "Generation of the model shown, for example The EndoHatch 5 Series.",
+      "note": "Marked Recommended for models."
+    },
+    "transmission": {
+      "type": "enum",
+      "required": false,
+      "description": "Transmission type of the vehicle.",
+      "vocabulary": "meta_vehicle_offer_transmission",
+      "note": "Marked Recommended for models."
+    },
+    "drivetrain": {
+      "type": "enum",
+      "required": false,
+      "description": "Drivetrain (powertrain) of the vehicle.",
+      "vocabulary": "meta_vehicle_offer_drivetrain",
+      "note": "Marked Recommended for models."
+    },
+    "fuel_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Fuel type of the vehicle.",
+      "vocabulary": "meta_vehicle_offer_fuel_type",
+      "note": "Marked Recommended for models."
+    },
+    "availability": {
+      "type": "enum",
+      "required": false,
+      "description": "Availability of the vehicle: AVAILABLE or NOT_AVAILABLE; NOT_AVAILABLE vehicles are not shown in the ad.",
+      "vocabulary": "meta_vehicle_offer_availability",
+      "note": "Marked Recommended for models."
+    },
+    "exterior_color": {
+      "type": "string",
+      "required": false,
+      "description": "Vehicle exterior color.",
+      "note": "Marked Recommended for models."
+    },
+    "interior_color": {
+      "type": "string",
+      "required": false,
+      "description": "Vehicle interior color.",
+      "note": "Marked Recommended for models."
+    },
+    "interior_upholstery": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of interior upholstery: LEATHER, FABRIC or OTHER.",
+      "vocabulary": "meta_vehicle_offer_interior_upholstery",
+      "note": "Marked Recommended for models."
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Runs on the server from /opt/data-transformer/app/deploy with --env-file /opt/data-transformer/state/.env.
+# Caddy gets and renews the HTTPS certificate by itself. The app's port is reachable only from Caddy, not from outside.
+name: data-transformer   # not "deploy", the folder name
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+services:
+  app:
+    build: { context: .., dockerfile: Dockerfile }
+    restart: unless-stopped
+    env_file: /opt/data-transformer/state/.env      # OPENROUTER_API_KEY, TRANSFORMER_API_TOKEN, TRANSFORMER_PUBLIC_URL
+    environment:
+      TRANSFORMER_TRUSTED_PROXY: "1"                # the only thing in front of the app is Caddy, so X-Forwarded-For can be trusted
+      AWS_EC2_METADATA_DISABLED: "true"
+    volumes:
+      - /opt/data-transformer/state/data:/data
+    expose:
+      - "8000"
+      - "8001"   # the MCP address (/mcp), which Caddy sends here
+    read_only: true
+    tmpfs: [/run]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1200m
+    logging: *logging
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+      MAX_UPLOAD: ${MAX_UPLOAD:-100MB}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - app
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+volumes:
+  caddy_data:

@@ -1,0 +1,54 @@
+{
+  "name": "google_job_location_type",
+  "kind": "closed",
+  "description": "Allowed jobLocationType value of JobPosting structured data: TELECOMMUTE, only for jobs that are 100% remote.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/job-posting",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical value is the page's exact string. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page. Mapping a customer's 'hybrid' or 'remote possible' to a value is deliberately not done: the page says only 100% remote jobs may be marked TELECOMMUTE."
+  ],
+  "values": {
+    "TELECOMMUTE": [
+      "telecommute",
+      "telecommuting",
+      "remote",
+      "fully remote",
+      "100% remote",
+      "work from home",
+      "wfh",
+      "home office",
+      "homeoffice",
+      "home-office",
+      "telework",
+      "teleworking",
+      "working from home",
+      "homeworking",
+      "remote work",
+      "remote-only",
+      "ortsunabhängig",
+      "ortsunabhaengig",
+      "ortsungebunden",
+      "heimarbeit",
+      "télétravail",
+      "teletravail",
+      "travail à distance",
+      "travail a distance",
+      "à distance",
+      "a distance",
+      "lavoro da remoto",
+      "da remoto",
+      "remoto",
+      "telelavoro",
+      "smart working",
+      "lavoro agile",
+      "teletrabajo",
+      "trabajo remoto",
+      "trabajo a distancia",
+      "desde casa"
+    ]
+  }
+}

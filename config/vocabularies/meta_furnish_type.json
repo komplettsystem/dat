@@ -1,0 +1,40 @@
+{
+  "name": "meta_furnish_type",
+  "kind": "closed",
+  "description": "Values of the home listing field furnish_type (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "furnished": [
+      "möbliert",
+      "moebliert",
+      "meublé",
+      "meuble",
+      "arredato",
+      "amueblado"
+    ],
+    "semi-furnished": [
+      "semi furnished",
+      "semifurnished",
+      "teilmöbliert",
+      "teilmoebliert",
+      "partiellement meublé",
+      "semi-arredato",
+      "semiamueblado"
+    ],
+    "unfurnished": [
+      "not furnished",
+      "unmöbliert",
+      "unmoebliert",
+      "non meublé",
+      "non meuble",
+      "non arredato",
+      "sin amueblar"
+    ]
+  }
+}

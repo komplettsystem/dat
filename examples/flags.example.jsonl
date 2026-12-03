@@ -1,0 +1,5 @@
+# Example consumer flags, one JSON object per line. Import with: python -m transformer import-flags examples/flags.example.jsonl
+# kind is one of wrong_value, missing_value, wrong_format, degraded, other. row_key_field and row_key_value point at the row you mean.
+{"customer": "example_shop", "schema_id": "google_merchant_product", "field": "color", "kind": "wrong_value", "note": "The product page shows a white jacket but the feed says forest green.", "row_key_field": "id", "row_key_value": "A-1003", "reporter": "merchandising@example.com", "status": "open"}
+{"customer": "example_shop", "schema_id": "google_merchant_product", "field": "price", "kind": "degraded", "note": "Prices look about a thousand times too small in the feed since the last delivery.", "reporter": "analytics-agent", "status": "open"}
+{"customer": "example_shop", "schema_id": "google_merchant_product", "field": "google_product_category", "kind": "missing_value", "note": "Shoes have no category.", "reporter": "feed-qa", "status": "resolved", "closed_note": "Fixed in mapping version 2: the label 'Schuhe' is now classified."}

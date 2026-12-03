@@ -1,0 +1,70 @@
+{
+  "name": "meta_home_listing_type",
+  "kind": "closed",
+  "description": "Values of the home listing field listing_type (commerce supports only for_rent_by_agent and for_rent_by_owner).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The full list shown is the Advantage+ catalog ads list."
+  ],
+  "values": {
+    "for_rent_by_agent": [
+      "for rent by agent",
+      "rent by agent",
+      "vermietung durch makler",
+      "location par agence",
+      "affitto tramite agenzia",
+      "alquiler por agente"
+    ],
+    "for_rent_by_owner": [
+      "for rent by owner",
+      "rent by owner",
+      "vermietung durch eigentümer",
+      "location par propriétaire",
+      "affitto da privato",
+      "alquiler por propietario"
+    ],
+    "for_sale_by_agent": [
+      "for sale by agent",
+      "sale by agent",
+      "verkauf durch makler",
+      "vente par agence",
+      "vendita tramite agenzia",
+      "venta por agente"
+    ],
+    "for_sale_by_owner": [
+      "for sale by owner",
+      "sale by owner",
+      "fsbo",
+      "verkauf durch eigentümer",
+      "vente par propriétaire",
+      "vendita da privato",
+      "venta por propietario"
+    ],
+    "foreclosed": [
+      "foreclosure",
+      "zwangsversteigerung",
+      "saisie",
+      "pignorato",
+      "embargado"
+    ],
+    "new_construction": [
+      "new construction",
+      "neubau",
+      "construction neuve",
+      "nuova costruzione",
+      "obra nueva"
+    ],
+    "new_listing": [
+      "new listing",
+      "neues angebot",
+      "nouvelle annonce",
+      "nuovo annuncio",
+      "nuevo anuncio"
+    ]
+  }
+}

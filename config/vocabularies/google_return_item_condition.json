@@ -1,0 +1,49 @@
+{
+  "name": "google_return_item_condition",
+  "kind": "closed",
+  "description": "Values of the item_condition sub-attribute of return.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "NEW": [
+      "new",
+      "neu",
+      "neuf",
+      "nuovo",
+      "nuevo"
+    ],
+    "LIKE_NEW": [
+      "like new",
+      "like-new",
+      "wie neu",
+      "comme neuf",
+      "come nuovo",
+      "como nuevo"
+    ],
+    "USED": [
+      "used",
+      "gebraucht",
+      "occasion",
+      "usato",
+      "usado"
+    ],
+    "DEFECTIVE_ONLY": [
+      "defective only",
+      "defective",
+      "defect only",
+      "nur defekt",
+      "defekt",
+      "uniquement défectueux",
+      "uniquement defectueux",
+      "solo difettoso",
+      "solo defectuoso"
+    ]
+  }
+}

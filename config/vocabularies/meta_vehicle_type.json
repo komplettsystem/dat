@@ -1,0 +1,72 @@
+{
+  "name": "meta_vehicle_type",
+  "kind": "closed",
+  "description": "Values of the vehicle field vehicle_type (car_truck applies when the field is not supplied).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "car_truck": [
+      "car",
+      "truck",
+      "car truck",
+      "pkw",
+      "voiture",
+      "auto",
+      "automobile",
+      "coche"
+    ],
+    "boat": [
+      "boot",
+      "bateau",
+      "barca",
+      "barco"
+    ],
+    "commercial": [
+      "commercial vehicle",
+      "nutzfahrzeug",
+      "véhicule utilitaire",
+      "veicolo commerciale",
+      "vehículo comercial"
+    ],
+    "motorcycle": [
+      "motorbike",
+      "motorrad",
+      "moto",
+      "motocicletta",
+      "motocicleta"
+    ],
+    "powersport": [
+      "power sport",
+      "power sports",
+      "powersports"
+    ],
+    "rv_camper": [
+      "rv",
+      "camper",
+      "caravan",
+      "wohnmobil",
+      "camping-car",
+      "camper van",
+      "autocaravana"
+    ],
+    "trailer": [
+      "anhänger",
+      "anhaenger",
+      "remorque",
+      "rimorchio",
+      "remolque"
+    ],
+    "other": [
+      "sonstige",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "google_size_type",
+  "kind": "closed",
+  "description": "Values of the size_type attribute (apparel cut). Up to 2 values per product.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "regular": [
+      "standard",
+      "normal",
+      "normale",
+      "regulär",
+      "regulaer",
+      "régulier",
+      "regulier",
+      "regolare",
+      "estándar",
+      "estandar"
+    ],
+    "petite": [
+      "petites",
+      "petit",
+      "piccola",
+      "petita"
+    ],
+    "maternity": [
+      "pregnancy",
+      "umstandsmode",
+      "umstand",
+      "schwangerschaft",
+      "grossesse",
+      "maternité",
+      "maternite",
+      "maternità",
+      "maternita",
+      "premamá",
+      "premama",
+      "maternidad"
+    ],
+    "big": [
+      "big size",
+      "oversize",
+      "oversized",
+      "large size"
+    ],
+    "tall": [
+      "tall fit",
+      "langgröße",
+      "langgroesse",
+      "langgrößen",
+      "langgroessen",
+      "tallas altas"
+    ],
+    "plus": [
+      "plus size",
+      "plus-size",
+      "übergröße",
+      "uebergroesse",
+      "grande taille",
+      "grandes tailles",
+      "taglie forti",
+      "tallas grandes",
+      "curvy"
+    ]
+  }
+}

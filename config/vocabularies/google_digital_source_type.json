@@ -1,0 +1,33 @@
+{
+  "name": "google_digital_source_type",
+  "kind": "closed",
+  "description": "Values of the digital_source_type sub-attribute of structured_title and structured_description.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "default": [
+      "not ai",
+      "human",
+      "manual",
+      "standard"
+    ],
+    "trained_algorithmic_media": [
+      "trained algorithmic media",
+      "ai",
+      "ai generated",
+      "ai-generated",
+      "generative ai",
+      "genai",
+      "llm",
+      "ki",
+      "ki-generiert"
+    ]
+  }
+}

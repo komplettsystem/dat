@@ -1,0 +1,53 @@
+{
+  "name": "meta_vehicle_condition",
+  "kind": "closed",
+  "description": "Values of the vehicle field condition (the physical condition grade, not new or used).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "EXCELLENT": [
+      "excellent condition",
+      "ausgezeichnet",
+      "hervorragend",
+      "excellent état",
+      "eccellente",
+      "excelente"
+    ],
+    "GOOD": [
+      "good condition",
+      "gut",
+      "bon",
+      "bon état",
+      "buono",
+      "bueno"
+    ],
+    "FAIR": [
+      "fair condition",
+      "befriedigend",
+      "ausreichend",
+      "passable",
+      "discreto",
+      "regular"
+    ],
+    "POOR": [
+      "poor condition",
+      "schlecht",
+      "mangelhaft",
+      "mauvais",
+      "scadente",
+      "malo"
+    ],
+    "OTHER": [
+      "sonstige",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

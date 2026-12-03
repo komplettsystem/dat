@@ -1,0 +1,72 @@
+{
+  "name": "google_vehicle_emissions_standard",
+  "kind": "closed",
+  "description": "Values of the vehicle ads emissions_standard attribute.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14869021",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "euro1": [
+      "euro 1",
+      "euro i"
+    ],
+    "euro2": [
+      "euro 2",
+      "euro ii"
+    ],
+    "euro3": [
+      "euro 3",
+      "euro iii"
+    ],
+    "euro4": [
+      "euro 4",
+      "euro iv"
+    ],
+    "euro5": [
+      "euro 5",
+      "euro v"
+    ],
+    "euro5b": [
+      "euro 5b"
+    ],
+    "euro6": [
+      "euro 6",
+      "euro vi"
+    ],
+    "euro6c": [
+      "euro 6c"
+    ],
+    "euro6d": [
+      "euro 6d"
+    ],
+    "euro6d-TEMP": [
+      "euro 6d-temp",
+      "euro6d temp",
+      "euro 6d temp"
+    ],
+    "euro6e": [
+      "euro 6e"
+    ],
+    "zero_emissions": [
+      "zero emissions",
+      "zero emission",
+      "emission free",
+      "emissionsfrei",
+      "null emissionen",
+      "zéro émission",
+      "zero emission vehicle",
+      "zero emissioni",
+      "cero emisiones"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "meta_status",
+  "kind": "closed",
+  "description": "Values of the catalog field status (formerly visibility); items are active by default.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/hotel-ads/catalog.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/flight-ads/catalog.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/destination-ads/catalog.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "`staging` is not a value of this field in the spec; the spec says partner platforms such as Shopify may sync items with a status called staging that behaves like archived."
+  ],
+  "values": {
+    "active": [
+      "enabled",
+      "live",
+      "visible",
+      "published",
+      "aktiv",
+      "actif",
+      "attivo",
+      "activo"
+    ],
+    "archived": [
+      "staging",
+      "inactive",
+      "hidden",
+      "disabled",
+      "archiviert",
+      "archivé",
+      "archive",
+      "archiviato",
+      "archivado",
+      "inaktiv",
+      "inactif",
+      "inattivo",
+      "inactivo"
+    ]
+  }
+}

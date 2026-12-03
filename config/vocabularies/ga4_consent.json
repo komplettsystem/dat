@@ -1,0 +1,39 @@
+{
+  "name": "ga4_consent",
+  "kind": "closed",
+  "description": "Values of the Measurement Protocol consent settings ad_user_data and ad_personalization.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Spellings other than the two canonical values are guesses, not from the documentation."
+  ],
+  "values": {
+    "GRANTED": [
+      "granted",
+      "yes",
+      "true",
+      "1",
+      "ja",
+      "oui",
+      "accepted",
+      "opt in",
+      "opt-in"
+    ],
+    "DENIED": [
+      "denied",
+      "no",
+      "false",
+      "0",
+      "nein",
+      "non",
+      "declined",
+      "rejected",
+      "opt out",
+      "opt-out"
+    ]
+  }
+}

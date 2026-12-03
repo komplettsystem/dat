@@ -1,0 +1,195 @@
+{
+  "schema": "google_job_posting",
+  "vertical": "job",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Search JobPosting structured data (Job Search). Flat field names are the schema.org property paths joined with dots. This is page markup, not a feed file; the Google Ads jobs remarketing feed is the separate google_job schema.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/job-posting",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Sub-properties hiringOrganization.sameAs, hiringOrganization.logo, identifier.name, identifier.value, jobLocation.address.* and applicantLocationRequirements.name are taken from the page's examples and property text; the page's property table lists only the parent property (hiringOrganization, identifier, jobLocation, applicantLocationRequirements) as required or recommended, so those sub-properties are marked required: false.",
+    "jobLocation is listed as required, but the page says it is not required when applicantLocationRequirements is present for a 100% remote job; because of this condition jobLocation.address.addressCountry is required: false with the condition in required_when, per FORMAT.md. hiringOrganization.name is marked required: true because the parent is required and the page's examples always set it.",
+    "The page does not name a code standard for addressCountry or currency; two-letter codes and USD appear in examples only. iso_country and iso_currency are assumed.",
+    "The @type values (Country, State, AdministrativeArea, Place, PostalAddress, MonetaryAmount, QuantitativeValue, PropertyValue, Organization), @context and the schema.org property definitions behind the page's links were not modelled or fetched.",
+    "applicantLocationRequirements may also name sub-regions other than Country and State (the page types it as AdministrativeArea); only Country and State appear in its examples.",
+    "educationRequirements and experienceRequirements can alternatively be plain Text, including the value 'no requirements' for experience; only the credentialCategory and monthsOfExperience sub-properties are modelled. 'no requirements' for education is a value of google_job_education_requirements.",
+    "The schema.org JobPosting properties that Google does not list as supported (for example jobBenefits, skills, industry, workHours) are not on the page and not included. The page's beta education and experience properties are included as documented.",
+    "Policy rules (one posting per page, expired postings, content policies, HTML tags in description) are not feed fields and are not encoded; the HTML-only rule for description is recorded in the field note.",
+    "Max lengths: none stated on the page, none set. The employmentType, jobLocation, applicantLocationRequirements and educationRequirements.credentialCategory properties are marked repeated because the page shows arrays for them; jobLocation sub-fields are repeated because the page says multiple locations go in an array."
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "The title of the job (not the title of the posting). For example, \"Software Engineer\" or \"Barista\". Must be the title of the job only: no job codes, addresses, dates, salaries or company names."
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "description": "The full description of the job in HTML format. It must be a complete representation of the job, including job responsibilities, qualifications, skills, working hours, education requirements, and experience requirements, and can't be the same as the title.",
+      "note": "The feature recognizes the HTML tags <p>, <ul> and <li>; at minimum add paragraph breaks using <br>, <p>, or \\n."
+    },
+    "datePosted": {
+      "type": "date",
+      "required": true,
+      "description": "The original date that employer posted the job in ISO 8601 format. For example, \"2017-01-24\" or \"2017-01-24T19:33:17+00:00\".",
+      "note": "The page also accepts a full date-time here; typed as date because the page's first example is a date."
+    },
+    "hiringOrganization.name": {
+      "type": "string",
+      "required": true,
+      "description": "The organization offering the job position. This must be the name of the company (for example, \"Starbucks, Inc\"), and not the specific location that is hiring. If the organization is hiring anonymously, use the value confidential.",
+      "note": "hiringOrganization is the required property; its name sub-property appears in every example on the page."
+    },
+    "hiringOrganization.sameAs": {
+      "type": "url",
+      "required": false,
+      "description": "URL of the hiring organization's website, as shown in the page's example of the hiringOrganization property.",
+      "note": "Shown in the page's examples; the page does not list it as required or recommended."
+    },
+    "hiringOrganization.logo": {
+      "type": "url",
+      "required": false,
+      "description": "Logo of the hiring organization. On third-party job sites, add it to request a different logo for an organization than the one in Google's knowledge panel. The image width and height ratio must be between 0.75 and 2.5.",
+      "note": "Only eligible to be shown on your job site; the page does not list it as required or recommended."
+    },
+    "jobLocation.address.streetAddress": {
+      "type": "string",
+      "required": false,
+      "description": "Street address of the physical location where the employee will report to work, such as an office or worksite, as shown in the page's example.",
+      "repeated": true,
+      "note": "At least one jobLocation sub-property is needed; include as many properties as possible. Multiple physical locations go in an array."
+    },
+    "jobLocation.address.addressLocality": {
+      "type": "string",
+      "required": false,
+      "description": "City of the physical work location, as shown in the page's example.",
+      "repeated": true
+    },
+    "jobLocation.address.addressRegion": {
+      "type": "string",
+      "required": false,
+      "description": "State or region of the physical work location, as shown in the page's example (for example \"MI\").",
+      "repeated": true
+    },
+    "jobLocation.address.postalCode": {
+      "type": "string",
+      "required": false,
+      "description": "Postal code of the physical work location, as shown in the page's example.",
+      "repeated": true
+    },
+    "jobLocation.address.addressCountry": {
+      "type": "string",
+      "required": false,
+      "description": "Country of the physical work location. The page says the addressCountry property must be included whenever jobLocation is used.",
+      "repeated": true,
+      "vocabulary": "iso_country",
+      "required_when": "jobLocation is required for every job, except when applicantLocationRequirements is present for a 100% remote job; then jobLocation is optional. Always required if any jobLocation is sent.",
+      "note": "The page's examples use two-letter codes such as \"US\"; it does not name a code standard, so iso_country is an assumption."
+    },
+    "applicantLocationRequirements.name": {
+      "type": "string",
+      "required": false,
+      "description": "The geographic location(s) in which employees may be located to be eligible for the work from home job. Required if applicants may be located in one or more geographic locations and the job is 100% remote. At least one country is required.",
+      "repeated": true,
+      "note": "recommended. Values in the page's examples: a country (\"USA\", \"Canada\") or a state (\"Michigan, USA\"); the sub-property @type is Country or State."
+    },
+    "baseSalary.currency": {
+      "type": "string",
+      "required": false,
+      "description": "Currency of the base salary, as shown in the page's example (\"USD\").",
+      "vocabulary": "iso_currency",
+      "note": "recommended (baseSalary). The page does not name a code standard for currency; iso_currency is an assumption."
+    },
+    "baseSalary.value.value": {
+      "type": "number",
+      "required": false,
+      "description": "The actual base salary for the job, as provided by the employer (not an estimate). Single value; for a range use minValue and maxValue instead.",
+      "note": "recommended (baseSalary). Only employers can provide baseSalary."
+    },
+    "baseSalary.value.minValue": {
+      "type": "number",
+      "required": false,
+      "description": "Lower end of a salary range; define minValue and maxValue rather than a single value.",
+      "note": "recommended (baseSalary)"
+    },
+    "baseSalary.value.maxValue": {
+      "type": "number",
+      "required": false,
+      "description": "Upper end of a salary range; define minValue and maxValue rather than a single value.",
+      "note": "recommended (baseSalary)"
+    },
+    "baseSalary.value.unitText": {
+      "type": "enum",
+      "required": false,
+      "description": "The unit of the salary amount. Use one of HOUR, DAY, WEEK, MONTH or YEAR (case-sensitive).",
+      "vocabulary": "google_job_base_salary_unit",
+      "note": "recommended (baseSalary)"
+    },
+    "directApply": {
+      "type": "boolean",
+      "required": false,
+      "description": "Indicates whether the URL that's associated with this job posting enables direct application for the job.",
+      "note": "recommended. Google says it may not show any effect in Search right away."
+    },
+    "employmentType": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of employment. Choose one or more of the case-sensitive values FULL_TIME, PART_TIME, CONTRACTOR, TEMPORARY, INTERN, VOLUNTEER, PER_DIEM, OTHER.",
+      "vocabulary": "google_job_employment_type",
+      "repeated": true,
+      "note": "recommended"
+    },
+    "identifier.name": {
+      "type": "string",
+      "required": false,
+      "description": "Name part of the hiring organization's unique identifier for the job; the page's example uses the company name (\"MagsRUs Wheel Company\").",
+      "note": "recommended (identifier)"
+    },
+    "identifier.value": {
+      "type": "string",
+      "required": false,
+      "description": "The hiring organization's unique identifier for the job. For example: \"1234567\".",
+      "note": "recommended (identifier)"
+    },
+    "jobLocationType": {
+      "type": "enum",
+      "required": false,
+      "description": "Set with the value TELECOMMUTE for jobs in which the employee may or must work remotely 100% of the time. Required if the job is 100% remote, and the job description must clearly state it.",
+      "vocabulary": "google_job_location_type",
+      "required_when": "Required if the job is 100% remote; do not mark up jobs with occasional or negotiable remote work.",
+      "note": "recommended"
+    },
+    "validThrough": {
+      "type": "datetime",
+      "required": false,
+      "description": "The date when the job posting will expire in ISO 8601 format. For example, \"2017-02-24\" or \"2017-02-24T19:33:17+00:00\". If a job posting never expires, or you do not know when the job will expire, do not include this property.",
+      "required_when": "Required for job postings that have an expiration date.",
+      "note": "recommended. Typed datetime as the page's property type is DateTime; the page's examples also show a date-only value."
+    },
+    "educationRequirements.credentialCategory": {
+      "type": "enum",
+      "required": false,
+      "description": "The level of education that's required for the job posting: high school, associate degree, bachelor degree, professional certificate or postgraduate degree. If there aren't any educational requirements, use the no requirements value. Can be repeated.",
+      "vocabulary": "google_job_education_requirements",
+      "repeated": true,
+      "note": "recommended (beta)"
+    },
+    "experienceRequirements.monthsOfExperience": {
+      "type": "number",
+      "required": false,
+      "description": "The minimum number of months of experience that are required for the job posting. With alternative requirements use the lowest number that is required for a candidate.",
+      "note": "recommended (beta)"
+    },
+    "experienceInPlaceOfEducation": {
+      "type": "boolean",
+      "required": false,
+      "description": "If set to true, indicates that the job posting will accept experience in place of its formal educational qualifications. If true, both experienceRequirements and educationRequirements must be included.",
+      "note": "recommended (beta)"
+    }
+  }
+}

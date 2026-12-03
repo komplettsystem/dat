@@ -1,0 +1,46 @@
+{
+  "name": "google_yes_no",
+  "kind": "closed",
+  "description": "Yes/no values used by adult, bundle (is_bundle), identifier_exists, certified_pre-owned and vehicle_mandatory_inspection_included.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156475",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15956630",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "yes": [
+      "y",
+      "true",
+      "1",
+      "ja",
+      "j",
+      "oui",
+      "si",
+      "sí",
+      "sì",
+      "vero",
+      "wahr"
+    ],
+    "no": [
+      "n",
+      "false",
+      "0",
+      "nein",
+      "non",
+      "falso",
+      "falsch"
+    ]
+  }
+}

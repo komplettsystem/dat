@@ -1,0 +1,32 @@
+{
+  "name": "google_pause",
+  "kind": "closed",
+  "description": "Values of the pause attribute (pause a product for up to 14 days).",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "ads": [
+      "ad",
+      "only ads",
+      "anzeigen",
+      "annonces",
+      "anuncios",
+      "annunci"
+    ],
+    "all": [
+      "everything",
+      "alle",
+      "tous",
+      "toutes",
+      "todos",
+      "tutti"
+    ]
+  }
+}

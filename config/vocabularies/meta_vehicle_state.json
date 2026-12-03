@@ -1,0 +1,39 @@
+{
+  "name": "meta_vehicle_state",
+  "kind": "closed",
+  "description": "Values of the vehicle field state_of_vehicle (CPO means certified pre-owned).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "New": [
+      "neu",
+      "neuf",
+      "neuve",
+      "nuovo",
+      "nuevo",
+      "neuwagen"
+    ],
+    "Used": [
+      "gebraucht",
+      "gebrauchtwagen",
+      "occasion",
+      "d'occasion",
+      "usato",
+      "usado",
+      "pre-owned",
+      "preowned",
+      "second hand"
+    ],
+    "CPO": [
+      "certified pre-owned",
+      "certified preowned",
+      "certified used",
+      "certified pre owned"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "name": "gtin",
+ "kind": "pattern",
+ "description": "GTIN (UPC, EAN, JAN, ISBN-13, ITF-14) as digits only: 8, 12, 13 or 14 digits. The pattern checks length and digits only, it does not verify the check digit.",
+ "sources": [
+  {
+   "url": "https://support.google.com/merchants/answer/6219078",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "unverified": [
+  "Google's page lists UPC as 12 digits (8-digit UPC-E must be converted to 12-digit UPC-A), EAN, JAN and ISBN as 13 digits (JAN also 8), and ITF-14 as 14 digits. The 8-digit case is allowed because of the JAN 8-digit line, so an 8-digit UPC-E would also match although Google asks for conversion. Check digits and leading-zero padding were not covered by the page."
+ ],
+ "pattern": "^(\\d{8}|\\d{12,14})$"
+}

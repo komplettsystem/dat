@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload a file, get the result</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <h1>Upload a file, get the result</h1>
+
+  <section id="signin">
+    <p>Paste your token. It stays in this browser tab and is forgotten when you close the tab.</p>
+    <label for="token">Token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <button id="use" type="button">Use this token</button>
+    <p id="signin-msg" class="msg" role="status"></p>
+    <p class="hint">You do not have a token yet? Ask whoever runs this service for an invitation link.<!--request-link--></p>
+  </section>
+
+  <section id="work" hidden>
+    <p id="who" class="muted"></p>
+    <p id="usage" class="muted"></p>
+
+    <h2>1. Upload a file</h2>
+    <p class="hint">No file at hand? <button id="use-sample" class="quiet" type="button">Upload the sample catalog</button> (<a href="/sample-catalog.csv" download>download it instead</a>): 10,000 made-up product variants in a shop's own layout (German words, prices like 1.249,00, one row per size and color). Then make a job with the layout <b>google_merchant_product</b> or <b>meta_commerce_product</b> and run it. To see what happens when a file changes, <button id="use-changed" class="quiet" type="button">upload the changed version</button> too (<a href="/sample-catalog-changed.csv" download>download</a>), then run the same job on it (step 2 lets you choose which file a run reads).</p>
+    <input id="file" type="file" aria-label="File to upload">
+    <button id="send" type="button">Upload</button>
+    <p id="send-msg" class="msg" role="status"></p>
+
+    <h2>2. Run it</h2>
+    <label for="job">Job</label>
+    <select id="job" hidden></select>
+    <input id="job-name" type="text" autocomplete="off" spellcheck="false" hidden>
+    <p id="job-reads" class="hint"></p>
+    <div id="run-files"></div>
+    <details id="new-job" hidden open>
+      <summary>Make a new job</summary>
+      <p class="hint">A job says which result you want and which uploaded files it reads. Choose the result, name the job, and choose the file you uploaded in step 1. The job is made for the structure of that file; later you can run it on any other file you upload.</p>
+      <label for="nj-schema">The result should look like</label>
+      <select id="nj-schema"></select>
+      <label for="nj-name">Name for the job <span class="hint">(letters, digits and _ . - only)</span></label>
+      <input id="nj-name" type="text" autocomplete="off" spellcheck="false">
+      <label for="nj-file">File it reads <span class="hint">(one you uploaded in step 1)</span></label>
+      <select id="nj-file"></select>
+      <label for="nj-file2">Merge with <span class="hint">(optional: a second uploaded file, only when your data is split over two files, for example products and stock)</span></label>
+      <select id="nj-file2"></select>
+      <button id="nj-make" type="button">Make the job</button> <button id="os-delete" class="quiet" type="button" hidden>Delete this schema</button>
+      <p id="nj-msg" class="msg" role="status"></p>
+      <details id="own-schema">
+        <summary>Use a result format of my own</summary>
+        <h3>Start from an example file</h3>
+        <p class="hint">Choose a file that looks like the result you want: a csv or Excel file with the column names in the first row, or a json or jsonl file with one example record. We read the column names and guess a type for each. You check the list before anything is saved.</p>
+        <input id="ex-file" type="file" aria-label="An example of the result you want">
+        <label for="ex-name">Name for this format <span class="hint">(letters, digits and _ . - only)</span></label>
+        <input id="ex-name" type="text" autocomplete="off" spellcheck="false">
+        <label for="ex-kind">What kind of data is it?</label>
+        <select id="ex-kind">
+          <option value="catalog">Products or listings</option>
+          <option value="leads">People asking for an offer</option>
+          <option value="events">Things that happened</option>
+        </select>
+        <button id="ex-draft" type="button">Read the example</button>
+        <p id="ex-msg" class="msg" role="status"></p>
+        <table id="ex-table" hidden>
+          <thead><tr><th>Keep</th><th>Field name</th><th>Type</th><th>Required</th><th>Personal</th><th>From the example</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="ex-hint" class="hint" hidden>Required: a row without this value counts as a mistake. Personal: the values are hidden from the model, which then sees only their shape. The example file is held like any file you upload and deleted after a day or so.</p>
+        <button id="ex-save" type="button" hidden>Save this format</button>
+        <h3>Or write it yourself</h3>
+        <p class="hint">Describe the fields you want back as a small JSON file and it appears in the list above, under Yours. Example: <code>{"schema": "my_leads", "kind": "leads", "description": "Leads for my team", "fields": {"email": {"type": "string", "required": true}, "status": {"type": "enum", "values": ["new", "won", "lost"]}}}</code>. Field types are string, number, integer, boolean, enum, url, datetime, date, money and json. Patterns (regular expressions) are not available. The kind is catalog, events or leads.</p>
+        <input id="os-file" type="file" accept=".json,application/json" aria-label="A schema file">
+        <label for="os-text">The schema <span class="hint">(paste it here, or choose a file above)</span></label>
+        <textarea id="os-text" rows="10" spellcheck="false"></textarea>
+        <button id="os-save" type="button">Save my schema</button>
+        <p id="os-msg" class="msg" role="status"></p>
+      </details>
+    </details>
+    <label for="format">Result format <span class="hint">(this browser remembers your choice)</span></label>
+    <select id="format">
+      <option value="">The default for my account</option>
+      <option value="csv">csv (opens in any spreadsheet)</option>
+      <option value="xlsx">Excel (.xlsx)</option>
+      <option value="jsonl">jsonl (one record per line)</option>
+      <option value="parquet">parquet (for data teams)</option>
+    </select>
+    <button id="run" type="button">Run</button> <button id="rematch" type="button" hidden>Match again</button> <button id="accept" type="button" hidden>The new values are right</button> <button id="delete-job" class="quiet" type="button" hidden>Delete this job</button>
+    <button id="show-mapping" class="quiet" type="button">How is my file mapped?</button>
+    <p id="run-msg" class="msg" role="status"></p>
+    <details id="match-box" hidden open>
+      <summary id="match-title">Mapping waiting for your approval</summary>
+      <div id="match-body"></div>
+    </details>
+    <details id="report-box" hidden>
+      <summary>Report of this run</summary>
+      <div id="report-body"></div>
+    </details>
+    <pre id="mapping-text" class="mapping" hidden></pre>
+
+    <div id="lists">
+      <h2>3. Your results</h2>
+      <button id="refresh" class="quiet" type="button">Refresh</button>
+      <table id="outputs"><thead><tr><th>File</th><th>Size</th><th>Deleted</th><th></th></tr></thead><tbody></tbody></table>
+      <p id="outputs-empty" class="muted" hidden>No results are held for you right now.</p>
+      <p id="download-msg" class="msg" role="status"></p>
+
+      <h2>Files you uploaded</h2>
+      <ul id="uploads"></ul>
+      <p id="uploads-empty" class="muted" hidden>No files are held for you right now.</p>
+    </div>
+
+    <p><button id="rotate" class="quiet" type="button">Replace this token with a new one</button> <button id="signout" class="quiet" type="button">Forget this token</button></p>
+    <p id="token-msg" class="msg" role="status"></p>
+    <code id="new-token" class="token" hidden></code>
+  </section>
+</main>
+<footer class="hint"><a href="/imprint">Imprint</a> · <a href="/privacy">Privacy</a></footer>
+<script src="/app.js"></script>
+</body>
+</html>

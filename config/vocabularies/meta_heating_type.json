@@ -1,0 +1,58 @@
+{
+  "name": "meta_heating_type",
+  "kind": "closed",
+  "description": "Values of the home listing field heating_type (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "central": [
+      "central heating",
+      "zentralheizung",
+      "chauffage central",
+      "riscaldamento centralizzato",
+      "calefacción central"
+    ],
+    "gas": [
+      "gas heating",
+      "gasheizung",
+      "chauffage au gaz",
+      "riscaldamento a gas",
+      "calefacción de gas"
+    ],
+    "electric": [
+      "electric heating",
+      "elektrisch",
+      "elektroheizung",
+      "chauffage électrique",
+      "riscaldamento elettrico",
+      "calefacción eléctrica"
+    ],
+    "radiator": [
+      "radiators",
+      "heizkörper",
+      "heizkoerper",
+      "radiateur",
+      "termosifone",
+      "radiador"
+    ],
+    "other": [
+      "sonstige",
+      "autre",
+      "altro",
+      "otro"
+    ],
+    "none": [
+      "no",
+      "no heating",
+      "keine",
+      "aucun",
+      "nessuno",
+      "ninguno"
+    ]
+  }
+}

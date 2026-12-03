@@ -1,0 +1,93 @@
+{
+  "name": "meta_age_group",
+  "kind": "closed",
+  "description": "Values of the retail catalog field age_group.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://www.facebook.com/business/help/120325381656392",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "adult": [
+      "adults",
+      "erwachsene",
+      "erwachsener",
+      "adulte",
+      "adulti",
+      "adulto",
+      "adultos"
+    ],
+    "all ages": [
+      "all age",
+      "allages",
+      "alle altersgruppen",
+      "tous âges",
+      "tous ages",
+      "tutte le età",
+      "tutte le eta",
+      "todas las edades"
+    ],
+    "teen": [
+      "teens",
+      "teenager",
+      "jugendliche",
+      "jugendlicher",
+      "adolescent",
+      "adolescents",
+      "adolescente",
+      "adolescenti",
+      "adolescentes"
+    ],
+    "kids": [
+      "kid",
+      "child",
+      "children",
+      "kinder",
+      "kind",
+      "enfant",
+      "enfants",
+      "bambino",
+      "bambini",
+      "niño",
+      "niños",
+      "ninos"
+    ],
+    "toddler": [
+      "toddlers",
+      "kleinkind",
+      "kleinkinder",
+      "tout-petit",
+      "bimbo",
+      "niño pequeño"
+    ],
+    "infant": [
+      "infants",
+      "baby",
+      "babies",
+      "säugling",
+      "saeugling",
+      "nourrisson",
+      "bébé",
+      "bebe",
+      "lattante",
+      "bebé"
+    ],
+    "newborn": [
+      "new born",
+      "new-born",
+      "neugeborenes",
+      "neugeborene",
+      "nouveau-né",
+      "nouveau-ne",
+      "neonato",
+      "recién nacido",
+      "recien nacido"
+    ]
+  }
+}

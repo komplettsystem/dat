@@ -1,0 +1,45 @@
+{
+  "name": "google_return_outcome",
+  "kind": "closed",
+  "description": "Values of the outcome sub-attribute of return.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "REFUND": [
+      "refund",
+      "money back",
+      "rückerstattung",
+      "rueckerstattung",
+      "erstattung",
+      "remboursement",
+      "rimborso",
+      "reembolso"
+    ],
+    "EXCHANGE": [
+      "exchange",
+      "umtausch",
+      "austausch",
+      "échange",
+      "echange",
+      "scambio",
+      "cambio"
+    ],
+    "STORE_CREDIT": [
+      "store credit",
+      "credit note",
+      "gutschein",
+      "guthaben",
+      "avoir",
+      "buono",
+      "credito en tienda",
+      "crédito en tienda"
+    ]
+  }
+}

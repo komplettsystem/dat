@@ -1,0 +1,315 @@
+{
+  "schema": "meta_vehicle",
+  "vertical": "vehicle",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta automotive inventory ads feed: one row per vehicle, with dealership fields on the same row.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The page has no separate automotive inventory spec: vehicle inventory and dealership fields are on one page, so no meta_automotive_inventory schema was written.",
+    "The automotive model ads (vehicle offers) feed on the same page is a separate spec and is not modelled here.",
+    "custom_number_3 and custom_number_4 are mentioned in prose but not listed in the table.",
+    "Marketplace-specific requirements are only partly stated on the page (over 500 miles/kms, 2-image minimum); not modelled as required.",
+    "The spec says enum values are case-insensitive; the canonical spelling in the vocabularies is the one shown in the field tables."
+  ],
+  "fields": {
+    "vehicle_id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique ID for the item; can be a variant for a vehicle. If an ID appears several times, all instances are ignored. The VIN may be used for both vehicle_id and vin.",
+      "max_length": 100
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Full name of the vehicle; relevant and specific to each vehicle and should contain year, make, model and trim.",
+      "max_length": 500
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "description": "Short text describing the vehicle. No promotional text or links, no all-capitals.",
+      "max_length": 5000
+    },
+    "url": {
+      "type": "url",
+      "required": true,
+      "description": "Link to the external site where the vehicle listing can be viewed."
+    },
+    "make": {
+      "type": "string",
+      "required": true,
+      "description": "Make or brand of the vehicle."
+    },
+    "model": {
+      "type": "string",
+      "required": true,
+      "description": "Model of the vehicle."
+    },
+    "year": {
+      "type": "integer",
+      "required": true,
+      "description": "Year the vehicle was launched, in yyyy format.",
+      "pattern": "^\\d{4}$"
+    },
+    "mileage.value": {
+      "type": "integer",
+      "required": true,
+      "description": "For used vehicles the current mileage in kilometers or miles; for new vehicles zero. For Marketplace vehicles must have over 500 miles/kms."
+    },
+    "mileage.unit": {
+      "type": "enum",
+      "required": true,
+      "description": "Mileage unit: MI (miles) or KM (kilometers).",
+      "vocabulary": "meta_distance_unit"
+    },
+    "image[0].url": {
+      "type": "url",
+      "required": true,
+      "description": "URL of the vehicle image; JPG, GIF or PNG, up to 20 images (image[0].url, image[1].url ...), each up to 4 MB; minimum 500 x 500 px.",
+      "repeated": true
+    },
+    "image[0].tag[0]": {
+      "type": "string",
+      "required": false,
+      "description": "Tag that shows what is in the image; several tags per image are allowed (image[0].tag[0], image[0].tag[1] ...). INSTAGRAM_STANDARD_PREFERRED marks the default Instagram image and is case-sensitive.",
+      "repeated": true
+    },
+    "body_style": {
+      "type": "enum",
+      "required": true,
+      "description": "Body style of the vehicle.",
+      "vocabulary": "meta_vehicle_body_style"
+    },
+    "price": {
+      "type": "money",
+      "required": true,
+      "description": "Cost and currency of the vehicle: the cost, a space and the ISO currency code."
+    },
+    "exterior_color": {
+      "type": "string",
+      "required": true,
+      "description": "Vehicle color."
+    },
+    "state_of_vehicle": {
+      "type": "enum",
+      "required": true,
+      "description": "Current state of the vehicle: New, Used or CPO (certified pre-owned).",
+      "vocabulary": "meta_vehicle_state"
+    },
+    "transmission": {
+      "type": "enum",
+      "required": false,
+      "description": "Transmission type of the vehicle.",
+      "vocabulary": "meta_vehicle_transmission"
+    },
+    "drivetrain": {
+      "type": "enum",
+      "required": false,
+      "description": "Vehicle drivetrain.",
+      "vocabulary": "meta_vehicle_drivetrain"
+    },
+    "vin": {
+      "type": "string",
+      "required": false,
+      "description": "Vehicle identification number; exactly 17 characters, not required for pre-1983 vehicles. Boats have fewer digits and some vehicles such as trailers need no VIN.",
+      "max_length": 17
+    },
+    "fuel_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Vehicle fuel type.",
+      "vocabulary": "meta_vehicle_fuel_type"
+    },
+    "chrome_id": {
+      "type": "integer",
+      "required": false,
+      "description": "Chrome ID, similar to autodata_id."
+    },
+    "condition": {
+      "type": "enum",
+      "required": false,
+      "description": "Condition of the vehicle.",
+      "vocabulary": "meta_vehicle_condition"
+    },
+    "sale_price": {
+      "type": "money",
+      "required": false,
+      "description": "Sale price or special price, formatted as cost, a space and the ISO currency code.",
+      "note": "The spec's type column says integer but its text and example (16000 USD) use the price format."
+    },
+    "availability": {
+      "type": "enum",
+      "required": false,
+      "description": "Vehicle availability; unavailable vehicles are not shown in the ad.",
+      "vocabulary": "meta_vehicle_availability"
+    },
+    "availability_circle_radius": {
+      "type": "integer",
+      "required": false,
+      "description": "Suggested radius around the latitude/longitude or address within which a target audience can be reached, from 5 km to 255 km (in availability_circle_radius_unit)."
+    },
+    "availability_circle_radius_unit": {
+      "type": "enum",
+      "required": false,
+      "description": "Unit of availability_circle_radius: KM or MI. Default is KM.",
+      "vocabulary": "meta_distance_unit"
+    },
+    "vehicle_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of vehicle; car_truck is the default if not supplied.",
+      "vocabulary": "meta_vehicle_type"
+    },
+    "trim": {
+      "type": "string",
+      "required": false,
+      "description": "Trim of the vehicle.",
+      "max_length": 50
+    },
+    "interior_color": {
+      "type": "string",
+      "required": false,
+      "description": "Vehicle interior color.",
+      "max_length": 50
+    },
+    "date_first_on_lot": {
+      "type": "date",
+      "required": false,
+      "description": "Date the vehicle first arrived at the dealer lot, used to indicate inventory age (yyyy-mm-dd)."
+    },
+    "days_on_lot": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of days the vehicle has been on the lot; should be incremented daily."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    },
+    "fb_page_id": {
+      "type": "integer",
+      "required": false,
+      "description": "Facebook page ID of the partner or dealership. The catalog and the page must be added to the allow list before page IDs can be ingested.",
+      "required_when": "Required for inventory ads with on-Facebook destination."
+    },
+    "address": {
+      "type": "json",
+      "required": false,
+      "description": "Complete dealership address as one value: {addr1, city, region, postal_code, country}. Use this or the individual address.* fields, not both (both together cause an error).",
+      "required_when": "Required unless address.city, address.region and address.country are given as individual fields."
+    },
+    "address.city": {
+      "type": "string",
+      "required": false,
+      "description": "City where the dealership is located.",
+      "required_when": "Required when the address is given as individual fields."
+    },
+    "address.region": {
+      "type": "string",
+      "required": false,
+      "description": "State, county, region or province where the dealership is located.",
+      "required_when": "Required when the address is given as individual fields."
+    },
+    "address.country": {
+      "type": "string",
+      "required": false,
+      "description": "Country where the dealership is located.",
+      "vocabulary": "iso_country",
+      "required_when": "Required when the address is given as individual fields.",
+      "note": "The spec example uses United States; its address example uses the code US. The accepted forms were not checked."
+    },
+    "address.postal_code": {
+      "type": "string",
+      "required": false,
+      "description": "Postal code (outside the U.S.) or zip code (within the U.S.) of the dealership."
+    },
+    "latitude": {
+      "type": "number",
+      "required": true,
+      "description": "Latitude of the dealership location."
+    },
+    "longitude": {
+      "type": "number",
+      "required": true,
+      "description": "Longitude of the dealership location."
+    },
+    "dealer_id": {
+      "type": "string",
+      "required": false,
+      "description": "Alphanumeric ID of the dealership.",
+      "max_length": 100
+    },
+    "dealer_name": {
+      "type": "string",
+      "required": false,
+      "description": "Name of the dealership.",
+      "max_length": 100
+    },
+    "dealer_phone": {
+      "type": "string",
+      "required": false,
+      "description": "Phone number of the dealership with country code, in a valid format; needed to show the Call button on a Marketplace listing."
+    },
+    "dealer_communication_channel": {
+      "type": "enum",
+      "required": false,
+      "description": "Method the user contacts the dealer by: CHAT or LEAD_FORM. LEAD_FORM requires dealer_privacy_policy_url.",
+      "vocabulary": "meta_dealer_communication_channel"
+    },
+    "dealer_privacy_policy_url": {
+      "type": "url",
+      "required": false,
+      "description": "Link to the privacy policy of the dealer listing the vehicle; should match the dealer of the Facebook page ID.",
+      "required_when": "Required for the Lead Form contact method; optional for Messenger (Chat)."
+    },
+    "stock_number": {
+      "type": "string",
+      "required": false,
+      "description": "The dealership's own designation of the car on its lot."
+    },
+    "custom_label_0": {
+      "type": "string",
+      "required": false,
+      "description": "Additional information about the vehicle you want to include.",
+      "max_length": 100
+    },
+    "custom_label_1": {
+      "type": "string",
+      "required": false,
+      "description": "Additional information about the vehicle you want to include.",
+      "max_length": 100
+    },
+    "custom_label_2": {
+      "type": "string",
+      "required": false,
+      "description": "Additional information about the vehicle you want to include.",
+      "max_length": 100
+    },
+    "custom_number_0": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The spec text says up to five fields but lists only custom_number_0 to custom_number_2."
+    },
+    "custom_number_1": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The spec text says up to five fields but lists only custom_number_0 to custom_number_2."
+    },
+    "custom_number_2": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The spec text says up to five fields but lists only custom_number_0 to custom_number_2."
+    }
+  }
+}

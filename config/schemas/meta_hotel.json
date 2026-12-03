@@ -1,0 +1,297 @@
+{
+  "schema": "meta_hotel",
+  "vertical": "hotel",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta hotel ads feed: one row per hotel, or per hotel room and stay when room information is added.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/hotel-ads/catalog.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The localized-catalog variant of the hotel fields (catalog reference, #loc-cat-hotels) was not fetched.",
+    "The page's table says star_rating accepts whole numbers and halves; the 1 to 5 range comes from the hotel set filter table on the same page.",
+    "Whether address.addr1 is the required form (the table lists addr1 and address.addr1) was not checked beyond the page.",
+    "Image tag values other than INSTAGRAM_STANDARD_PREFERRED are free text in the spec; not constrained."
+  ],
+  "fields": {
+    "hotel_id": {
+      "type": "string",
+      "required": true,
+      "description": "Your unique identifier for the hotel within the catalog; matched with content_ids in hotel app and pixel events. Avoid spaces; no duplicate IDs.",
+      "max_length": 100
+    },
+    "room_id": {
+      "type": "string",
+      "required": false,
+      "description": "A unique ID for the hotel room type.",
+      "max_length": 100,
+      "required_when": "Required if adding hotel room information."
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Most common name of the hotel."
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "description": "Brief description of the hotel.",
+      "max_length": 5000
+    },
+    "checkin_date": {
+      "type": "date",
+      "required": false,
+      "description": "Check-in date for the hotel stay, up to 180 days from the date the feed is uploaded (ISO 8601, YYYY-MM-DD).",
+      "required_when": "Required if adding hotel room information."
+    },
+    "length_of_stay": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of nights for the hotel stay.",
+      "required_when": "Required if adding hotel room information."
+    },
+    "base_price": {
+      "type": "money",
+      "required": false,
+      "description": "Base price of the hotel room per night: the cost, a space and the ISO currency code.",
+      "required_when": "Required if adding hotel room information."
+    },
+    "price": {
+      "type": "money",
+      "required": false,
+      "description": "Total price of the hotel stay based on checkin_date and length_of_stay, formatted as cost, a space and the ISO currency code.",
+      "required_when": "Required if adding hotel room information."
+    },
+    "tax": {
+      "type": "money",
+      "required": false,
+      "description": "Applicable tax for the price, formatted as cost, a space and the ISO currency code.",
+      "required_when": "Required if adding hotel room information.",
+      "note": "The spec text says tax rate but its example is an amount (14.00 USD)."
+    },
+    "fees": {
+      "type": "money",
+      "required": false,
+      "description": "Applicable fees for the price, formatted as cost, a space and the ISO currency code.",
+      "required_when": "Required if adding hotel room information."
+    },
+    "url": {
+      "type": "url",
+      "required": true,
+      "description": "Link to the external site where a hotel room can be booked. A URL on ad level (template_url_spec) takes precedence."
+    },
+    "image[0].url": {
+      "type": "url",
+      "required": true,
+      "description": "URL of the hotel image; JPG, GIF or PNG, up to 20 images (image[0].url, image[1].url ...), each up to 4 MB; minimum 500 x 500 px.",
+      "repeated": true
+    },
+    "image[0].tag[0]": {
+      "type": "string",
+      "required": false,
+      "description": "Tag that shows what is in the image; several tags per image are allowed (image[0].tag[0], image[0].tag[1] ...). INSTAGRAM_STANDARD_PREFERRED marks the default Instagram image and is case-sensitive.",
+      "repeated": true
+    },
+    "brand": {
+      "type": "string",
+      "required": false,
+      "description": "Brand name of the hotel chain."
+    },
+    "address.addr1": {
+      "type": "string",
+      "required": true,
+      "description": "Primary street address of the hotel."
+    },
+    "address.addr2": {
+      "type": "string",
+      "required": false,
+      "description": "The secondary street address of the hotel."
+    },
+    "address.addr3": {
+      "type": "string",
+      "required": false,
+      "description": "The tertiary street address of the hotel."
+    },
+    "address.city_id": {
+      "type": "string",
+      "required": false,
+      "description": "Value to use in the deep link URL, template_url, in ad creative."
+    },
+    "address.city": {
+      "type": "string",
+      "required": true,
+      "description": "City where the hotel is located."
+    },
+    "address.region": {
+      "type": "string",
+      "required": true,
+      "description": "State, county or province where the hotel is located."
+    },
+    "address.country": {
+      "type": "string",
+      "required": true,
+      "description": "Country where the hotel is located.",
+      "vocabulary": "iso_country",
+      "note": "The spec example is United States; the accepted forms were not checked."
+    },
+    "address.postal_code": {
+      "type": "string",
+      "required": false,
+      "description": "Postal or zip code of the hotel.",
+      "required_when": "Required for countries with a postal code system."
+    },
+    "neighborhood[0]": {
+      "type": "string",
+      "required": true,
+      "description": "Neighborhood where the hotel is located; up to 20 (neighborhood[0], neighborhood[1] ...).",
+      "repeated": true
+    },
+    "latitude": {
+      "type": "number",
+      "required": true,
+      "description": "Latitude of the hotel."
+    },
+    "longitude": {
+      "type": "number",
+      "required": true,
+      "description": "Longitude of the hotel."
+    },
+    "sale_price": {
+      "type": "money",
+      "required": false,
+      "description": "Sale price per night of the hotel stay, to advertise discounts; must be lower than base_price."
+    },
+    "guest_rating[0].score": {
+      "type": "string",
+      "required": false,
+      "description": "Guest review score, for example 9.0/10. If specified, score, max_score, number_of_reviewers and rating_system must all be provided.",
+      "note": "The page's description for this field repeats the reviewer-count text; the description was written from its example."
+    },
+    "guest_rating[0].number_of_reviewers": {
+      "type": "integer",
+      "required": false,
+      "description": "Total number of people who have rated this hotel."
+    },
+    "guest_rating[0].rating_system": {
+      "type": "string",
+      "required": false,
+      "description": "System used for guest reviews, for example Expedia or TripAdvisor."
+    },
+    "guest_rating[0].max_score": {
+      "type": "integer",
+      "required": false,
+      "description": "Max value for the hotel rating score; between 0 and 100.",
+      "required_when": "Required when guest_rating is provided."
+    },
+    "star_rating": {
+      "type": "number",
+      "required": false,
+      "description": "Standardized hotel rating; whole numbers and halves only, values 1 to 5."
+    },
+    "loyalty_program": {
+      "type": "string",
+      "required": false,
+      "description": "Loyalty program used to gain points for staying at the hotel."
+    },
+    "margin_level": {
+      "type": "integer",
+      "required": false,
+      "description": "Indicator of the profitability of the hotel; value from 1 to 10."
+    },
+    "phone": {
+      "type": "string",
+      "required": false,
+      "description": "Primary phone number for the hotel."
+    },
+    "applink": {
+      "type": "json",
+      "required": false,
+      "description": "Deep link to the item's page in your mobile app (App Links): ios_url, ios_app_store_id, ios_app_name, iphone_*, ipad_*, android_url, android_package, android_app_name."
+    },
+    "priority": {
+      "type": "integer",
+      "required": false,
+      "description": "Priority of the hotel; from 0 (lowest) to 5 (highest)."
+    },
+    "category": {
+      "type": "string",
+      "required": false,
+      "description": "The type of property; any internal description, for example Resort or Day Room."
+    },
+    "number_of_rooms": {
+      "type": "integer",
+      "required": false,
+      "description": "Total number of rooms/units in this hotel listing."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    },
+    "internal_label": {
+      "type": "string",
+      "required": false,
+      "description": "Internal labels to filter items when you create product sets; each label in single quotes, separated by commas. Up to 5,000 labels per item, 110 characters per label. Formerly product_tags.",
+      "repeated": true
+    },
+    "custom_label_0": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_1": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_2": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_3": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_4": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_number_0": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_1": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_2": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_3": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_4": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    }
+  }
+}

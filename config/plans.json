@@ -1,0 +1,44 @@
+{
+  "default": "free",
+  "upgrade": "https://rules.work",
+  "plans": {
+    "free": {
+      "description": "A working demo: upload a file, get the transformed file back, try it from an agent. No schedule, small files.",
+      "schedule_min_hours": null,
+      "storage": [
+        "upload"
+      ],
+      "max_file_mb": 5,
+      "max_rows": 20000,
+      "min_minutes_between_runs": 5,
+      "max_runs_per_day": 20,
+      "max_model_cost_usd_per_month": 1,
+      "max_cache_mb": 50,
+      "retention_days": 1,
+      "cache_identical_runs": true,
+      "max_excel_rows": 20000,
+      "max_jobs": 3,
+      "max_own_schemas": 1
+    },
+    "paid": {
+      "description": "Scheduled runs once a day or less, connect your own storage, larger files.",
+      "schedule_min_hours": 24,
+      "storage": [
+        "upload",
+        "bucket"
+      ],
+      "max_file_mb": 100,
+      "max_rows": 500000,
+      "min_minutes_between_runs": 1,
+      "max_runs_per_day": 100,
+      "max_model_cost_usd_per_month": 10,
+      "max_cache_mb": 1000,
+      "retention_days": 1,
+      "cache_identical_runs": true,
+      "max_excel_rows": 100000,
+      "max_json_mb": 50,
+      "max_jobs": 20,
+      "max_own_schemas": 10
+    }
+  }
+}

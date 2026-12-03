@@ -1,0 +1,78 @@
+{
+  "name": "google_age_group",
+  "kind": "closed",
+  "description": "Values of the age_group attribute with the age ranges Google gives.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Google's page: newborn 0-3 months, infant 3-12 months, toddler 1-5 years, kids 5-13 years, adult teens or older.",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "newborn": [
+      "new born",
+      "neugeboren",
+      "neugeborenes",
+      "nouveau-né",
+      "nouveau ne",
+      "nouveau-ne",
+      "neonato",
+      "recién nacido",
+      "recien nacido",
+      "0-3 months"
+    ],
+    "infant": [
+      "infants",
+      "baby",
+      "babies",
+      "säugling",
+      "saeugling",
+      "bébé",
+      "bebe",
+      "bebé",
+      "lattante",
+      "3-12 months"
+    ],
+    "toddler": [
+      "toddlers",
+      "kleinkind",
+      "kleinkinder",
+      "tout-petit",
+      "petit enfant",
+      "niño pequeño",
+      "nino pequeno",
+      "1-5 years"
+    ],
+    "kids": [
+      "kid",
+      "child",
+      "children",
+      "kinder",
+      "kind",
+      "enfant",
+      "enfants",
+      "bambini",
+      "niños",
+      "ninos",
+      "niño",
+      "nino",
+      "5-13 years"
+    ],
+    "adult": [
+      "adults",
+      "erwachsene",
+      "erwachsener",
+      "erwachsen",
+      "adulte",
+      "adulte",
+      "adulto",
+      "adulti",
+      "adultos",
+      "teens or older"
+    ]
+  }
+}

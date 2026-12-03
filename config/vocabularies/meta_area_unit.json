@@ -1,0 +1,36 @@
+{
+  "name": "meta_area_unit",
+  "kind": "closed",
+  "description": "Values of the home listing field area_unit (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "sq_ft": [
+      "sqft",
+      "sq ft",
+      "square feet",
+      "square foot",
+      "ft2",
+      "quadratfuß",
+      "quadratfuss"
+    ],
+    "sq_m": [
+      "sqm",
+      "sq m",
+      "m2",
+      "m²",
+      "square meters",
+      "square metres",
+      "quadratmeter",
+      "mètres carrés",
+      "metres carres",
+      "metri quadri",
+      "metros cuadrados"
+    ]
+  }
+}

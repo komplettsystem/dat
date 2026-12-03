@@ -1,0 +1,23 @@
+{
+  "name": "meta_customer_segmentation",
+  "kind": "closed",
+  "description": "Values of the server event parameter customer_segmentation: the user segment the user performing the event belongs to.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "new_customer_to_business": [],
+    "new_customer_to_business_line": [],
+    "new_customer_to_product_area": [],
+    "new_customer_to_medium": [],
+    "existing_customer_to_business": [],
+    "existing_customer_to_business_line": [],
+    "existing_customer_to_product_area": [],
+    "existing_customer_to_medium": [],
+    "customer_in_loyalty_program": []
+  }
+}

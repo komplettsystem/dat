@@ -1,0 +1,58 @@
+{
+  "name": "meta_vehicle_drivetrain",
+  "kind": "closed",
+  "description": "Values of the vehicle field drivetrain.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "4X2": [
+      "4x2",
+      "2wd",
+      "two wheel drive"
+    ],
+    "4X4": [
+      "4x4",
+      "4wd",
+      "four wheel drive",
+      "allrad 4x4"
+    ],
+    "AWD": [
+      "all wheel drive",
+      "all-wheel drive",
+      "allrad",
+      "allradantrieb",
+      "transmission intégrale",
+      "trazione integrale",
+      "tracción total"
+    ],
+    "FWD": [
+      "front wheel drive",
+      "front-wheel drive",
+      "frontantrieb",
+      "vorderradantrieb",
+      "traction avant",
+      "trazione anteriore",
+      "tracción delantera"
+    ],
+    "RWD": [
+      "rear wheel drive",
+      "rear-wheel drive",
+      "heckantrieb",
+      "hinterradantrieb",
+      "propulsion",
+      "trazione posteriore",
+      "tracción trasera"
+    ],
+    "Other": [
+      "sonstige",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

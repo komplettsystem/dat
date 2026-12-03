@@ -1,0 +1,50 @@
+{
+  "name": "google_vehicle_price_type",
+  "kind": "closed",
+  "description": "Values of the vehicle_price_type attribute (which kind of price is in `price`).",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14592783",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The older Content API page (answer 11190480) lists only the first four values; the attribute page and the data source specification also list vehicle_base_price (Japan).",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "all_in_price": [
+      "all in price",
+      "all-in price",
+      "all in",
+      "all-in"
+    ],
+    "drive_away_price": [
+      "drive away price",
+      "drive-away price",
+      "drive away",
+      "drive-away"
+    ],
+    "estimated_drive_away_price": [
+      "estimated drive away price",
+      "estimated drive-away price",
+      "estimated drive away"
+    ],
+    "excluding_government_charges_price": [
+      "excluding government charges price",
+      "excluding government charges",
+      "egc price",
+      "excl government charges"
+    ],
+    "vehicle_base_price": [
+      "vehicle base price",
+      "base price",
+      "basispreis",
+      "車両本体価格"
+    ]
+  }
+}

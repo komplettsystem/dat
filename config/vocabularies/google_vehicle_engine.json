@@ -1,0 +1,100 @@
+{
+  "name": "google_vehicle_engine",
+  "kind": "closed",
+  "description": "Values of the vehicle ads engine attribute.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156068",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "`petrol` appears only in the data source specification table (answer 11192663), not on the engine attribute page (answer 14156068), which lists the other nine values. Both are kept as canonical; 'petrol' is not mapped to gasoline because Google lists them separately.",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "gasoline": [
+      "gas",
+      "gasoline",
+      "benzin",
+      "benziner",
+      "ottomotor",
+      "essence",
+      "benzina",
+      "gasolina",
+      "unleaded"
+    ],
+    "petrol": [],
+    "diesel": [
+      "dieselmotor",
+      "gasoil",
+      "gasolio",
+      "gasóleo",
+      "gasoleo"
+    ],
+    "electric": [
+      "ev",
+      "bev",
+      "battery electric",
+      "elektro",
+      "elektrisch",
+      "électrique",
+      "electrique",
+      "elettrico",
+      "eléctrico",
+      "electrico"
+    ],
+    "hybrid": [
+      "hev",
+      "mild hybrid",
+      "full hybrid",
+      "hybride",
+      "ibrido",
+      "híbrido",
+      "hibrido"
+    ],
+    "lpg": [
+      "autogas",
+      "gpl",
+      "glp",
+      "liquefied petroleum gas",
+      "flüssiggas",
+      "fluessiggas"
+    ],
+    "methane": [
+      "metano",
+      "méthane",
+      "metan"
+    ],
+    "natural_gas": [
+      "natural gas",
+      "cng",
+      "erdgas",
+      "gaz naturel",
+      "gas naturale",
+      "gas natural"
+    ],
+    "plug-in_hybrid": [
+      "plug-in hybrid",
+      "plug in hybrid",
+      "plugin hybrid",
+      "plug-in-hybrid",
+      "phev",
+      "hybride rechargeable",
+      "ibrido plug-in",
+      "híbrido enchufable",
+      "hibrido enchufable"
+    ],
+    "other": [
+      "others",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

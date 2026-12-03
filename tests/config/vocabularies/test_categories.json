@@ -1,0 +1,3 @@
+{"name": "test_categories", "kind": "reference", "description": "small test taxonomy",
+ "values": ["Apparel > Jackets & Coats", "Bags > Backpacks", "Home > Kitchen > Appliances", "Home > Lighting", "Shoes > Sneakers",
+            "Electronics > Audio > Headphones", "Accessories > Wallets", "Apparel > Shirts", "Home > Furniture", "Electronics > Audio > Speakers"]}

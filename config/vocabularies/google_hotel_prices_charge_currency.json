@@ -1,0 +1,102 @@
+{
+  "name": "google_hotel_prices_charge_currency",
+  "kind": "closed",
+  "description": "Allowed ChargeCurrency values of a Google Hotel Ads Transaction message: when and where the user pays for a booking. Default is web.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/hotels/hotel-prices/xml-reference/transaction-messages",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the page's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "web": [
+      "web",
+      "online",
+      "pay online",
+      "online payment",
+      "prepaid",
+      "prepay",
+      "at booking",
+      "website",
+      "im internet",
+      "online bezahlen",
+      "vorauszahlung",
+      "en ligne",
+      "paiement en ligne",
+      "paiement à la réservation",
+      "online bezahlt",
+      "pagamento online",
+      "in linea",
+      "online pagato",
+      "pago online",
+      "en línea",
+      "en linea",
+      "pago en línea"
+    ],
+    "hotel": [
+      "hotel",
+      "pay at hotel",
+      "pay at the hotel",
+      "at hotel",
+      "at check-in",
+      "pay at property",
+      "pay on arrival",
+      "pay later",
+      "im hotel",
+      "zahlung im hotel",
+      "zahlung vor ort",
+      "bezahlung im hotel",
+      "vor ort",
+      "à l'hôtel",
+      "a l'hotel",
+      "paiement à l'hôtel",
+      "sur place",
+      "paiement sur place",
+      "in hotel",
+      "pagamento in hotel",
+      "in struttura",
+      "pagamento in struttura",
+      "en el hotel",
+      "pago en el hotel",
+      "pago en destino"
+    ],
+    "deposit": [
+      "deposit",
+      "partial payment",
+      "pay deposit",
+      "down payment",
+      "anzahlung",
+      "teilzahlung",
+      "acompte",
+      "acconto",
+      "caparra",
+      "depósito",
+      "deposito",
+      "pago parcial",
+      "anticipo"
+    ],
+    "installments": [
+      "installments",
+      "instalments",
+      "installment",
+      "instalment",
+      "pay in installments",
+      "pay in instalments",
+      "ratenzahlung",
+      "raten",
+      "paiement échelonné",
+      "paiement echelonne",
+      "paiement en plusieurs fois",
+      "pagamento rateale",
+      "a rate",
+      "rate",
+      "pago a plazos",
+      "pago en cuotas",
+      "plazos",
+      "cuotas"
+    ]
+  }
+}

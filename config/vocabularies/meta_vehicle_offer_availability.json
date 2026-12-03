@@ -1,0 +1,39 @@
+{
+  "name": "meta_vehicle_offer_availability",
+  "kind": "closed",
+  "description": "Availability of the vehicle in the automotive model ads feed; NOT_AVAILABLE vehicles are not shown in the ad.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "AVAILABLE": [
+      "available",
+      "in stock",
+      "yes",
+      "verfügbar",
+      "verfuegbar",
+      "disponible",
+      "disponibile",
+      "lieferbar"
+    ],
+    "NOT_AVAILABLE": [
+      "not available",
+      "unavailable",
+      "sold",
+      "no",
+      "nicht verfügbar",
+      "nicht verfuegbar",
+      "verkauft",
+      "vendu",
+      "venduto",
+      "vendido",
+      "non disponible",
+      "non disponibile",
+      "no disponible"
+    ]
+  }
+}

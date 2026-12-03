@@ -1,0 +1,1033 @@
+{
+  "schema": "google_merchant_product",
+  "vertical": "retail",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Merchant Center product data specification for Shopping ads and free listings: basic data, price and availability, category, identifiers, detailed description, campaign settings, destinations, shipping and returns.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/13528839",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Only the main specification page (answer 7052112, fetched in full) and the certification page (answer 13528839, first part) were read. The per-attribute Help pages it links to (for example answers 12472827 availability, 6324436 google_product_category) were not fetched, so details that only they carry are missing.",
+    "Compound attributes (installment, subscription_cost, loyalty_program, certification, shipping, carrier_shipping, handling_cutoff_time, minimum_order_value, free_shipping_threshold, return, product_detail, question_and_answer, related_product, variant_option, warranty, structured_title, structured_description) are written as flat fields with dotted sub-attribute names. Google writes them in text feeds as one value with colons, for example warranty(duration:duration_unit).",
+    "Whether shipping, carrier_shipping, excluded_destination, included_destination and the other compound attributes may be repeated is not stated on the main page; only certification (answer 13528839), product_detail, product_highlight, question_and_answer, related_product, variant_option, document_link, additional_image_link, promotion_id, size_type and size_system are marked repeated.",
+    "The value formats of carrier_shipping.carrier_price, carrier_price_flat_adjustment, carrier_price_percentage_adjustment, carrier_transit_time, return.restocking_percentage_fee and loyalty_program.member_price_effective_date are not stated on the page.",
+    "certification_authority is not bound to a vocabulary: the page says only EC or European_Commission is supported for EPREL, but the certification page also lists UK energy information, Energy Star, ADEME and BMWK, whose values were not fetched.",
+    "The older attributes tax and tax_category (and other attributes retired from the spec) do not appear on the fetched page and are not included. The page does not list deprecated attributes, so none were skipped on that basis. loyalty_program.cashback_for_future_use is 'reserved for future use' and was skipped. The vehicle-only warranty.mileage and installment.apr/total_amount/mileage_allowance sub-attributes are in google_vehicle_ads, not here.",
+    "title and description are marked required although the page requires 'one of' title/structured_title and description/structured_description; the plain forms always satisfy that requirement.",
+    "Patterns on number-plus-unit fields (unit pricing, product and shipping dimensions and weights) were built by the author from the units the page lists; the page gives no regular expressions."
+  ],
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Your product's unique identifier. Use the SKU where possible; keep it the same when updating.",
+      "max_length": 50
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "Your product's name. Plain text. Don't include promotional text or all capitals.",
+      "max_length": 150,
+      "note": "The spec requires one of title or structured_title; title is the plain form. Use structured_title instead for titles created with generative AI."
+    },
+    "structured_title.content": {
+      "type": "string",
+      "required": false,
+      "description": "The title text when the title was created using generative AI.",
+      "max_length": 150,
+      "note": "Alternative to title. Required sub-attribute of structured_title."
+    },
+    "structured_title.digital_source_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the title was created using generative AI. Default is `default` if not given.",
+      "vocabulary": "google_digital_source_type"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "description": "Your product's description. Plain text; describe only the product.",
+      "max_length": 5000,
+      "note": "The spec requires one of description or structured_description; description is the plain form."
+    },
+    "structured_description.content": {
+      "type": "string",
+      "required": false,
+      "description": "The description text when the description was created using generative AI.",
+      "max_length": 5000,
+      "note": "Alternative to description. Required sub-attribute of structured_description."
+    },
+    "structured_description.digital_source_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the description was created using generative AI. Default is `default` if not given.",
+      "vocabulary": "google_digital_source_type"
+    },
+    "link": {
+      "type": "url",
+      "required": true,
+      "description": "Your product's landing page, on your verified domain, starting with http or https."
+    },
+    "image_link": {
+      "type": "url",
+      "required": true,
+      "description": "The URL of your product's main image. At least 500 x 500 pixels (enforcement from January 31, 2027)."
+    },
+    "additional_image_link": {
+      "type": "url",
+      "required": false,
+      "description": "The URL of an additional image for your product. Submit up to 10 by repeating the attribute.",
+      "max_length": 2000,
+      "repeated": true
+    },
+    "video_link": {
+      "type": "url",
+      "required": false,
+      "description": "Additional link to a video of your product. Must start with http:// or https://; 6 to 240 seconds.",
+      "max_length": 2000
+    },
+    "virtual_model_link": {
+      "type": "url",
+      "required": false,
+      "description": "Link to a 3D model (.gltf or .glb, up to 15MB) of your product. Available only in the US.",
+      "max_length": 2000
+    },
+    "mobile_link": {
+      "type": "url",
+      "required": false,
+      "description": "Your product's mobile-optimized landing page when it differs from the desktop URL.",
+      "max_length": 2000
+    },
+    "warranty.duration": {
+      "type": "integer",
+      "required": false,
+      "required_when": "For products that require warranty information to be shown, for example under Bill 29 in Quebec, Canada.",
+      "description": "Length of the warranty in months or years (as set in duration_unit).",
+      "note": "Text-feed header form: warranty(duration:duration_unit), for example value 3:year. The vehicle-only sub-attribute mileage is in google_vehicle_ads."
+    },
+    "warranty.duration_unit": {
+      "type": "enum",
+      "required": false,
+      "required_when": "For products that require warranty information to be shown (Bill 29, Quebec).",
+      "description": "The unit of the warranty duration. Defaults to month if unspecified; Quebec Bill 29 requires year for a warranty period in years.",
+      "vocabulary": "google_warranty_duration_unit"
+    },
+    "availability": {
+      "type": "enum",
+      "required": true,
+      "description": "Your product's availability: in_stock, out_of_stock, preorder or backorder. Must match the landing page.",
+      "vocabulary": "google_availability"
+    },
+    "availability_date": {
+      "type": "datetime",
+      "required": false,
+      "required_when": "Required if availability is preorder; also provide it for backorder.",
+      "description": "The date a preordered (or backordered) product becomes available for delivery. ISO 8601, up to one year in the future.",
+      "max_length": 25
+    },
+    "cost_of_goods_sold": {
+      "type": "money",
+      "required": false,
+      "description": "The costs associated with the sale of a product (material, labor, freight, overhead). Example 23.00 USD."
+    },
+    "expiration_date": {
+      "type": "datetime",
+      "required": false,
+      "description": "The date that your product should stop showing. Use a date less than 30 days in the future.",
+      "max_length": 25
+    },
+    "price": {
+      "type": "money",
+      "required": true,
+      "description": "Your product's price, number plus ISO 4217 currency. Include VAT/GST except in the US and Canada. Must match landing page and checkout."
+    },
+    "sale_price": {
+      "type": "money",
+      "required": false,
+      "description": "Your product's sale price, submitted in addition to price (which stays the non-sale price).",
+      "note": "The page marks the row with the Required icon but its text says Optional; treated as optional."
+    },
+    "sale_price_effective_date": {
+      "type": "string",
+      "required": false,
+      "description": "The date range during which the sale price applies: start and end date, ISO 8601, separated by /. Without it the sale price always applies.",
+      "max_length": 51,
+      "note": "Example: 2016-02-24T11:07+0100 / 2016-02-29T23:07+0100"
+    },
+    "unit_pricing_measure": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required when local laws or regulations demand it.",
+      "description": "The measure and dimension of your product as it is sold: a positive number plus a unit. Example 1.5kg.",
+      "pattern": "^\\d+(\\.\\d+)? ?(oz|lb|mg|g|kg|floz|pt|qt|gal|ml|cl|l|cbm|in|ft|yd|cm|m|sqft|sqm|ct)$",
+      "note": "Supported units: oz, lb, mg, g, kg, floz, pt, qt, gal, ml, cl, l, cbm, in, ft, yd, cm, m, sqft, sqm, ct."
+    },
+    "unit_pricing_base_measure": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required when local laws or regulations demand it.",
+      "description": "The product's base measure for pricing, an integer plus a unit (for example 100ml). Use the same unit as unit_pricing_measure.",
+      "pattern": "^((1|10|100|2|4|8)(oz|lb|mg|g|kg|floz|pt|qt|gal|ml|cl|l|cbm|in|ft|yd|cm|m|sqft|sqm|ct)|75cl|750ml|50kg|1000kg)$",
+      "note": "Supported integers 1, 10, 100, 2, 4, 8; additional metric combinations 75cl, 750ml, 50kg, 1000kg."
+    },
+    "installment.months": {
+      "type": "integer",
+      "required": false,
+      "description": "Installment: the number of installments the buyer has to pay.",
+      "note": "Group attribute installment. Not available for Display Ads; for shopping ads and free listings available in Latin America and, for wireless products, certain other countries."
+    },
+    "installment.amount": {
+      "type": "money",
+      "required": false,
+      "description": "Installment: the amount the buyer has to pay per month (ISO 4217)."
+    },
+    "installment.downpayment": {
+      "type": "money",
+      "required": false,
+      "description": "Installment: the amount the buyer has to pay upfront as a one-time payment. Default 0. Not available in Latin America."
+    },
+    "installment.credit_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Installment: finance or lease (default finance). Only applicable to vehicle ads.",
+      "vocabulary": "google_credit_type"
+    },
+    "subscription_cost.period": {
+      "type": "enum",
+      "required": false,
+      "description": "Subscription cost: the duration of a single subscription period (week only for physical goods subscriptions).",
+      "vocabulary": "google_subscription_period",
+      "note": "Group attribute subscription_cost, available only for permitted categories (mobile and wireless products; physical goods subscriptions in the US). The google_product_category attribute must be present."
+    },
+    "subscription_cost.period_length": {
+      "type": "integer",
+      "required": false,
+      "description": "Subscription cost: the number of subscription periods (weeks, months or years) the buyer must pay. Must be greater than 0."
+    },
+    "subscription_cost.amount": {
+      "type": "money",
+      "required": false,
+      "description": "Subscription cost: the amount the buyer must pay per period (ISO 4217)."
+    },
+    "loyalty_program.program_label": {
+      "type": "string",
+      "required": false,
+      "description": "Loyalty program label set in your program settings in Merchant Center. Optional for single-tier programs.",
+      "note": "Group attribute loyalty_program, available for Australia, Japan, UK, Germany, France, Canada, Mexico, Brazil and the US only."
+    },
+    "loyalty_program.tier_label": {
+      "type": "string",
+      "required": false,
+      "description": "Tier label set in your program settings. Optional for single-tier programs."
+    },
+    "loyalty_program.price": {
+      "type": "money",
+      "required": false,
+      "description": "The member-specific price for the program and tier, for free and paid memberships."
+    },
+    "loyalty_program.loyalty_points": {
+      "type": "integer",
+      "required": false,
+      "description": "The points members gain on purchasing the product. A whole number."
+    },
+    "loyalty_program.member_price_effective_date": {
+      "type": "string",
+      "required": false,
+      "description": "When the member pricing benefit begins and ends.",
+      "note": "Format not stated on the page; presumably the same start/end ISO 8601 form as sale_price_effective_date."
+    },
+    "loyalty_program.shipping_label": {
+      "type": "string",
+      "required": false,
+      "description": "Which offers are eligible for loyalty shipping. Choose your own definition for this value."
+    },
+    "auto_pricing_min_price": {
+      "type": "money",
+      "required": false,
+      "description": "The lowest price to which a product's price can be reduced. Used for sale price suggestions, automated discounts and dynamic promotions."
+    },
+    "maximum_retail_price": {
+      "type": "money",
+      "required": false,
+      "description": "The product's maximum retail price. Available only in India (IN). Example 15.00 INR."
+    },
+    "google_product_category": {
+      "type": "string",
+      "required": false,
+      "description": "Google-defined product category: the numerical category ID or the full path, one category only (the ID is recommended).",
+      "vocabulary": "google_product_category"
+    },
+    "product_type": {
+      "type": "string",
+      "required": false,
+      "description": "Product category that you define for your product, as the full path, for example Home > Women > Dresses > Maxi Dresses.",
+      "max_length": 750,
+      "repeated": true,
+      "note": "Only the first product_type value is used for bidding and reporting in Google Ads Shopping campaigns."
+    },
+    "brand": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for all new products except movies, books and musical recording brands.",
+      "description": "Your product's brand name. Leave empty if the product truly has no brand; don't submit N/A or Generic.",
+      "max_length": 70
+    },
+    "gtin": {
+      "type": "string",
+      "required": false,
+      "required_when": "It depends: strongly recommended if available.",
+      "description": "Your product's Global Trade Item Number (UPC, EAN, JAN, ISBN-13 or ITF-14), digits only without dashes or spaces.",
+      "vocabulary": "gtin",
+      "max_length": 50,
+      "note": "Max 50 numeric characters, max 14 per value."
+    },
+    "mpn": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required only if the product does not have a manufacturer-assigned GTIN.",
+      "description": "Your product's Manufacturer Part Number, as assigned by the manufacturer.",
+      "max_length": 70
+    },
+    "identifier_exists": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the unique product identifiers (GTIN, MPN, brand) exist for your product. Default yes. Set no only if the product lacks them.",
+      "vocabulary": "google_yes_no"
+    },
+    "adult": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required if a product contains adult content.",
+      "description": "Set to yes if the product contains nudity or sexually suggestive content. Default no.",
+      "vocabulary": "google_yes_no"
+    },
+    "age_group": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for apparel products targeted to Brazil, France, Germany, Japan, the UK and the US, all products with assigned age groups, and for free listings for Apparel & Accessories (ID 166).",
+      "description": "The demographic for which your product is intended (newborn, infant, toddler, kids, adult). One value per product.",
+      "vocabulary": "google_age_group"
+    },
+    "is_bundle": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for bundles in Australia, Brazil, Czechia, France, Germany, Italy, Japan, Netherlands, Spain, Switzerland, the UK and the US, and for free listings if you created a bundle with a main product.",
+      "description": "Indicates a product is a merchant-defined custom group of different products featuring one main product (the attribute header is `is_bundle`). Default no.",
+      "vocabulary": "google_yes_no"
+    },
+    "certification.certification_authority": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for products that need certification information shown (for example EU energy labels); optional otherwise.",
+      "description": "Certification: the authority or certification body that issued the certification. For EPREL only EC or European_Commission is supported (other certifications use other authorities).",
+      "repeated": true,
+      "note": "Group attribute certification (available for EU and EFTA countries and the UK). Sub-attributes name/code/value/label_link/document_link: see the following fields. The spec's own example value is EC:EPREL:123456."
+    },
+    "certification.certification_name": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required together with certification_authority.",
+      "description": "Certification: the name of the certification. For EPREL only EPREL is supported.",
+      "repeated": true
+    },
+    "certification.certification_code": {
+      "type": "string",
+      "required": false,
+      "required_when": "Sometimes required, depending on the certification.",
+      "description": "Certification: the code of the certification, for example the EPREL number 123456.",
+      "repeated": true
+    },
+    "certification.certification_value": {
+      "type": "string",
+      "required": false,
+      "required_when": "Sometimes required, depending on the certification.",
+      "description": "Certification: the value of the certification.",
+      "repeated": true
+    },
+    "certification.certification_label_link": {
+      "type": "url",
+      "required": false,
+      "required_when": "Sometimes required, depending on the certification.",
+      "description": "Certification: URL to a label related to the certification, for example an energy efficiency label.",
+      "repeated": true
+    },
+    "certification.certification_document_link": {
+      "type": "url",
+      "required": false,
+      "required_when": "Sometimes required, depending on the certification.",
+      "description": "Certification: URL to a document related to the certification, for example a product information sheet.",
+      "repeated": true
+    },
+    "gender": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for apparel targeted to Brazil, France, Germany, Japan, the UK and the US and all gender-specific products; required for free listings for Apparel & Accessories (ID 166).",
+      "description": "The gender for which your product is intended: male, female or unisex.",
+      "vocabulary": "google_gender"
+    },
+    "color": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for apparel targeted to Brazil, France, Germany, Japan, the UK and the US and all products available in different colors; required for free listings for Apparel & Accessories (ID 166).",
+      "description": "Your product's color(s). List the primary color first; separate several with /. Don't use numbers, hex codes or values like multicolor.",
+      "max_length": 100,
+      "note": "Max 40 characters per color.",
+      "lookup": "color_names"
+    },
+    "condition": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required if your product is used or refurbished; optional for new products.",
+      "description": "The condition of your product at time of sale: new, refurbished or used.",
+      "vocabulary": "google_condition"
+    },
+    "document_link": {
+      "type": "url",
+      "required": false,
+      "description": "The URL to a PDF document about your product. Up to 5 values.",
+      "max_length": 2000,
+      "repeated": true
+    },
+    "energy_efficiency_class": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Optional except when required by local law or regulation.",
+      "description": "Your product's energy efficiency class. Only for products targeting Switzerland, Norway or the United Kingdom.",
+      "vocabulary": "google_energy_efficiency_class"
+    },
+    "item_group_id": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for variants in Brazil, France, Germany, Japan, the UK and the US, and for free listings for all product variants.",
+      "description": "ID for a group of products that come in different versions (variants). Use the parent SKU where possible.",
+      "max_length": 50
+    },
+    "item_group_title": {
+      "type": "string",
+      "required": false,
+      "description": "A title for the parent product (product group) to which this variant belongs. Use the same value for all variants of one item_group_id.",
+      "max_length": 150
+    },
+    "material": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required if relevant for distinguishing different products in a set of variants.",
+      "description": "Your product's fabric or material. For several materials give the primary one, then up to 2 secondary ones, separated by /.",
+      "max_length": 200,
+      "lookup": "material_names"
+    },
+    "min_energy_efficiency_class": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Optional except when required by local laws or regulations.",
+      "description": "The minimum energy efficiency class in this product's category. Only for Switzerland, Norway or the United Kingdom.",
+      "vocabulary": "google_energy_efficiency_class"
+    },
+    "max_energy_efficiency_class": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Optional except when required by local laws or regulations.",
+      "description": "The maximum energy efficiency class in this product's category. Only for Switzerland, Norway or the United Kingdom.",
+      "vocabulary": "google_energy_efficiency_class",
+      "note": "The spec heading writes the attribute name as max_energy_efficiency in one place and max_energy_efficiency_class in the usage notes; max_energy_efficiency_class is used here."
+    },
+    "multipack": {
+      "type": "integer",
+      "required": false,
+      "required_when": "Required for multipacks in Australia, Brazil, Czechia, France, Germany, Italy, Japan, Netherlands, Spain, Switzerland, the UK and the US, and for free listings if you created a multipack.",
+      "description": "The number of identical products sold within a merchant-defined multipack. Default 0."
+    },
+    "pattern": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required if relevant for distinguishing different products in a set of variants.",
+      "description": "Your product's pattern or graphic print, for example striped, polka dot, paisley.",
+      "max_length": 100,
+      "lookup": "pattern_names"
+    },
+    "popularity_rank": {
+      "type": "number",
+      "required": false,
+      "description": "The popularity of the product in your entire inventory as assessed by you, 0 to 100.0; higher is more popular."
+    },
+    "product_detail.section_name": {
+      "type": "string",
+      "required": false,
+      "description": "Product detail: the section name of a technical specification or additional detail.",
+      "max_length": 140,
+      "repeated": true,
+      "note": "Group attribute product_detail, up to 100 values. Example General:Product Type:Digital player."
+    },
+    "product_detail.attribute_name": {
+      "type": "string",
+      "required": false,
+      "description": "Product detail: the attribute name.",
+      "max_length": 140,
+      "repeated": true
+    },
+    "product_detail.attribute_value": {
+      "type": "string",
+      "required": false,
+      "description": "Product detail: the attribute value. Provide only confirmed values.",
+      "max_length": 1000,
+      "repeated": true
+    },
+    "product_length": {
+      "type": "string",
+      "required": false,
+      "description": "Your product's length: a number from 1 to 3000 plus unit (cm or in). Decimals supported. Use the same unit for length, width and height.",
+      "pattern": "^\\d+(\\.\\d+)? ?(cm|in)$"
+    },
+    "product_width": {
+      "type": "string",
+      "required": false,
+      "description": "Your product's width: a number from 1 to 3000 plus unit (cm or in). Decimals supported. Use the same unit for length, width and height.",
+      "pattern": "^\\d+(\\.\\d+)? ?(cm|in)$"
+    },
+    "product_height": {
+      "type": "string",
+      "required": false,
+      "description": "Your product's height: a number from 1 to 3000 plus unit (cm or in). Decimals supported. Use the same unit for length, width and height.",
+      "pattern": "^\\d+(\\.\\d+)? ?(cm|in)$"
+    },
+    "product_highlight": {
+      "type": "string",
+      "required": false,
+      "description": "A most relevant highlight of your product. Use between 2 and 100 highlights.",
+      "max_length": 150,
+      "repeated": true
+    },
+    "product_weight": {
+      "type": "string",
+      "required": false,
+      "description": "Your product's actual assembled weight: a number from 0 to 2000 plus unit (lb, oz, g or kg). Decimals supported.",
+      "pattern": "^\\d+(\\.\\d+)? ?(lb|oz|g|kg)$"
+    },
+    "question_and_answer.question": {
+      "type": "string",
+      "required": false,
+      "description": "Question and answer: a question about the product (user-, merchant- or manufacturer-authored).",
+      "max_length": 1000,
+      "repeated": true,
+      "note": "Group attribute question_and_answer, max 30 values, max 10000 characters total; both sub-attributes are required."
+    },
+    "question_and_answer.answer": {
+      "type": "string",
+      "required": false,
+      "description": "Question and answer: the answer to the question.",
+      "max_length": 1000,
+      "repeated": true
+    },
+    "related_product.relationship_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Related product: how the other product is related (part_of_set, required_part, often_bought_with, substitute, different_brand, accessory).",
+      "vocabulary": "google_related_product_relationship",
+      "repeated": true,
+      "note": "Group attribute related_product, max 30 values; all three sub-attributes are required. One value per related product, not comma-separated."
+    },
+    "related_product.identifier_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Related product: whether the identifier is a gtin or a product id in the data source.",
+      "vocabulary": "google_related_product_identifier_type",
+      "repeated": true
+    },
+    "related_product.identifier": {
+      "type": "string",
+      "required": false,
+      "description": "Related product: the identifier value of the related product, matching identifier_type.",
+      "repeated": true
+    },
+    "size": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for apparel in Apparel & Accessories > Clothing (ID 1604) and > Shoes (ID 187) targeted to Brazil, France, Germany, Japan, the UK and the US and all products available in different sizes; required for free listings for those categories.",
+      "description": "Your product's size. Condense several dimensions into one value (for example 16/34 Tall). One-size values: one_size, OS, one_size_fits_all, OSFA, one_size_fits_most, OSFM.",
+      "max_length": 100
+    },
+    "size_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Your apparel product's cut: regular, petite, maternity, big, tall or plus. Up to 2 values; default regular. Apparel only.",
+      "vocabulary": "google_size_type",
+      "repeated": true
+    },
+    "size_system": {
+      "type": "enum",
+      "required": false,
+      "description": "The country of the size system used by your product (US, UK, EU, DE, FR, JP, CN, IT, BR, MEX, AU). Up to 2 values. Apparel only.",
+      "vocabulary": "google_size_system",
+      "repeated": true
+    },
+    "variant_option.name": {
+      "type": "string",
+      "required": false,
+      "description": "Variant option: the name of a variant-identifying dimension, for example Memory size.",
+      "max_length": 250,
+      "repeated": true,
+      "note": "Group attribute variant_option, max 30 values, max 5000 characters total; both sub-attributes are required. Header written as `variant option` in one place on the page and variant_option elsewhere."
+    },
+    "variant_option.value": {
+      "type": "string",
+      "required": false,
+      "description": "Variant option: the value of that dimension, for example 128 GB.",
+      "max_length": 250,
+      "repeated": true
+    },
+    "ads_redirect": {
+      "type": "url",
+      "required": false,
+      "description": "A URL used to specify additional parameters for your product page. Customers go here instead of link or mobile_link. Same registered domain as link.",
+      "max_length": 2000
+    },
+    "custom_label_0": {
+      "type": "string",
+      "required": false,
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns. Not shown to customers.",
+      "max_length": 100,
+      "note": "Up to 5 custom labels (custom_label_0 to custom_label_4); only 1,000 unique values per label across the account."
+    },
+    "custom_label_1": {
+      "type": "string",
+      "required": false,
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns. Not shown to customers.",
+      "max_length": 100
+    },
+    "custom_label_2": {
+      "type": "string",
+      "required": false,
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns. Not shown to customers.",
+      "max_length": 100
+    },
+    "custom_label_3": {
+      "type": "string",
+      "required": false,
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns. Not shown to customers.",
+      "max_length": 100
+    },
+    "custom_label_4": {
+      "type": "string",
+      "required": false,
+      "description": "Label that you assign to a product to help organize bidding and reporting in Shopping campaigns. Not shown to customers.",
+      "max_length": 100
+    },
+    "promotion_id": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for promotions in Australia, France, Germany, India, the UK and the US.",
+      "description": "An identifier that allows you to match products to promotions. Unique and case sensitive, no spaces or symbols. Up to 10 per product.",
+      "max_length": 50,
+      "repeated": true
+    },
+    "lifestyle_image_link": {
+      "type": "url",
+      "required": false,
+      "description": "The URL of a lifestyle image for your product. Only available for browsy surfaces.",
+      "max_length": 2000
+    },
+    "short_title": {
+      "type": "string",
+      "required": false,
+      "description": "Short product name. Only available for Demand Gen Ads. Recommended 5 to 65 characters. title must still be provided.",
+      "max_length": 150
+    },
+    "external_seller_id": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for a multi-seller account.",
+      "description": "Used by a marketplace to externally identify a seller (for example on a website). Unique per seller.",
+      "max_length": 50
+    },
+    "excluded_destination": {
+      "type": "enum",
+      "required": false,
+      "description": "Exclude a product from a specific type of advertising campaign. Takes precedence over included_destination. For a temporary stop use pause.",
+      "vocabulary": "google_product_destination"
+    },
+    "included_destination": {
+      "type": "enum",
+      "required": false,
+      "description": "Include a product in a specific type of advertising campaign.",
+      "vocabulary": "google_product_destination"
+    },
+    "shopping_ads_excluded_country": {
+      "type": "string",
+      "required": false,
+      "description": "A country in which the product is not advertised on Shopping ads. Two-letter ISO 3166-1 alpha-2 code. Only for Shopping ads.",
+      "vocabulary": "iso_country",
+      "max_length": 2
+    },
+    "pause": {
+      "type": "enum",
+      "required": false,
+      "description": "Pause a product for all ads (Shopping, Display, local inventory ads) for up to 14 days; values ads or all. After 14 days the product is disapproved.",
+      "vocabulary": "google_pause"
+    },
+    "shipping.country": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required inside shipping. Shipping costs are required for Shopping ads and free listings in Australia, Austria, Belgium, Canada, Czechia, France, Germany, India, Ireland, Israel, Italy, New Zealand, Japan, the Netherlands, Poland, Romania, South Korea, Spain, Switzerland, the UK and the US, and where local laws require them.",
+      "description": "Shipping: ISO 3166 country code of the destination.",
+      "vocabulary": "iso_country",
+      "note": "Group attribute shipping; use it to override account shipping settings. Example US:CA:Overnight:16.00 USD:1:1:2:3. Supported prices 0-1000 USD."
+    },
+    "shipping.region": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: region (for example a state) the cost applies to."
+    },
+    "shipping.postal_code": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: postal code the cost applies to."
+    },
+    "shipping.location_id": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: location ID the cost applies to."
+    },
+    "shipping.location_group_name": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: location group name the cost applies to."
+    },
+    "shipping.service": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: service class or shipping speed."
+    },
+    "shipping.price": {
+      "type": "money",
+      "required": false,
+      "description": "Shipping: fixed shipping cost, including VAT if required. Don't include government-imposed fees."
+    },
+    "shipping.min_handling_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Shipping: minimum handling time."
+    },
+    "shipping.max_handling_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Shipping: maximum handling time."
+    },
+    "shipping.min_transit_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Shipping: minimum transit time."
+    },
+    "shipping.max_transit_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Shipping: maximum transit time."
+    },
+    "shipping.loyalty_program_label": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: loyalty program label."
+    },
+    "shipping.loyalty_tier_label": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping: loyalty program tier label."
+    },
+    "carrier_shipping.country": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: ISO 3166 country code of the destination.",
+      "vocabulary": "iso_country",
+      "note": "Group attribute carrier_shipping: shipping services you use when delivering a product; use only as a last resort instead of account settings. Example US:80302:USPS_MEDIA_MAIL:1:3:2:5."
+    },
+    "carrier_shipping.region": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: region."
+    },
+    "carrier_shipping.postal_code": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: postal code."
+    },
+    "carrier_shipping.origin_postal_code": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required inside carrier_shipping.",
+      "description": "Carrier shipping: the domestic ZIP postal code of the origin. For the UK use the outward code."
+    },
+    "carrier_shipping.location_id": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: location ID."
+    },
+    "carrier_shipping.flat_price": {
+      "type": "money",
+      "required": false,
+      "required_when": "One of flat_price or carrier_price is required inside carrier_shipping.",
+      "description": "Carrier shipping: manual price. Choose only one of flat_price or carrier_price."
+    },
+    "carrier_shipping.carrier_price": {
+      "type": "string",
+      "required": false,
+      "required_when": "One of flat_price or carrier_price is required inside carrier_shipping.",
+      "description": "Carrier shipping: carrier price. Choose only one of flat_price or carrier_price.",
+      "note": "The page does not state the value format."
+    },
+    "carrier_shipping.carrier_price_flat_adjustment": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: flat adjustment to specify carrier rate discounts or added fees.",
+      "note": "The page does not state the value format."
+    },
+    "carrier_shipping.carrier_price_percentage_adjustment": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: percentage adjustment to specify carrier rate discounts or added fees.",
+      "note": "The page does not state the value format."
+    },
+    "carrier_shipping.min_handling_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Carrier shipping: minimum handling time."
+    },
+    "carrier_shipping.max_handling_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Carrier shipping: maximum handling time."
+    },
+    "carrier_shipping.fixed_min_transit_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Carrier shipping: fixed minimum transit time (use instead of carrier_transit_time)."
+    },
+    "carrier_shipping.fixed_max_transit_time": {
+      "type": "integer",
+      "required": false,
+      "description": "Carrier shipping: fixed maximum transit time (use instead of carrier_transit_time)."
+    },
+    "carrier_shipping.carrier_transit_time": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: carrier transit time (use instead of fixed transit time).",
+      "note": "The page does not state the value format."
+    },
+    "carrier_shipping.loyalty_program_label": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: loyalty program label."
+    },
+    "carrier_shipping.loyalty_tier_label": {
+      "type": "string",
+      "required": false,
+      "description": "Carrier shipping: loyalty program tier label."
+    },
+    "handling_cutoff_time.country": {
+      "type": "string",
+      "required": false,
+      "description": "Handling cutoff time: ISO 3166-1 country code the cutoff applies to.",
+      "vocabulary": "iso_country",
+      "note": "Group attribute handling_cutoff_time: daily deadline for processing online orders."
+    },
+    "handling_cutoff_time.cutoff_time": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required inside handling_cutoff_time.",
+      "description": "Handling cutoff time: time of day by which an order must be placed to be processed that business day, 24-hour format (23:59 for no cutoff)."
+    },
+    "handling_cutoff_time.cutoff_timezone": {
+      "type": "string",
+      "required": false,
+      "description": "Handling cutoff time: timezone of cutoff_time in IANA format, for example America/Los_Angeles. Defaults to the shipping destination's timezone."
+    },
+    "handling_cutoff_time.disable_delivery_after_cutoff": {
+      "type": "boolean",
+      "required": false,
+      "description": "Handling cutoff time: whether delivery options are hidden after the cutoff time has passed. Default false."
+    },
+    "minimum_order_value.country": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required inside minimum_order_value.",
+      "description": "Minimum order value: ISO 3166-1 country code.",
+      "vocabulary": "iso_country",
+      "note": "Group attribute minimum_order_value: minimum spend required for an order including this product. Example US:16.00 USD. Currency must match the offer's price currency."
+    },
+    "minimum_order_value.service": {
+      "type": "string",
+      "required": false,
+      "description": "Minimum order value: service class or shipping speed."
+    },
+    "minimum_order_value.surface": {
+      "type": "enum",
+      "required": false,
+      "description": "Minimum order value: where it applies, online, local or online_local (default online_local).",
+      "vocabulary": "google_minimum_order_value_surface"
+    },
+    "minimum_order_value.price": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required inside minimum_order_value.",
+      "description": "Minimum order value: the minimum spend required to place an order."
+    },
+    "shipping_label": {
+      "type": "string",
+      "required": false,
+      "description": "Label that you assign to a product to help assign correct shipping times and transit costs in Merchant Center account settings. Not shown to customers.",
+      "max_length": 100
+    },
+    "shipping_weight": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for carrier-calculated rates in your account shipping settings.",
+      "description": "The weight of the product used to calculate the shipping cost: a number plus unit (lb, oz, g, kg). 0-2000 lbs or 0-1000 kgs.",
+      "pattern": "^\\d+(\\.\\d+)? ?(lb|oz|g|kg)$"
+    },
+    "shipping_length": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for carrier-calculated rates in your account shipping settings.",
+      "description": "The length of the product used to calculate the shipping cost by dimensional weight: 1-150 for in, 1-400 for cm. Submit all three dimensions in the same unit.",
+      "pattern": "^\\d+(\\.\\d+)? ?(in|cm)$"
+    },
+    "shipping_width": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for carrier-calculated rates in your account shipping settings.",
+      "description": "The width of the product used to calculate the shipping cost by dimensional weight: 1-150 for in, 1-400 for cm. Submit all three dimensions in the same unit.",
+      "pattern": "^\\d+(\\.\\d+)? ?(in|cm)$"
+    },
+    "shipping_height": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for carrier-calculated rates in your account shipping settings.",
+      "description": "The height of the product used to calculate the shipping cost by dimensional weight: 1-150 for in, 1-400 for cm. Submit all three dimensions in the same unit.",
+      "pattern": "^\\d+(\\.\\d+)? ?(in|cm)$"
+    },
+    "ships_from_country": {
+      "type": "string",
+      "required": false,
+      "description": "The country from which your product will typically ship. ISO 3166-1 alpha-2 code.",
+      "vocabulary": "iso_country",
+      "max_length": 2
+    },
+    "max_handling_time": {
+      "type": "integer",
+      "required": false,
+      "description": "The longest amount of time, in business days, between when an order is placed and when the product ships. 0 for same day."
+    },
+    "min_handling_time": {
+      "type": "integer",
+      "required": false,
+      "description": "The shortest amount of time, in business days, between when an order is placed and when the product ships."
+    },
+    "shipping_transit_business_days": {
+      "type": "string",
+      "required": false,
+      "description": "Days of the week your product is in transit when shipped to a customer, as day names or ranges separated by semicolons, optionally per country. Example Mon-Fri;Sun US:Mon-Sat.",
+      "note": "Sub-attributes country and business_days (day codes M/Mon/Monday ... U/Sun/Sunday); defaults to Mon-Sat; max 10 configurations. Kept as one string field because the text-feed form is a single value."
+    },
+    "shipping_handling_business_days": {
+      "type": "string",
+      "required": false,
+      "description": "Days of the week your business is operational, used to calculate handling time. Example Mon-Fri;U US:Tue-Fri;Sun.",
+      "note": "Defaults to Mon-Sat; max 10 configurations."
+    },
+    "free_shipping_threshold.country": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required inside free_shipping_threshold.",
+      "description": "Free shipping threshold: ISO 3166 country code.",
+      "vocabulary": "iso_country",
+      "note": "Group attribute free_shipping_threshold. Example US:16.00 USD. Currency must match the offer's price currency."
+    },
+    "free_shipping_threshold.price_threshold": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required inside free_shipping_threshold.",
+      "description": "Free shipping threshold: order cost above which shipping is free."
+    },
+    "return.country": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required inside return.",
+      "description": "Return: ISO 3166-1 country code.",
+      "vocabulary": "iso_country",
+      "note": "Group attribute return: product-level return policy that overrides account-level policies; use sparingly. Example US:90:IN_STORE:BY_MAIL:REFUND:EXCHANGE."
+    },
+    "return.item_condition": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required inside return.",
+      "description": "Return: the condition of the product that is accepted for return.",
+      "vocabulary": "google_return_item_condition"
+    },
+    "return.window_days": {
+      "type": "integer",
+      "required": false,
+      "required_when": "Required if window_type is FINITE_RETURN_WINDOW.",
+      "description": "Return: the number of days of the return window."
+    },
+    "return.window_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Return: FINITE_RETURN_WINDOW (default), NO_RETURNS or LIFETIME.",
+      "vocabulary": "google_return_window_type"
+    },
+    "return.method": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required inside return.",
+      "description": "Return: how the product can be returned.",
+      "vocabulary": "google_return_method"
+    },
+    "return.outcome": {
+      "type": "enum",
+      "required": false,
+      "description": "Return: the outcome of the return.",
+      "vocabulary": "google_return_outcome"
+    },
+    "return.shipping_fee": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required inside return.",
+      "description": "Return: the return shipping cost. Default 0."
+    },
+    "return.shipping_fee_type": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required if shipping_fee is submitted.",
+      "description": "Return: how the return shipping fee is charged.",
+      "vocabulary": "google_return_shipping_fee_type"
+    },
+    "return.restocking_fee": {
+      "type": "money",
+      "required": false,
+      "description": "Return: the restocking fee. Submit only one of restocking_fee or restocking_percentage_fee. Default 0."
+    },
+    "return.restocking_percentage_fee": {
+      "type": "number",
+      "required": false,
+      "description": "Return: the restocking fee as a percentage. Submit only one of restocking_fee or restocking_percentage_fee.",
+      "note": "The page does not state the value format."
+    },
+    "return.policy_url": {
+      "type": "url",
+      "required": false,
+      "description": "Return: the URL linking the exact return policy for the product."
+    },
+    "return_policy_label": {
+      "type": "string",
+      "required": false,
+      "description": "Label used to assign the correct return policy as defined in Merchant Center account settings. Not shown to customers.",
+      "max_length": 100
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "name": "meta_home_property_type",
+  "kind": "closed",
+  "description": "Values of the home listing field property_type. Advantage+ catalog ads accept apartment, condo, house, land, manufactured, other, townhouse; commerce accepts apartment, builder_floor, condo, house, house_in_condominium, house_in_villa, loft, penthouse, studio, townhouse, other.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Which values are valid depends on the use (Advantage+ catalog ads or commerce); the list is the union of both."
+  ],
+  "values": {
+    "apartment": [
+      "flat",
+      "wohnung",
+      "appartement",
+      "appartamento",
+      "apartamento",
+      "piso"
+    ],
+    "builder_floor": [
+      "builder floor"
+    ],
+    "condo": [
+      "condominium",
+      "eigentumswohnung",
+      "copropriété",
+      "copropriete",
+      "condominio"
+    ],
+    "house": [
+      "home",
+      "single family home",
+      "haus",
+      "einfamilienhaus",
+      "maison",
+      "casa"
+    ],
+    "house_in_condominium": [
+      "house in condominium"
+    ],
+    "house_in_villa": [
+      "house in villa"
+    ],
+    "loft": [
+      "dachgeschoss"
+    ],
+    "penthouse": [
+      "penthouse apartment",
+      "attico",
+      "ático",
+      "atico"
+    ],
+    "studio": [
+      "studio apartment",
+      "efficiency",
+      "einzimmerwohnung",
+      "monolocale",
+      "estudio"
+    ],
+    "townhouse": [
+      "town house",
+      "reihenhaus",
+      "maison de ville",
+      "casa a schiera",
+      "casa adosada"
+    ],
+    "land": [
+      "lot",
+      "plot",
+      "grundstück",
+      "grundstueck",
+      "terrain",
+      "terreno"
+    ],
+    "manufactured": [
+      "mobile home",
+      "manufactured home",
+      "fertighaus",
+      "maison préfabriquée",
+      "casa prefabbricata",
+      "casa prefabricada"
+    ],
+    "other": [
+      "sonstige",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

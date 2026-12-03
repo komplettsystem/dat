@@ -1,0 +1,11 @@
+{
+  "job": "example_shop_catalog",
+  "customer": "example_shop",
+  "schema": "google_merchant_product",
+  "sources": {
+    "catalog": "examples/demo_shop/catalog.csv",
+    "stock": "examples/demo_shop/stock.csv"
+  },
+  "schedule": "daily 03:00 Europe/Rome",
+  "description": "Demo: a made-up German shop sends a product feed and a separate stock feed. Both are in examples/demo_shop."
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "meta_flight",
+  "vertical": "flight",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta flight ads feed: one row per route.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/flight-ads/catalog.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The localized-catalog variant of the flight fields (catalog reference, #loc-cat-flights) was not fetched."
+  ],
+  "fields": {
+    "origin_airport": {
+      "type": "string",
+      "required": true,
+      "description": "The IATA code for the origin; airport and city IATA codes are supported. Avoid spaces."
+    },
+    "destination_airport": {
+      "type": "string",
+      "required": true,
+      "description": "The IATA code for the destination; airport and city IATA codes are supported. Avoid spaces."
+    },
+    "image[0].url": {
+      "type": "url",
+      "required": true,
+      "description": "URL of the flight image; JPG, GIF or PNG, up to 20 images (image[0].url, image[1].url ...), each up to 4 MB; minimum 500 x 500 px.",
+      "repeated": true
+    },
+    "image[0].tag[0]": {
+      "type": "string",
+      "required": false,
+      "description": "Tag that shows what is in the image; several tags per image are allowed (image[0].tag[0], image[0].tag[1] ...). INSTAGRAM_STANDARD_PREFERRED marks the default Instagram image and is case-sensitive.",
+      "repeated": true
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "description": "A short paragraph describing the route.",
+      "max_length": 5000
+    },
+    "url": {
+      "type": "url",
+      "required": false,
+      "description": "Link to the external site where the flight can be viewed. A deep link on ad level takes precedence.",
+      "required_when": "Required only if no deep link is specified on ad level (Deep Link field in Ads Manager or template_url_spec in the API)."
+    },
+    "origin_city": {
+      "type": "string",
+      "required": false,
+      "description": "The name of the origin city."
+    },
+    "destination_city": {
+      "type": "string",
+      "required": false,
+      "description": "The name of the destination city."
+    },
+    "price": {
+      "type": "money",
+      "required": false,
+      "description": "Price of the flight, specified with currency."
+    },
+    "one_way_price": {
+      "type": "money",
+      "required": false,
+      "description": "One-way price of the flight, specified with currency."
+    },
+    "applink": {
+      "type": "json",
+      "required": false,
+      "description": "Deep link to the item's page in your mobile app (App Links): ios_url, ios_app_store_id, ios_app_name, iphone_*, ipad_*, android_url, android_package, android_app_name."
+    },
+    "priority": {
+      "type": "integer",
+      "required": false,
+      "description": "Priority of the flight, from 0 (lowest) to 5 (highest); a flight without this value has priority 0."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    },
+    "internal_label": {
+      "type": "string",
+      "required": false,
+      "description": "Internal labels to filter items when you create product sets; each label in single quotes, separated by commas. Up to 5,000 labels per item, 110 characters per label. Formerly product_tags.",
+      "repeated": true
+    }
+  }
+}

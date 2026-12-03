@@ -1,0 +1,11 @@
+{
+  "customer": "example_shop",
+  "description": "Example of what a person writes after a review report: a made-up German online shop whose feed has no condition column. Used by the demo fixtures in tests/fixtures.py.",
+  "hints": {
+    "price": "price_eur holds German-format prices in euro, for example 1.299,00 €"
+  },
+  "pins": {
+    "condition": [{"op": "const", "value": "new"}]
+  },
+  "notes": "Every product is new. Stock levels come in a second file, joined on the SKU."
+}

@@ -1,0 +1,3 @@
+{"name": "test_colors", "kind": "closed", "description": "test colours",
+ "values": {"red": ["rot", "rouge"], "navy blue": ["navy", "marineblau"], "black": ["schwarz", "noir"], "white": ["weiss", "weiß", "blanc"],
+            "forest green": ["dunkelgrün"], "grey": ["gray", "grau", "gris"]}}

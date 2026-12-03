@@ -1,0 +1,63 @@
+{
+  "name": "meta_gender",
+  "kind": "closed",
+  "description": "Values of the retail catalog field gender.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://www.facebook.com/business/help/120325381656392",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "female": [
+      "f",
+      "woman",
+      "women",
+      "womens",
+      "women's",
+      "ladies",
+      "lady",
+      "damen",
+      "frau",
+      "weiblich",
+      "femme",
+      "femmes",
+      "femminile",
+      "donna",
+      "mujer",
+      "mujeres",
+      "femenino"
+    ],
+    "male": [
+      "m",
+      "man",
+      "men",
+      "mens",
+      "men's",
+      "herren",
+      "mann",
+      "männlich",
+      "maennlich",
+      "homme",
+      "hommes",
+      "maschile",
+      "uomo",
+      "hombre",
+      "masculino"
+    ],
+    "unisex": [
+      "unisexe",
+      "uni",
+      "all",
+      "neutral",
+      "mixte",
+      "mixed",
+      "alle"
+    ]
+  }
+}

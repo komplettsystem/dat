@@ -1,0 +1,128 @@
+{
+ "name": "color_names",
+ "kind": "closed",
+ "description": "Common colour names, for finding a colour in free text.",
+ "sources": [],
+ "unverified": [
+  "Own definition: values and spellings are not taken from any specification. Used to find values in free text."
+ ],
+ "values": {
+  "black": [
+   "schwarz",
+   "noir",
+   "nero",
+   "negro"
+  ],
+  "white": [
+   "weiss",
+   "weiß",
+   "blanc",
+   "bianco",
+   "blanco"
+  ],
+  "grey": [
+   "gray",
+   "grau",
+   "gris",
+   "grigio"
+  ],
+  "silver": [
+   "silber",
+   "argent",
+   "argento",
+   "plata"
+  ],
+  "gold": [
+   "golden",
+   "or",
+   "oro",
+   "dorado"
+  ],
+  "red": [
+   "rot",
+   "rouge",
+   "rosso",
+   "rojo"
+  ],
+  "orange": [
+   "arancione",
+   "naranja"
+  ],
+  "yellow": [
+   "gelb",
+   "jaune",
+   "giallo",
+   "amarillo"
+  ],
+  "green": [
+   "grün",
+   "gruen",
+   "vert",
+   "verde"
+  ],
+  "dark green": [
+   "forest green",
+   "dunkelgrün"
+  ],
+  "blue": [
+   "blau",
+   "bleu",
+   "blu",
+   "azul"
+  ],
+  "navy blue": [
+   "navy",
+   "marineblau",
+   "bleu marine",
+   "blu navy"
+  ],
+  "light blue": [
+   "hellblau",
+   "bleu clair",
+   "azzurro",
+   "celeste"
+  ],
+  "turquoise": [
+   "türkis",
+   "turchese",
+   "turquesa"
+  ],
+  "purple": [
+   "violet",
+   "lila",
+   "viola",
+   "morado"
+  ],
+  "pink": [
+   "rosa",
+   "rose",
+   "rosé"
+  ],
+  "brown": [
+   "braun",
+   "marron",
+   "marrone",
+   "marrón"
+  ],
+  "beige": [
+   "creme",
+   "cream",
+   "crème",
+   "crema"
+  ],
+  "khaki": [
+   "kaki"
+  ],
+  "burgundy": [
+   "bordeaux",
+   "weinrot",
+   "bordeaux red"
+  ],
+  "multicolor": [
+   "multicolour",
+   "multi-color",
+   "bunt",
+   "multicolore"
+  ]
+ }
+}

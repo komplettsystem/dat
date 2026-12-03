@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #666; --line: #d6d6d6; --accent: #1a56db; --bad: #b42318; --ok: #067647; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f2; --bg: #17181a; --muted: #a0a0a0; --line: #3a3b3d; --accent: #7aa7ff; --bad: #ff8a80; --ok: #6ee7a8; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+section { margin-bottom: 1rem; }
+input, select, button { font: inherit; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); color: var(--fg); }
+input[type=password], input[type=text], select { width: 100%; max-width: 100%; margin: .25rem 0 .5rem; }
+button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+button.quiet { background: transparent; color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+label { display: block; margin: .5rem 0; }
+.hint, .muted { color: var(--muted); font-size: .9rem; }
+.msg { min-height: 1.4rem; margin: .5rem 0; }
+.msg.bad { color: var(--bad); }
+.msg.ok { color: var(--ok); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .4rem .3rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+ul { padding-left: 1.2rem; }
+code, .token { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.token { display: block; word-break: break-all; padding: .7rem; border: 1px solid var(--line); border-radius: .4rem; margin: .5rem 0; }
+.trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem 2rem; }
+.draft { background: #fff3bf; color: #5c4400; padding: .6rem .8rem; border-radius: .4rem; }
+textarea { font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; width: 100%; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--bg); color: var(--fg); }
+.mapping { white-space: pre-wrap; word-break: break-word; padding: .7rem; border: 1px solid var(--line); border-radius: .4rem; font: .9rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
+label.check { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; }

@@ -1,0 +1,2 @@
+{"name": "test_availability", "kind": "closed", "description": "test list",
+ "values": {"in_stock": ["in stock", "yes", "available"], "out_of_stock": ["out of stock", "no"]}}

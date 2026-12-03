@@ -1,0 +1,32 @@
+{
+  "name": "google_energy_efficiency_class",
+  "kind": "closed",
+  "description": "Values of energy_efficiency_class, min_energy_efficiency_class and max_energy_efficiency (only for products targeting Switzerland, Norway or the United Kingdom).",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The page's list for the minimum and maximum classes omits A+ (A+++, A++, A, B ... G) while the energy_efficiency_class list includes it. One shared vocabulary with A+ is used for all three fields."
+  ],
+  "values": {
+    "A+++": [
+      "a plus plus plus"
+    ],
+    "A++": [
+      "a plus plus"
+    ],
+    "A+": [
+      "a plus"
+    ],
+    "A": [],
+    "B": [],
+    "C": [],
+    "D": [],
+    "E": [],
+    "F": [],
+    "G": []
+  }
+}

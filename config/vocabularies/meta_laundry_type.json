@@ -1,0 +1,45 @@
+{
+  "name": "meta_laundry_type",
+  "kind": "closed",
+  "description": "Values of the home listing field laundry_type (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "in_unit": [
+      "in unit",
+      "in-unit",
+      "in der wohnung",
+      "dans le logement",
+      "nell'unità",
+      "en la vivienda"
+    ],
+    "in_building": [
+      "in building",
+      "in-building",
+      "im gebäude",
+      "im gebaeude",
+      "dans l'immeuble",
+      "nell'edificio",
+      "en el edificio"
+    ],
+    "other": [
+      "sonstige",
+      "autre",
+      "altro",
+      "otro"
+    ],
+    "none": [
+      "no",
+      "no laundry",
+      "keine",
+      "aucune",
+      "nessuna",
+      "ninguna"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "customer": "acme",
+  "description": "German shop; says ja/nein for stock; always sells in euro.",
+  "hints": {"price": "price_eur holds German-format prices"},
+  "pins": {"currency": [{"op": "const", "value": "EUR"}]},
+  "synonyms": {"test_availability": {"in_stock": ["ja"], "out_of_stock": ["nein"]}}
+}

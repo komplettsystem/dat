@@ -1,0 +1,2 @@
+{"name": "test_currency", "kind": "closed", "description": "test list",
+ "values": {"EUR": ["euro", "€"], "USD": ["us dollar"], "GBP": []}}

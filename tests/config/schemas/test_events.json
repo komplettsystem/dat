@@ -1,0 +1,11 @@
+{
+  "schema": "test_events", "vertical": "events", "kind": "events", "family": "own",
+  "description": "Small events schema for tests.",
+  "fields": {
+    "event_type": {"type": "enum", "values": ["view", "add_to_cart", "purchase"], "required": true, "description": "What the user did."},
+    "timestamp": {"type": "datetime", "required": true, "description": "When it happened, ISO 8601."},
+    "user_id": {"type": "string", "required": true, "description": "Pseudonymous user id."},
+    "product_id": {"type": "string", "required": false, "description": "Product the event refers to."},
+    "value": {"type": "number", "required": false, "description": "Order value for purchases."}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "meta_ac_type",
+  "kind": "closed",
+  "description": "Values of the home listing field ac_type (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "central": [
+      "central air",
+      "zentral",
+      "centrale",
+      "centralizado"
+    ],
+    "other": [
+      "sonstige",
+      "autre",
+      "altro",
+      "otro"
+    ],
+    "none": [
+      "no",
+      "no ac",
+      "keine",
+      "aucune",
+      "nessuna",
+      "ninguno"
+    ]
+  }
+}

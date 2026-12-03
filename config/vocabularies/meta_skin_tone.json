@@ -1,0 +1,43 @@
+{
+  "name": "meta_skin_tone",
+  "kind": "closed",
+  "description": "Skin tone a beauty product is targeted for (category-specific field skin_tone).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/health-beauty.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "Fair": [
+      "pale"
+    ],
+    "Light": [
+      "hell",
+      "clair",
+      "chiaro",
+      "claro"
+    ],
+    "Medium": [
+      "mittel",
+      "moyen",
+      "medio"
+    ],
+    "Neutral": [
+      "neutre",
+      "neutro"
+    ],
+    "Olive": [
+      "oliv",
+      "olivâtre",
+      "oliva"
+    ],
+    "Dark": [
+      "dunkel",
+      "foncé",
+      "scuro",
+      "oscuro"
+    ]
+  }
+}

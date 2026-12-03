@@ -1,0 +1,41 @@
+{
+  "name": "meta_content_type",
+  "kind": "closed",
+  "description": "Values of custom_data.content_type: product when content_ids or contents hold product IDs, product_group when they hold product group IDs.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/meta-pixel/reference.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/custom-data.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/meta-pixel/implementation/conversion-tracking.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Spellings other than the canonical values are customer-spelling guesses, not taken from the documentation."
+  ],
+  "values": {
+    "product": [
+      "products",
+      "item",
+      "sku",
+      "produkt",
+      "produit"
+    ],
+    "product_group": [
+      "product group",
+      "productgroup",
+      "group",
+      "item group",
+      "item_group",
+      "variant group",
+      "produktgruppe",
+      "groupe de produits"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "google_condition",
+  "kind": "closed",
+  "description": "Values of the condition attribute: new, refurbished, used.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "new": [
+      "brand new",
+      "new in box",
+      "nib",
+      "neu",
+      "neuware",
+      "nagelneu",
+      "neuf",
+      "nouveau",
+      "nuovo",
+      "nuevo"
+    ],
+    "refurbished": [
+      "refurb",
+      "renewed",
+      "reconditioned",
+      "generalüberholt",
+      "generalueberholt",
+      "aufbereitet",
+      "überholt",
+      "ueberholt",
+      "reconditionné",
+      "reconditionne",
+      "remis à neuf",
+      "ricondizionato",
+      "reacondicionado"
+    ],
+    "used": [
+      "second hand",
+      "secondhand",
+      "second-hand",
+      "pre-owned",
+      "preowned",
+      "pre owned",
+      "gebraucht",
+      "occasion",
+      "d'occasion",
+      "usato",
+      "usado",
+      "de segunda mano"
+    ]
+  }
+}

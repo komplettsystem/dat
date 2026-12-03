@@ -1,0 +1,154 @@
+{
+  "name": "meta_event_name",
+  "kind": "closed",
+  "description": "Meta Pixel standard events, usable as event_name in the Conversions API. Custom event names are also allowed by Meta and are not listed here.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/meta-pixel/reference.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/meta-pixel/implementation/conversion-tracking.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The Pixel reference lists 17 standard events; PageView is not in that table but the conversion tracking page says the Pixel calls fbq('track', 'PageView') automatically and calls it a PageView standard event.",
+    "All spellings other than the canonical names are customer-spelling guesses, not taken from the documentation."
+  ],
+  "values": {
+    "PageView": [
+      "pageview",
+      "page view",
+      "page_view",
+      "pv"
+    ],
+    "ViewContent": [
+      "view content",
+      "view_content",
+      "view item",
+      "view_item",
+      "view product",
+      "product view",
+      "produkt ansehen",
+      "voir le produit"
+    ],
+    "Search": [
+      "site search",
+      "suche",
+      "recherche"
+    ],
+    "AddToCart": [
+      "atc",
+      "add to cart",
+      "add_to_cart",
+      "added to cart",
+      "in den warenkorb",
+      "zum warenkorb hinzugefügt",
+      "ajout au panier",
+      "ajouter au panier"
+    ],
+    "AddToWishlist": [
+      "add to wishlist",
+      "add_to_wishlist",
+      "add to wish list",
+      "zur wunschliste hinzugefügt",
+      "ajout à la liste de souhaits"
+    ],
+    "InitiateCheckout": [
+      "initiate checkout",
+      "begin checkout",
+      "begin_checkout",
+      "start checkout",
+      "checkout start",
+      "checkout started",
+      "checkout begonnen",
+      "début de la commande"
+    ],
+    "AddPaymentInfo": [
+      "add payment info",
+      "add_payment_info",
+      "payment info added",
+      "zahlungsinformationen hinzugefügt",
+      "ajout des informations de paiement"
+    ],
+    "Purchase": [
+      "buy",
+      "order",
+      "checkout complete",
+      "checkout completed",
+      "bestellung",
+      "kauf",
+      "achat",
+      "commande",
+      "transaction"
+    ],
+    "Lead": [
+      "lead",
+      "generate lead",
+      "generate_lead",
+      "new lead",
+      "lead generated"
+    ],
+    "CompleteRegistration": [
+      "complete registration",
+      "sign up",
+      "sign_up",
+      "signup",
+      "register",
+      "registration",
+      "registrierung",
+      "inscription"
+    ],
+    "Contact": [
+      "kontakt",
+      "contact us"
+    ],
+    "CustomizeProduct": [
+      "customize product",
+      "product customization",
+      "produkt anpassen"
+    ],
+    "Donate": [
+      "donation",
+      "spende",
+      "don"
+    ],
+    "FindLocation": [
+      "find location",
+      "store locator",
+      "find store",
+      "filialsuche",
+      "trouver un magasin"
+    ],
+    "Schedule": [
+      "book appointment",
+      "appointment",
+      "termin buchen",
+      "prise de rendez-vous"
+    ],
+    "StartTrial": [
+      "start trial",
+      "free trial",
+      "trial started",
+      "testversion starten",
+      "essai gratuit"
+    ],
+    "SubmitApplication": [
+      "submit application",
+      "apply",
+      "application",
+      "bewerbung",
+      "candidature"
+    ],
+    "Subscribe": [
+      "subscribed",
+      "abonnieren",
+      "s'abonner"
+    ]
+  }
+}

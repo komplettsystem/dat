@@ -1,0 +1,98 @@
+{
+  "name": "google_availability",
+  "kind": "closed",
+  "description": "Values of the availability attribute: in_stock, out_of_stock, preorder, backorder.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Only the four values on the specification page are canonical. The availability attribute page (answer 12472827) was not fetched.",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "in_stock": [
+      "in stock",
+      "instock",
+      "in-stock",
+      "available",
+      "yes",
+      "y",
+      "true",
+      "1",
+      "auf lager",
+      "lagernd",
+      "verfügbar",
+      "verfuegbar",
+      "sofort lieferbar",
+      "lieferbar",
+      "en stock",
+      "disponible",
+      "en existencia",
+      "en inventario",
+      "disponibile",
+      "in magazzino",
+      "a magazzino"
+    ],
+    "out_of_stock": [
+      "out of stock",
+      "outofstock",
+      "out-of-stock",
+      "sold out",
+      "soldout",
+      "unavailable",
+      "not available",
+      "no",
+      "n",
+      "false",
+      "0",
+      "ausverkauft",
+      "nicht auf lager",
+      "nicht verfügbar",
+      "nicht verfuegbar",
+      "vergriffen",
+      "épuisé",
+      "epuise",
+      "rupture de stock",
+      "non disponible",
+      "esaurito",
+      "non disponibile",
+      "agotado",
+      "sin stock",
+      "sin existencias",
+      "no disponible"
+    ],
+    "preorder": [
+      "pre-order",
+      "pre order",
+      "preordered",
+      "pre-ordered",
+      "vorbestellung",
+      "vorbestellbar",
+      "précommande",
+      "precommande",
+      "pré-commande",
+      "preordine",
+      "pre-ordine",
+      "preventa",
+      "pre-venta"
+    ],
+    "backorder": [
+      "back-order",
+      "back order",
+      "backordered",
+      "on backorder",
+      "nachbestellbar",
+      "nachlieferung",
+      "en réapprovisionnement",
+      "en reapprovisionnement",
+      "in arrivo",
+      "riassortimento",
+      "pedido pendiente",
+      "en reposición",
+      "en reposicion"
+    ]
+  }
+}

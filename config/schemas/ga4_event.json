@@ -1,0 +1,489 @@
+{
+ "schema": "ga4_event",
+ "vertical": "events",
+ "kind": "events",
+ "family": "google",
+ "description": "Google Analytics 4 event for the Measurement Protocol: one row is one event with its name, user identifiers and the documented recommended-event parameters.",
+ "sources": [
+  {
+   "url": "https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "url": "https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference?client_type=gtag",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "url": "https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events",
+   "retrieved": "2026-11-30"
+  },
+  {
+   "url": "https://developers.google.com/analytics/devguides/collection/ga4/reference/events",
+   "retrieved": "2026-11-30"
+  }
+ ],
+ "unverified": [
+  "Whether parameters outside the documented recommended events (custom event parameters, other automatically collected events such as page_view) are accepted without error was not checked; Google Analytics also accepts custom events, but custom parameter names are not listed here.",
+  "Required flags for client_id and app_instance_id are false in this file because each is required only for its stream type; the documentation marks client_id Required (web) and app_instance_id Required (app).",
+  "The types of timestamp_micros, session_id and engagement_time_msec are documented as number; they are typed integer here because they are whole-number timestamps, durations and ids.",
+  "Item parameters are documented as a table inside each ecommerce event; they are described in the items field and not modelled as separate fields. Items were not checked to be identical across all events beyond add_payment_info, add_shipping_info, add_to_cart.",
+  "Parameter names that occur in several events (value, currency, method, level, item_id, item_name, quantity) are merged into one field; the per-event semantics are in the description or note.",
+  "The gtag.js recommended-events page was read only for the event list and for level_end, level_start, and the purchase parameters; parameters on the Firebase and Tag Manager variants of that page were not compared.",
+  "Event-level requirement of the 'Yes*' marks (currency, value) is conditional on the documentation's wording 'if you set value then currency is required'; it is kept as required_when text, not enforced."
+ ],
+ "fields": {
+  "name": {
+   "type": "enum",
+   "required": true,
+   "description": "Name of the event. Event names must be 40 characters or fewer.",
+   "note": "Google Analytics also accepts custom event names; the vocabulary lists the recommended events only.",
+   "vocabulary": "ga4_event_name",
+   "max_length": 40,
+   "open": true
+  },
+  "client_id": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "Identifier for a user instance of a web client: two positive numbers joined by a period (recommended), or the full value of a client ID cookie.",
+   "required_when": "Required for web streams. App streams use app_instance_id instead."
+  },
+  "app_instance_id": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "Unique identifier for a specific installation of a Firebase app. Not the same as a web client_id.",
+   "required_when": "Required for App streams (use it instead of client_id)."
+  },
+  "user_id": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "A unique identifier for a user. Can include only utf-8 characters."
+  },
+  "timestamp_micros": {
+   "type": "integer",
+   "required": false,
+   "description": "A Unix timestamp in microseconds (not milliseconds) for the time of the event. Set only to record events that happened in the past; events can be backdated up to 72 hours.",
+   "note": "The documentation types this as number."
+  },
+  "session_id": {
+   "personal": true,
+   "type": "integer",
+   "required": false,
+   "description": "A positive number that identifies the user session; must match ^\\d+$. Needed for events to count correctly in session and engagement metrics.",
+   "note": "Common event parameter, sent in params. The documentation types this as number."
+  },
+  "engagement_time_msec": {
+   "type": "integer",
+   "required": false,
+   "description": "The duration of user engagement, in milliseconds, since the preceding event. Needed for engagement metrics and Realtime.",
+   "note": "Common event parameter, sent in params. The documentation types this as number."
+  },
+  "ip_override": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "IP address Google Analytics uses to derive geographic information for the request. Ignored if user_location is sent."
+  },
+  "user_location.city": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "The city's name. If the city is in the US, also set country_id and region_id."
+  },
+  "user_location.region_id": {
+   "type": "string",
+   "required": false,
+   "description": "The ISO 3166 country and subdivision, for example US-CA, GB-LND, CN-HK."
+  },
+  "user_location.country_id": {
+   "type": "string",
+   "required": false,
+   "description": "The country in ISO 3166-1 alpha-2 format, for example US, AU, ES, FR.",
+   "vocabulary": "iso_country"
+  },
+  "user_location.subcontinent_id": {
+   "type": "string",
+   "required": false,
+   "description": "The subcontinent in UN M49 format, for example 011, 021, 030, 039."
+  },
+  "user_location.continent_id": {
+   "type": "string",
+   "required": false,
+   "description": "The continent in UN M49 format, for example 002, 019, 142, 150."
+  },
+  "device.category": {
+   "type": "string",
+   "required": false,
+   "description": "The category of the device, for example desktop, tablet, mobile, smart TV."
+  },
+  "device.language": {
+   "type": "string",
+   "required": false,
+   "description": "The language in ISO 639-1 format, for example en, en-US."
+  },
+  "device.screen_resolution": {
+   "type": "string",
+   "required": false,
+   "description": "The resolution of the device, formatted as WIDTHxHEIGHT, for example 1280x2856."
+  },
+  "device.operating_system": {
+   "type": "string",
+   "required": false,
+   "description": "The operating system or platform, for example MacOS."
+  },
+  "device.operating_system_version": {
+   "type": "string",
+   "required": false,
+   "description": "The version of the operating system or platform, for example 13.5."
+  },
+  "device.model": {
+   "type": "string",
+   "required": false,
+   "description": "The model of the device, for example Pixel 9 Pro."
+  },
+  "device.brand": {
+   "type": "string",
+   "required": false,
+   "description": "The brand of the device, for example Google, Samsung."
+  },
+  "device.browser": {
+   "type": "string",
+   "required": false,
+   "description": "The brand or type of browser, for example Chrome, Firefox."
+  },
+  "device.browser_version": {
+   "type": "string",
+   "required": false,
+   "description": "The version of the browser, for example 136.0.7103.60."
+  },
+  "consent.ad_user_data": {
+   "type": "enum",
+   "required": false,
+   "description": "Consent for sending user data from the request's events and user properties to Google for advertising purposes. Either GRANTED or DENIED.",
+   "vocabulary": "ga4_consent"
+  },
+  "consent.ad_personalization": {
+   "type": "enum",
+   "required": false,
+   "description": "Consent for personalized advertising for the user. Either GRANTED or DENIED.",
+   "vocabulary": "ga4_consent"
+  },
+  "user_properties": {
+   "personal": true,
+   "type": "json",
+   "required": false,
+   "description": "The user properties for the measurement. Up to 25 user properties per request; names 24 characters or fewer, values 36 characters or fewer."
+  },
+  "currency": {
+   "type": "string",
+   "required": false,
+   "description": "Currency of the items or value associated with the event, in 3-letter ISO 4217 format.",
+   "required_when": "Required if value is set, for revenue metrics to be computed accurately. Documented as 'Yes*' for add_payment_info, add_shipping_info, add_to_cart, add_to_wishlist, begin_checkout, in_app_purchase, purchase, refund, remove_from_cart, view_cart, view_item, view_item_list, close_unconvert_lead, disqualify_lead, generate_lead, qualify_lead, working_lead. Optional for ad_impression and close_convert_lead.",
+   "vocabulary": "iso_currency"
+  },
+  "value": {
+   "type": "number",
+   "required": false,
+   "description": "The monetary value of the event. For ecommerce events, the sum of (price * quantity) for all items in items, without shipping or tax.",
+   "required_when": "Documented as 'Yes*' (typically required for meaningful reporting) for add_payment_info, add_shipping_info, add_to_cart, add_to_wishlist, begin_checkout, in_app_purchase, purchase, refund, remove_from_cart, view_cart, view_item, close_unconvert_lead, disqualify_lead, generate_lead, qualify_lead, working_lead; required for spend_virtual_currency. Optional for ad_impression, close_convert_lead, earn_virtual_currency. Required if currency is set.",
+   "note": "Not listed for view_item_list. For virtual-currency events it is the value of the virtual currency."
+  },
+  "transaction_id": {
+   "type": "string",
+   "required": false,
+   "description": "The unique identifier of a transaction. Helps avoid duplicate purchase events.",
+   "required_when": "Required for purchase and refund. Optional for in_app_purchase."
+  },
+  "coupon": {
+   "type": "string",
+   "required": false,
+   "description": "The coupon name/code associated with the event. Event-level and item-level coupon are independent.",
+   "note": "Used by add_payment_info, add_shipping_info, begin_checkout, purchase, refund."
+  },
+  "shipping": {
+   "type": "number",
+   "required": false,
+   "description": "Shipping cost associated with a transaction.",
+   "note": "Used by purchase and refund."
+  },
+  "tax": {
+   "type": "number",
+   "required": false,
+   "description": "Tax cost associated with a transaction.",
+   "note": "Used by purchase and refund."
+  },
+  "customer_type": {
+   "type": "enum",
+   "required": false,
+   "description": "Is the conversion from a new or returning customer? Do not specify a value if there is uncertainty (for example a guest checkout).",
+   "note": "Used by purchase. The documentation recommends a 540-day window for 'new'.",
+   "vocabulary": "ga4_customer_type"
+  },
+  "payment_type": {
+   "type": "string",
+   "required": false,
+   "description": "The chosen method of payment.",
+   "note": "Used by add_payment_info."
+  },
+  "shipping_tier": {
+   "type": "string",
+   "required": false,
+   "description": "The shipping tier (for example Ground, Air, Next-day) selected for delivery of the purchased item.",
+   "note": "Used by add_shipping_info."
+  },
+  "items": {
+   "type": "json",
+   "required": false,
+   "description": "Array of item objects (Array<Item>) for ecommerce events. Item parameters: item_id (string; one of item_id or item_name is required), item_name (string), affiliation, coupon, discount (number, unit discount), index (number, position in a list), item_brand, item_category, item_category2, item_category3, item_category4, item_category5, item_list_id, item_list_name, item_variant, location_id (Google Place ID recommended), price (number, unit price; if a discount applies set price to the discounted unit price), quantity (number; 1 if not set). Up to 27 custom parameters may be added to an item.",
+   "required_when": "Required for add_payment_info, add_shipping_info, add_to_cart, add_to_wishlist, begin_checkout, purchase, remove_from_cart, select_item, view_cart, view_item, view_item_list, view_promotion. Optional for refund and select_promotion."
+  },
+  "item_list_id": {
+   "type": "string",
+   "required": false,
+   "description": "The ID of the list in which the item was presented to the user. Ignored if set at the item level.",
+   "note": "Used by select_item and view_item_list."
+  },
+  "item_list_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the list in which the item was presented to the user. Ignored if set at the item level.",
+   "note": "Used by select_item and view_item_list."
+  },
+  "creative_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the promotional creative.",
+   "note": "Used by select_promotion and view_promotion."
+  },
+  "creative_slot": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the promotional creative slot associated with the event.",
+   "note": "Used by select_promotion and view_promotion."
+  },
+  "promotion_id": {
+   "type": "string",
+   "required": false,
+   "description": "The ID of the promotion associated with the event.",
+   "note": "Used by select_promotion and view_promotion."
+  },
+  "promotion_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the promotion associated with the event.",
+   "note": "Used by select_promotion and view_promotion."
+  },
+  "search_term": {
+   "type": "string",
+   "required": false,
+   "description": "The term that was searched for.",
+   "required_when": "Required for the search event. Optional for view_search_results."
+  },
+  "method": {
+   "type": "string",
+   "required": false,
+   "description": "The method used to login, sign up or share (for example Google, Twitter).",
+   "note": "Used by login, sign_up and share."
+  },
+  "content_type": {
+   "type": "string",
+   "required": false,
+   "description": "The type of selected or shared content (for example product, image).",
+   "note": "Used by select_content and share."
+  },
+  "content_id": {
+   "type": "string",
+   "required": false,
+   "description": "An identifier for the content that was selected. The value must include at least one non-numeric character.",
+   "note": "Used by select_content. The share event uses item_id for the shared content."
+  },
+  "item_id": {
+   "type": "string",
+   "required": false,
+   "description": "The ID of the shared content.",
+   "note": "Event parameter of the share event; not the item_id inside items."
+  },
+  "item_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the item the virtual currency is being used for.",
+   "note": "Event parameter of spend_virtual_currency; not the item_name inside items."
+  },
+  "lead_source": {
+   "type": "string",
+   "required": false,
+   "description": "The source of the lead.",
+   "note": "Used by generate_lead."
+  },
+  "lead_status": {
+   "type": "string",
+   "required": false,
+   "description": "The status of the lead.",
+   "note": "Used by qualify_lead and working_lead."
+  },
+  "unconvert_lead_reason": {
+   "type": "string",
+   "required": false,
+   "description": "The reason the lead was unconverted.",
+   "note": "Used by close_unconvert_lead."
+  },
+  "disqualified_lead_reason": {
+   "type": "string",
+   "required": false,
+   "description": "The reason a lead was marked as disqualified.",
+   "note": "Used by disqualify_lead."
+  },
+  "virtual_currency_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the virtual currency.",
+   "required_when": "Required for spend_virtual_currency; optional for earn_virtual_currency."
+  },
+  "group_id": {
+   "type": "string",
+   "required": false,
+   "description": "The ID of the group.",
+   "note": "Used by join_group."
+  },
+  "level": {
+   "type": "number",
+   "required": false,
+   "description": "The level of the character (level_up) or the level for the score (post_score).",
+   "note": "Used by level_up and post_score."
+  },
+  "level_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the level.",
+   "note": "Used by level_start and level_end."
+  },
+  "success": {
+   "type": "boolean",
+   "required": false,
+   "description": "Set to true if the level was completed successfully.",
+   "note": "Used by level_end."
+  },
+  "character": {
+   "type": "string",
+   "required": false,
+   "description": "The character that leveled up or that achieved the score.",
+   "note": "Used by level_up and post_score."
+  },
+  "score": {
+   "type": "number",
+   "required": false,
+   "description": "The score to post.",
+   "required_when": "Required for post_score."
+  },
+  "achievement_id": {
+   "type": "string",
+   "required": false,
+   "description": "The id of the achievement that was unlocked.",
+   "required_when": "Required for unlock_achievement."
+  },
+  "screen_class": {
+   "type": "string",
+   "required": false,
+   "description": "The class of the screen.",
+   "note": "Used by screen_view (App streams only)."
+  },
+  "screen_name": {
+   "type": "string",
+   "required": false,
+   "description": "The name of the screen.",
+   "note": "Used by screen_view (App streams only)."
+  },
+  "ad_platform": {
+   "type": "string",
+   "required": false,
+   "description": "The ad platform.",
+   "note": "Used by ad_impression (App streams only)."
+  },
+  "ad_source": {
+   "type": "string",
+   "required": false,
+   "description": "The ad source.",
+   "note": "Used by ad_impression."
+  },
+  "ad_format": {
+   "type": "string",
+   "required": false,
+   "description": "The ad format.",
+   "note": "Used by ad_impression."
+  },
+  "ad_unit_name": {
+   "type": "string",
+   "required": false,
+   "description": "The ad unit name.",
+   "note": "Used by ad_impression."
+  },
+  "product_id": {
+   "type": "string",
+   "required": false,
+   "description": "The ID of the product.",
+   "note": "Used by in_app_purchase (App streams only)."
+  },
+  "quantity": {
+   "type": "number",
+   "required": false,
+   "description": "Item quantity. If not set, quantity is set to 1.",
+   "note": "Event parameter of in_app_purchase; not the quantity inside items."
+  },
+  "subscription": {
+   "type": "boolean",
+   "required": false,
+   "description": "Indicates if the purchase is a subscription. Defaults to false.",
+   "note": "Used by in_app_purchase."
+  },
+  "free_trial": {
+   "type": "boolean",
+   "required": false,
+   "description": "Indicates if the event is for a free trial of a subscription. Defaults to false.",
+   "note": "Used by in_app_purchase."
+  },
+  "price_is_discounted": {
+   "type": "boolean",
+   "required": false,
+   "description": "Indicates if the price is discounted. Defaults to false.",
+   "note": "Used by in_app_purchase."
+  },
+  "campaign_id": {
+   "type": "string",
+   "required": false,
+   "description": "The campaign id.",
+   "note": "Used by campaign_details."
+  },
+  "campaign": {
+   "type": "string",
+   "required": false,
+   "description": "The name used to identify a specific promotion or strategic campaign.",
+   "note": "Used by campaign_details."
+  },
+  "source": {
+   "type": "string",
+   "required": false,
+   "description": "The campaign traffic source (for example google, email).",
+   "note": "Used by campaign_details."
+  },
+  "medium": {
+   "type": "string",
+   "required": false,
+   "description": "The campaign medium (for example email, cost-per-click).",
+   "note": "Used by campaign_details."
+  },
+  "term": {
+   "type": "string",
+   "required": false,
+   "description": "The campaign term used with paid search to supply the keywords for ads.",
+   "note": "Used by campaign_details."
+  },
+  "content": {
+   "type": "string",
+   "required": false,
+   "description": "The campaign content used for A/B testing and content-targeted ads.",
+   "note": "Used by campaign_details."
+  }
+ }
+}

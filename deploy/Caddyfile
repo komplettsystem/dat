@@ -1,0 +1,12 @@
+{$DOMAIN} {
+	encode gzip
+	request_body {
+		max_size {$MAX_UPLOAD:100MB}
+	}
+	handle /mcp* {
+		reverse_proxy app:8001
+	}
+	handle {
+		reverse_proxy app:8000
+	}
+}

@@ -1,0 +1,4 @@
+{
+  "customer": "fixedkey",
+  "merge": {"primary": "catalog", "key": {"catalog": "sku", "stock": "item_id"}, "how": "left"}
+}

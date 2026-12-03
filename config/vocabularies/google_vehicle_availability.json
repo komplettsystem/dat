@@ -1,0 +1,26 @@
+{
+  "name": "google_vehicle_availability",
+  "kind": "closed",
+  "description": "Value of the vehicle ads availability attribute: only build_to_order exists; omit the attribute for other offers.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "build_to_order": [
+      "build to order",
+      "bto",
+      "made to order",
+      "auf bestellung",
+      "sur commande",
+      "su ordinazione",
+      "bajo pedido",
+      "a pedido"
+    ]
+  }
+}

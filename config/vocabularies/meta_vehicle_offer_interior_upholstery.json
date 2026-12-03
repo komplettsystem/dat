@@ -1,0 +1,36 @@
+{
+  "name": "meta_vehicle_offer_interior_upholstery",
+  "kind": "closed",
+  "description": "Type of interior upholstery in the automotive model ads feed.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "LEATHER": [
+      "leder",
+      "cuir",
+      "pelle",
+      "cuero"
+    ],
+    "FABRIC": [
+      "cloth",
+      "textile",
+      "stoff",
+      "tissu",
+      "tessuto",
+      "tela"
+    ],
+    "OTHER": [
+      "sonstige",
+      "sonstiges",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ]
+  }
+}

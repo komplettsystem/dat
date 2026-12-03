@@ -1,0 +1,75 @@
+{
+  "name": "google_gender",
+  "kind": "closed",
+  "description": "Values of the gender attribute.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "male": [
+      "m",
+      "man",
+      "men",
+      "mens",
+      "men's",
+      "mann",
+      "herr",
+      "herren",
+      "männlich",
+      "maennlich",
+      "homme",
+      "hommes",
+      "masculin",
+      "uomo",
+      "uomini",
+      "maschio",
+      "maschile",
+      "hombre",
+      "hombres",
+      "masculino"
+    ],
+    "female": [
+      "f",
+      "woman",
+      "women",
+      "womens",
+      "women's",
+      "lady",
+      "ladies",
+      "frau",
+      "damen",
+      "dame",
+      "weiblich",
+      "femme",
+      "femmes",
+      "féminin",
+      "feminin",
+      "donna",
+      "donne",
+      "femminile",
+      "mujer",
+      "mujeres",
+      "femenino"
+    ],
+    "unisex": [
+      "uni-sex",
+      "gender neutral",
+      "gender-neutral",
+      "neutral",
+      "mixed",
+      "mixte",
+      "mixto",
+      "neutro",
+      "unisexe",
+      "unisexo",
+      "für alle",
+      "fuer alle"
+    ]
+  }
+}

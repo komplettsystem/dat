@@ -1,0 +1,228 @@
+{
+  "schema": "meta_home_listing",
+  "vertical": "real_estate",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta real estate ads feed for Advantage+ catalog ads and commerce: one row per home listing.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The full Home Listing reference (developers.facebook.com/docs/marketing-api/reference/home-listing) was not fetched; the page links it for a complete field list.",
+    "Country-specific required fields for commerce (Marketplace documentation) were not fetched.",
+    "Fields marked required are those the page marks required for both Advantage+ catalog ads and commerce.",
+    "The page repeats the example 'Menlo Park' for address.region and the country text for address.postal_code; those descriptions were written from the field names.",
+    "applink subfields are not described on this page; modelled as json after the flight and hotel pages."
+  ],
+  "fields": {
+    "home_listing_id": {
+      "type": "string",
+      "required": true,
+      "description": "Unique home (apartment/condo) listing ID; most granular ID possible."
+    },
+    "home_listing_group_id": {
+      "type": "string",
+      "required": false,
+      "description": "Building or apartment's unique ID; must be unique per group. Not applicable to Advantage+ catalog ads; optional for commerce."
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Title of the home listing."
+    },
+    "availability": {
+      "type": "enum",
+      "required": true,
+      "description": "Current availability of the home listing. For commerce the only supported value is for_rent.",
+      "vocabulary": "meta_home_availability"
+    },
+    "address.addr1": {
+      "type": "string",
+      "required": true,
+      "description": "Street address for the property; must be resolvable to its location.",
+      "note": "The field table calls this field address; the address object parameters call it addr1."
+    },
+    "address.city": {
+      "type": "string",
+      "required": true,
+      "description": "City where the property is located."
+    },
+    "address.region": {
+      "type": "string",
+      "required": true,
+      "description": "State, county, region or province for the property."
+    },
+    "address.country": {
+      "type": "string",
+      "required": true,
+      "description": "Country where the property is located.",
+      "vocabulary": "iso_country",
+      "note": "The spec examples use United States; the accepted forms were not checked."
+    },
+    "address.postal_code": {
+      "type": "string",
+      "required": true,
+      "description": "Postal or zip code of the property. Required unless the country has no postal-code system."
+    },
+    "latitude": {
+      "type": "number",
+      "required": true,
+      "description": "Latitude of the listing."
+    },
+    "longitude": {
+      "type": "number",
+      "required": true,
+      "description": "Longitude of the listing."
+    },
+    "neighborhood": {
+      "type": "string",
+      "required": false,
+      "description": "Listing neighborhood for the property; up to 20 (neighborhood[0], neighborhood[1] ...).",
+      "repeated": true,
+      "required_when": "Required for Advantage+ catalog ads; optional but strongly recommended for commerce."
+    },
+    "price": {
+      "type": "money",
+      "required": true,
+      "description": "Sale or rental price of the property: the cost, a space and the 3-letter ISO currency code."
+    },
+    "image[0].url": {
+      "type": "url",
+      "required": true,
+      "description": "URL of the listing image; JPG, GIF or PNG, up to 20 images (image[0].url, image[1].url ...), each up to 4 MB; minimum 500 x 500 px.",
+      "repeated": true
+    },
+    "image[0].tag[0]": {
+      "type": "string",
+      "required": false,
+      "description": "Tag that shows what is in the image; several tags per image are allowed (image[0].tag[0], image[0].tag[1] ...). INSTAGRAM_STANDARD_PREFERRED marks the default Instagram image and is case-sensitive.",
+      "repeated": true
+    },
+    "url": {
+      "type": "url",
+      "required": true,
+      "description": "Link to the property listing page; must be a valid URL."
+    },
+    "description": {
+      "type": "string",
+      "required": false,
+      "description": "Description of the property.",
+      "max_length": 5000,
+      "required_when": "Required for commerce; optional for Advantage+ catalog ads."
+    },
+    "num_beds": {
+      "type": "number",
+      "required": false,
+      "description": "Total number of bedrooms; can be 0 for studios.",
+      "required_when": "Required for commerce; optional for Advantage+ catalog ads."
+    },
+    "num_baths": {
+      "type": "number",
+      "required": false,
+      "description": "Total number of bathrooms. For commerce, must be 1 at minimum."
+    },
+    "num_rooms": {
+      "type": "number",
+      "required": false,
+      "description": "Total number of rooms of the property.",
+      "required_when": "Required for commerce; not applicable to Advantage+ catalog ads."
+    },
+    "property_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of property.",
+      "vocabulary": "meta_home_property_type"
+    },
+    "listing_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of property listing.",
+      "vocabulary": "meta_home_listing_type"
+    },
+    "area_size": {
+      "type": "integer",
+      "required": false,
+      "description": "Area or space of the floor plan's listing.",
+      "required_when": "Required for commerce; not applicable to Advantage+ catalog ads."
+    },
+    "area_unit": {
+      "type": "enum",
+      "required": false,
+      "description": "Unit of area_size: sq_ft or sq_m.",
+      "vocabulary": "meta_area_unit",
+      "required_when": "Required for commerce; not applicable to Advantage+ catalog ads."
+    },
+    "ac_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of air conditioning (commerce only).",
+      "vocabulary": "meta_ac_type"
+    },
+    "furnish_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of furniture available in the property (commerce only).",
+      "vocabulary": "meta_furnish_type"
+    },
+    "heating_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of heating installed in the property (commerce only).",
+      "vocabulary": "meta_heating_type"
+    },
+    "laundry_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of laundry available (commerce only).",
+      "vocabulary": "meta_laundry_type"
+    },
+    "num_units": {
+      "type": "integer",
+      "required": false,
+      "description": "Total number of units (apartments, condos) available for rent."
+    },
+    "parking_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Type of parking available on the property (commerce only).",
+      "vocabulary": "meta_parking_type"
+    },
+    "partner_verification": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the partner company has verified the listing (commerce only).",
+      "vocabulary": "meta_partner_verification"
+    },
+    "year_built": {
+      "type": "string",
+      "required": false,
+      "description": "Year the property was built, 4-digit year (YYYY).",
+      "pattern": "^\\d{4}$"
+    },
+    "pet_policy": {
+      "type": "enum",
+      "required": false,
+      "description": "Pets allowed on the property (commerce only).",
+      "vocabulary": "meta_pet_policy"
+    },
+    "available_dates_price_config": {
+      "type": "json",
+      "required": false,
+      "description": "List of date ranges and prices at which the listing is available; each entry has start_date, end_date (ISO 8601, YYYY-MM-DD), rate (integer in cents), currency (required with rate) and interval (nightly, weekly, monthly, sale)."
+    },
+    "applink": {
+      "type": "json",
+      "required": false,
+      "description": "Deep link to the item's page in your mobile app (App Links): ios_url, ios_app_store_id, ios_app_name, iphone_*, ipad_*, android_url, android_package, android_app_name."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"name": "test_materials", "kind": "closed", "description": "test materials",
+ "values": {"cotton": ["baumwolle", "coton"], "leather": ["leder", "cuir"], "wool": ["wolle", "laine"], "steel": ["stahl", "acier"], "plastic": ["kunststoff", "plastique"]}}

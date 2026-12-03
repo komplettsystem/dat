@@ -1,0 +1,190 @@
+{
+  "name": "google_vehicle_body_style",
+  "kind": "closed",
+  "description": "Values of the vehicle ads body_style attribute.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14157085",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The older Content API page (answer 11190480) lists only ten body styles (convertible, coupe, crossover, full size van, hatchback, minivan, sedan, station wagon, suv, truck); the current attribute page and the data source specification list the 31 used here.",
+    "German 'Limousine' normally means a sedan, but `limousine` is Google's own value for a stretch limousine, so it stays canonical for limousine and the German word is not mapped to sedan.",
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "atv_sport": [
+      "atv sport"
+    ],
+    "atv_touring": [
+      "atv touring"
+    ],
+    "atv_utility": [
+      "atv utility"
+    ],
+    "atv_youth": [
+      "atv youth"
+    ],
+    "city_car": [
+      "city car",
+      "citycar",
+      "kleinwagen",
+      "citadine",
+      "utilitaria"
+    ],
+    "compact_suv": [
+      "compact suv",
+      "kompakt-suv",
+      "kompaktes suv",
+      "suv compact",
+      "suv compatto"
+    ],
+    "convertible": [
+      "cabrio",
+      "cabriolet",
+      "convertible",
+      "roadster",
+      "spider",
+      "descapotable",
+      "decapotabile",
+      "cabriolé",
+      "soft top"
+    ],
+    "coupe": [
+      "coupé",
+      "coupè",
+      "coupe sport"
+    ],
+    "crossover": [
+      "cuv",
+      "crossover suv"
+    ],
+    "full_size_van": [
+      "full size van",
+      "full-size van",
+      "transporter",
+      "fourgon",
+      "furgone",
+      "furgoneta",
+      "kastenwagen"
+    ],
+    "hatchback": [
+      "hatch",
+      "fließheck",
+      "fliessheck",
+      "5-door hatchback",
+      "berline compacte",
+      "berlina compacta"
+    ],
+    "limousine": [
+      "limo",
+      "stretch limo",
+      "stretch limousine"
+    ],
+    "minivan": [
+      "mini van",
+      "mpv",
+      "van",
+      "monospace",
+      "monovolume",
+      "minivan"
+    ],
+    "notchback": [
+      "notch back",
+      "stufenheck"
+    ],
+    "sedan": [
+      "saloon",
+      "berline",
+      "berlina",
+      "stufenheck-limousine",
+      "4-door sedan"
+    ],
+    "side_by_side": [
+      "side by side",
+      "sxs",
+      "side-by-side"
+    ],
+    "station_wagon": [
+      "station wagon",
+      "wagon",
+      "estate",
+      "kombi",
+      "break",
+      "familiare",
+      "giardinetta",
+      "familiar"
+    ],
+    "suv": [
+      "sport utility vehicle",
+      "geländewagen",
+      "gelaendewagen",
+      "4x4",
+      "suv tout terrain"
+    ],
+    "truck": [
+      "pickup",
+      "pick-up",
+      "pickup truck",
+      "pritschenwagen",
+      "camionnette",
+      "camioncino",
+      "camioneta"
+    ],
+    "ute": [
+      "utility",
+      "utility vehicle"
+    ],
+    "utv_recreational_utility": [
+      "utv recreational utility"
+    ],
+    "utv_sport": [
+      "utv sport"
+    ],
+    "utv_utility": [
+      "utv utility"
+    ],
+    "utv_youth": [
+      "utv youth"
+    ],
+    "class_a_motorhome": [
+      "class a motorhome",
+      "class a"
+    ],
+    "class_b_motorhome": [
+      "class b motorhome",
+      "class b",
+      "camper van",
+      "campervan"
+    ],
+    "class_c_motorhome": [
+      "class c motorhome",
+      "class c"
+    ],
+    "travel_trailer": [
+      "travel trailer",
+      "caravan",
+      "wohnwagen",
+      "caravane",
+      "roulotte",
+      "remolque de viaje"
+    ],
+    "fifth_wheel": [
+      "fifth wheel",
+      "5th wheel"
+    ],
+    "pop_up_camper": [
+      "pop up camper",
+      "popup camper",
+      "pop-up camper"
+    ],
+    "truck_camper": [
+      "truck camper"
+    ]
+  }
+}

@@ -1,0 +1,1906 @@
+{
+  "schema": "meta_commerce_product",
+  "vertical": "retail",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta (Facebook and Instagram) catalog product feed for ads and Shops: one row per product item.",
+  "sources": [
+    {
+      "url": "https://www.facebook.com/business/help/120325381656392",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-categories.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/cloth-access.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/home.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/jewelry.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/health-beauty.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/electronics.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/categories/baby.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Category-specific fields (for example ingredients for beauty products): the categories page was not fetched.",
+    "Help Center page was served in Italian; field names, values and examples were read from it, and the English fields page was read in full.",
+    "https://developers.facebook.com/docs/marketing-api/catalog/reference was fetched but only the navigation (first 40,000 of 250,084 characters) was read.",
+    "commerce_tax_category is named on the fields page but not described there; not modelled.",
+    "Individual applink subfields (android_class, windows_phone_*, web_should_fallback and others) are not modelled; applink is one json field.",
+    "Whether the fields page's Recommended / Additional labels or the Help Center's required list governs ingestion is not stated; required is taken from the Help Center list (id, title, description, availability, condition, price, link, image_link), with brand as conditional.",
+    "Product title, description and image specification pages (linked from the Help Center) were not fetched.",
+    "Other verticals' product fields (streaming media, apps, articles, professional services, activities) were not fetched.",
+    "Category-specific fields come from the six category pages under commerce-platform/catalog/categories (apparel, home, jewelry, health & beauty, electronics, baby) and the product-categories guide. All are optional; the guide says category-specific fields need a Google or Facebook product category on the item. The Business Help Center 'Category-specific fields' page was not fetched.",
+    "Category-specific attributes that already exist in this schema (color, brand, material, size, pattern, gender, age_group) were not touched. The category pages also list them: material, size and pattern per category, and color and brand as list or string in the electronics tables; the existing definitions were left unchanged.",
+    "The tables use 'list of strings' for several fields; they are written as string with repeated true. The page accepts a quoted comma list in one column or one column per value (field[0], field[1]).",
+    "Fields whose type differs between category tables were typed to cover both: battery_life (number of hours for electronics, number and unit for watches) and processor_speed are string; resolution is number; gemstone_cut, gemstone_weight and total_gemstone_weight follow the jewelry table (list, number, number) although the watches table differs.",
+    "Fields the page types as number or integer but gives sample values with units (screen_size, refresh_rate) are typed string.",
+    "The Health table names skin_care_concerns and the Beauty table skin_care_concern; both names are added as written.",
+    "The page writes 'screen size' (with a space) in some tables and screen_size in others; capacity/volume is written as one name in the Health & Beauty recommended table and is covered by capacity and volume. stand-by_time and self-timer_delay keep the page's hyphenated names.",
+    "Description errors on the source pages: baby_carrier_style and car_seat_facing_direction have each other's descriptions, backlight_technology repeats the audio_power_output description, throw_ratio describes a monitor refresh rate. The descriptions here follow the field names; the intended meaning was not confirmed.",
+    "Only skin_tone has a closed value list ('Allowed values') and became a vocabulary; other value lists on the pages are sample values (size_system, standard_features lists, and so on) and were not made closed. The standard_features note says the listed values are the only accepted inputs but the lists differ per category and were not merged.",
+    "Home Decor/Furniture 'size' (Twin, Queen, King) and Jewelry 'size' differ from the generic size field; not modelled separately. The 'Additional attributes' for health & beauty link to the Apparel Google category mapping on the page; the mapping pages were not fetched.",
+    "release_date is typed string because the spec format is MM-DD-YYYY (sample 9/19/2019), not ISO."
+  ],
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "A unique content ID for the item. Use the SKU if possible; each ID may appear once in the catalog and must differ from any item_group_id. Case-sensitive.",
+      "max_length": 100
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "A specific, relevant title for the item. Recommended under 65 characters to avoid cut-off.",
+      "max_length": 200
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "description": "A relevant description of the item. Plain text, no all-capitals, no links; must differ from the title.",
+      "max_length": 9999,
+      "note": "Help Center lists it as required for every item; the developer page says Advantage+ catalog ads require it."
+    },
+    "availability": {
+      "type": "enum",
+      "required": true,
+      "description": "The current availability of the item.",
+      "vocabulary": "meta_availability"
+    },
+    "condition": {
+      "type": "enum",
+      "required": true,
+      "description": "The condition of the item.",
+      "vocabulary": "meta_condition"
+    },
+    "price": {
+      "type": "money",
+      "required": true,
+      "description": "The price of the item: a number, a space and the three-letter ISO 4217 currency code, with a period as decimal separator and no currency symbol. One currency per feed."
+    },
+    "link": {
+      "type": "url",
+      "required": true,
+      "description": "The URL of the product page on the business's own website; must start with http:// or https://. Not a Facebook domain."
+    },
+    "image_link": {
+      "type": "url",
+      "required": true,
+      "description": "The URL of the main image of the item; JPEG or PNG, at least 500 x 500 pixels, under 8 MB."
+    },
+    "brand": {
+      "type": "string",
+      "required": false,
+      "description": "The brand name of the item.",
+      "max_length": 100,
+      "required_when": "Help Center lists brand as required for every product; the developer fields page asks for at least one of gtin, mpn or brand for Advantage+ catalog ads, unless identifier_exists is no or false.",
+      "note": "The two Meta pages differ on whether brand is mandatory."
+    },
+    "google_product_category": {
+      "type": "string",
+      "required": false,
+      "description": "The most specific Google product category, as category name (not case sensitive) or ID number. Provide this or fb_product_category.",
+      "vocabulary": "google_product_category"
+    },
+    "fb_product_category": {
+      "type": "string",
+      "required": false,
+      "description": "The most specific Facebook product category, as category name (not case sensitive) or ID number. Provide this or google_product_category."
+    },
+    "additional_image_link": {
+      "type": "url",
+      "required": false,
+      "description": "URLs of additional item images (Help Center: up to 20; developer page: up to 50), separated by commas or spaces; same image specification as image_link.",
+      "repeated": true
+    },
+    "video[0].url": {
+      "type": "url",
+      "required": false,
+      "description": "Direct download link to a product video (video[0].url default, up to video[19].url); not a player link such as YouTube; files up to 200 MB.",
+      "repeated": true
+    },
+    "rich_text_description": {
+      "type": "string",
+      "required": false,
+      "description": "A rich text (HTML) description for the item, used instead of description on surfaces that support it; description stays as the plain-text fallback.",
+      "max_length": 9999,
+      "note": "The limit is 9,999 bytes of sanitized HTML on the developer page; the Help Center lists supported tags p, b, i, ul, li."
+    },
+    "gtin": {
+      "type": "string",
+      "required": false,
+      "description": "Global Trade Item Number, digits only, no dashes or spaces: UPC 12, EAN 13, JAN 8 or 13, ISBN-13, ITF-14. Provide only if sure it is correct.",
+      "vocabulary": "gtin"
+    },
+    "mpn": {
+      "type": "string",
+      "required": false,
+      "description": "Manufacturer part number. Provide only if sure it is correct.",
+      "max_length": 100
+    },
+    "identifier_exists": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item has a gtin, mpn or brand. For Advantage+ catalog ads set no or false when it has none of them.",
+      "values": [
+        "yes",
+        "no",
+        "true",
+        "false"
+      ]
+    },
+    "item_group_id": {
+      "type": "string",
+      "required": false,
+      "description": "Groups variants of the same product (sizes, colors, patterns); the same ID for all variants. Case-sensitive; must differ from any id.",
+      "max_length": 100
+    },
+    "color": {
+      "type": "string",
+      "required": false,
+      "description": "The main color of the item, described in words, not a hex code.",
+      "max_length": 200,
+      "lookup": "color_names"
+    },
+    "size": {
+      "type": "string",
+      "required": false,
+      "description": "The size as a word, abbreviation or number such as Small, XL, 12, One size; a space between words and numbers, without the word size.",
+      "max_length": 200,
+      "required_when": "Required for selling in Shops, for specific product categories including clothing and shoes (Help Center)."
+    },
+    "gender": {
+      "type": "enum",
+      "required": false,
+      "description": "The gender the item is targeted toward.",
+      "vocabulary": "meta_gender"
+    },
+    "age_group": {
+      "type": "enum",
+      "required": false,
+      "description": "The age group the item is targeted toward.",
+      "vocabulary": "meta_age_group"
+    },
+    "material": {
+      "type": "string",
+      "required": false,
+      "description": "The material the item is made from, such as cotton, polyester, denim or leather.",
+      "max_length": 200,
+      "lookup": "material_names"
+    },
+    "pattern": {
+      "type": "string",
+      "required": false,
+      "description": "The pattern or graphic print on the item.",
+      "max_length": 100,
+      "lookup": "pattern_names"
+    },
+    "additional_variant_attribute": {
+      "type": "string",
+      "required": false,
+      "description": "Variant attributes that are not size, color, gender or pattern; up to 3 per item, written label:value pairs.",
+      "note": "Example from the spec: Scent:Fruity,Flavor:Strawberry"
+    },
+    "sale_price": {
+      "type": "money",
+      "required": false,
+      "description": "A discounted price lower than the full price, formatted like price."
+    },
+    "sale_price_effective_date": {
+      "type": "string",
+      "required": false,
+      "description": "Start and end of the sale as two ISO 8601 timestamps separated by a slash: YYYY-MM-DDTHH:MM±HH:MM/YYYY-MM-DDTHH:MM±HH:MM."
+    },
+    "checkout_url": {
+      "type": "url",
+      "required": false,
+      "description": "An HTTPS URL that adds this product to a cart and opens the checkout page."
+    },
+    "user_rating": {
+      "type": "number",
+      "required": false,
+      "description": "Average rating given on the business's website, from 0.0 to 5.0; use together with rating_count."
+    },
+    "rating_count": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of ratings for the product; use together with user_rating."
+    },
+    "vendor_id": {
+      "type": "string",
+      "required": false,
+      "description": "An ID representing the vendor, such as the seller, brand or merchant entity.",
+      "max_length": 100
+    },
+    "unit_price": {
+      "type": "json",
+      "required": false,
+      "description": "Unit price for items sold by a unit of measurement: value (positive float), currency (same as price) and unit (cl, cm, ct, cbm, ft, fl oz, gal, g, in, kg, l, m, mg, ml, oz, pt, lb, qt, sqft, sqm, yd). In CSV as unit_price.value, unit_price.currency, unit_price.unit."
+    },
+    "expiration_date": {
+      "type": "date",
+      "required": false,
+      "description": "The date the product expires, ISO 8601 (YYYY-MM-DD)."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    },
+    "shipping": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping details as Country:Region:Service:Price, with a two-letter ISO 3166 country code and a price with ISO 4217 currency; several entries separated by commas.",
+      "note": "Example: US:NY:Ground:9.99 USD, PH::Air:300 PHP"
+    },
+    "shipping_weight": {
+      "type": "string",
+      "required": false,
+      "description": "Shipping weight of the item in lb, oz, g or kg.",
+      "note": "Example: 10 kg"
+    },
+    "internal_label": {
+      "type": "string",
+      "required": false,
+      "description": "Internal labels to filter items when you create product sets; each label in single quotes, separated by commas. Up to 5,000 labels per item, 110 characters per label. Formerly product_tags.",
+      "repeated": true
+    },
+    "product_type": {
+      "type": "string",
+      "required": false,
+      "description": "The category the item belongs to in the business's own categorization system.",
+      "max_length": 1000
+    },
+    "mobile_link": {
+      "type": "url",
+      "required": false,
+      "description": "The link to a mobile-optimized page for the item."
+    },
+    "applink": {
+      "type": "json",
+      "required": false,
+      "description": "Deep link to the item's page in your mobile app (App Links): ios_url, ios_app_store_id, ios_app_name, iphone_*, ipad_*, android_url, android_package, android_app_name."
+    },
+    "disabled_capabilities": {
+      "type": "json",
+      "required": false,
+      "description": "Array of capabilities disabled for the product; for Advantage+ catalog ads use da."
+    },
+    "quantity_to_sell_on_facebook": {
+      "type": "integer",
+      "required": false,
+      "description": "The quantity of this product available to sell; only relevant for Shops on Facebook and Instagram. Formerly inventory."
+    },
+    "native_commerce": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the product is eligible for Direct Checkout on Meta (not case sensitive; also accepts yes, no, 1, 0).",
+      "values": [
+        "true",
+        "false"
+      ]
+    },
+    "product_disclosures": {
+      "type": "json",
+      "required": false,
+      "description": "Disclosures that apply to the product (up to 20), each with content (required), title, symbol (url, alt_text), jurisdictions, display_preferences (surfaces), taxonomy_public_id. In CSV as product_disclosures[0].content and so on."
+    },
+    "origin_country": {
+      "type": "string",
+      "required": false,
+      "description": "The item's country of origin as two-letter ISO country code.",
+      "vocabulary": "iso_country",
+      "required_when": "Needed to pass the Shops India data check for items that ship to India."
+    },
+    "importer_name": {
+      "type": "string",
+      "required": false,
+      "description": "Name of the item's importer.",
+      "required_when": "Shops India: when origin_country is not IN."
+    },
+    "importer_address": {
+      "type": "json",
+      "required": false,
+      "description": "The importer's operational address as JSON with street1 (required), street2, city (required), region, postal_code, country (required, two-letter ISO code).",
+      "required_when": "Shops India: when origin_country is not IN."
+    },
+    "manufacturer_info": {
+      "type": "string",
+      "required": false,
+      "description": "Information about the manufacturer, such as name and address.",
+      "required_when": "Shops India data check, for items that ship to India."
+    },
+    "wa_compliance_category": {
+      "type": "enum",
+      "required": false,
+      "description": "WhatsApp compliance category; DEFAULT when not set (not case sensitive).",
+      "values": [
+        "DEFAULT",
+        "COUNTRY_ORIGIN_EXEMPT"
+      ]
+    },
+    "custom_label_0": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_1": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_2": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_3": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_4": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_number_0": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The developer page allows -4,294,967,296 to 4,294,967,296; the Help Center says 0 to 4294967295."
+    },
+    "custom_number_1": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The developer page allows -4,294,967,296 to 4,294,967,296; the Help Center says 0 to 4294967295."
+    },
+    "custom_number_2": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The developer page allows -4,294,967,296 to 4,294,967,296; the Help Center says 0 to 4294967295."
+    },
+    "custom_number_3": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The developer page allows -4,294,967,296 to 4,294,967,296; the Help Center says 0 to 4294967295."
+    },
+    "custom_number_4": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295.",
+      "note": "The developer page allows -4,294,967,296 to 4,294,967,296; the Help Center says 0 to 4294967295."
+    },
+    "height": {
+      "type": "string",
+      "required": false,
+      "description": "Height of the product: a number and a unit (mm, cm, m, in, ft).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel (recommended); Home (all) (recommended)."
+    },
+    "length": {
+      "type": "string",
+      "required": false,
+      "description": "Length of the product: a number and a unit (mm, cm, m, in, ft).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel (recommended); Home (all) (recommended); Health & Beauty (recommended)."
+    },
+    "width": {
+      "type": "string",
+      "required": false,
+      "description": "Width of the product: a number and a unit (mm, cm, m, in, ft).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel (recommended); Home (all) (recommended)."
+    },
+    "activity": {
+      "type": "string",
+      "required": false,
+      "description": "Activity the item is intended for; several values accepted.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Watches."
+    },
+    "bra_band_size": {
+      "type": "integer",
+      "required": false,
+      "description": "Band size of the bra.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "bra_cup_size": {
+      "type": "string",
+      "required": false,
+      "description": "Cup size of the bra.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "character": {
+      "type": "string",
+      "required": false,
+      "description": "Character, person or entity the item represents or is associated with.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Home: home goods; Home: furniture; Baby: nursery; Baby: toys; Baby: feeding; Baby: transport; Baby: diapering & potty training."
+    },
+    "chest_size": {
+      "type": "string",
+      "required": false,
+      "description": "Numeric chest measurement: a number and a unit; no generic sizes.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "closure": {
+      "type": "string",
+      "required": false,
+      "description": "Type of fastener used to close the item.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Home: bedding."
+    },
+    "clothing_size_type": {
+      "type": "string",
+      "required": false,
+      "description": "General grouping of sizes by age and gender, such as Petite, Plus, Big Boys.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "collar_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of collar on the item.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "denim_features": {
+      "type": "string",
+      "required": false,
+      "description": "Features, embellishments and finishes specific to jeans.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "inseam": {
+      "type": "string",
+      "required": false,
+      "description": "Numeric inseam size for pants, jeans and leggings: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "is_costume": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the item is meant to be worn as a costume (Yes or No).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: clothing accessories."
+    },
+    "is_outfit_set": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the product has two or more items that form a matching or outfit set (Yes or No).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "jean_wash": {
+      "type": "string",
+      "required": false,
+      "description": "Post-process wash treatment of denim that may change color or texture.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "neckline": {
+      "type": "string",
+      "required": false,
+      "description": "Neckline or neck style of the item.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "pant_fit": {
+      "type": "string",
+      "required": false,
+      "description": "General fit style of pants and jeans.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "sheerness": {
+      "type": "string",
+      "required": false,
+      "description": "Sheerness or opacity of the item, typically for hosiery.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "size_system": {
+      "type": "string",
+      "required": false,
+      "description": "Size system used by the item, usually the country.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Jewelry."
+    },
+    "skirt_length": {
+      "type": "string",
+      "required": false,
+      "description": "Numeric length of skirts from waist to bottom; no style values such as Maxi.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "sleeve_length": {
+      "type": "string",
+      "required": false,
+      "description": "Numeric length of shirt sleeves: a number and a unit; no style values.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "sleeve_length_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of sleeve length, such as 3/4 Sleeve or Sleeveless.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "sleeve_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of sleeves, such as Flutter or Puffed; no length styles.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "sock_rise": {
+      "type": "string",
+      "required": false,
+      "description": "Height style of socks, such as Ankle or Knee High.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "sport": {
+      "type": "string",
+      "required": false,
+      "description": "Sport or activity the item is intended for; several values accepted.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Electronics: video games & consoles."
+    },
+    "sports_league": {
+      "type": "string",
+      "required": false,
+      "description": "Sports league the item represents or is associated with.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Electronics: video games & consoles."
+    },
+    "sports_team": {
+      "type": "string",
+      "required": false,
+      "description": "Sports team the item represents or is associated with.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Electronics: video games & consoles."
+    },
+    "standard_features": {
+      "type": "string",
+      "required": false,
+      "description": "Standard features of the item; the spec says the listed values are the only accepted inputs.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: shoes; Apparel: clothing accessories; Home: home goods; Home: furniture; Home: bedding; Home: large appliances; Home: cleaning supplies; Jewelry; Watches; Health; Beauty; Baby: nursery; Baby: transport; Electronics: phones & smart watches; Electronics: accessories; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: software; Electronics: printers & scanners; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "theme": {
+      "type": "string",
+      "required": false,
+      "description": "Subject, theme or idea the item represents or is associated with.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing; Apparel: clothing accessories; Home: home goods; Home: furniture; Home: bedding; Baby: nursery; Baby: toys; Baby: feeding; Baby: transport; Baby: diapering & potty training."
+    },
+    "upper_body_strap_configuration": {
+      "type": "string",
+      "required": false,
+      "description": "Strap style for tops, bras and swimsuits.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "waist_rise": {
+      "type": "string",
+      "required": false,
+      "description": "Height at which the waistline of the item lies on the body.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "waist_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of the waist of the item, for pants or dresses.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing."
+    },
+    "fabric_care_instructions": {
+      "type": "string",
+      "required": false,
+      "description": "Care instructions for cleaning the fabric, as on the item label.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: shoes; Apparel: clothing accessories; Home: furniture; Home: bedding; Baby: nursery."
+    },
+    "heel_height": {
+      "type": "string",
+      "required": false,
+      "description": "Numeric height of the heel: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: shoes."
+    },
+    "heel_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of heel on the shoes, such as Wedge or Stiletto.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: shoes."
+    },
+    "shoe_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of shoes, such as Flats, Boots or Sandals.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: shoes."
+    },
+    "shoe_width": {
+      "type": "string",
+      "required": false,
+      "description": "Width of shoes, such as A, EE, Narrow or Wide.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: shoes."
+    },
+    "sunglasses_lens_color": {
+      "type": "string",
+      "required": false,
+      "description": "Color of the sunglasses lenses.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing accessories."
+    },
+    "sunglasses_lens_technology": {
+      "type": "string",
+      "required": false,
+      "description": "Technology or treatment of the sunglass lenses, such as Polarized.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing accessories."
+    },
+    "sunglasses_width": {
+      "type": "string",
+      "required": false,
+      "description": "Width of the sunglasses frame: Narrow, Medium or Wide.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing accessories."
+    },
+    "tie_width": {
+      "type": "string",
+      "required": false,
+      "description": "Width of the tie: Classic, Skinny or Wide.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Apparel: clothing accessories."
+    },
+    "finish": {
+      "type": "string",
+      "required": false,
+      "description": "External treatment that changes the appearance or texture, such as Walnut or Antiqued.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home (all) (recommended); Baby: nursery (recommended)."
+    },
+    "volume": {
+      "type": "string",
+      "required": false,
+      "description": "Capacity or volume of the item, for example 12 oz or 1 Litre.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home (all) (recommended); Health & Beauty (recommended)."
+    },
+    "scent": {
+      "type": "string",
+      "required": false,
+      "description": "Scent or fragrance of the item, including unscented; several values accepted.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home (all) (recommended); Health & Beauty (recommended); Baby: diapering & potty training."
+    },
+    "decor_style": {
+      "type": "string",
+      "required": false,
+      "description": "Decorative style in which the product was made, such as Rustic or Modern.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home (all) (recommended); Baby: nursery (recommended)."
+    },
+    "capacity": {
+      "type": "string",
+      "required": false,
+      "description": "Maximum amount the item can contain: a number and a unit (ml, l, oz, cu_ft, cu_m).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: cleaning supplies; Health & Beauty (recommended)."
+    },
+    "is_assembly_required": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the product arrives unassembled and must be put together before use (Yes or No).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: furniture; Baby: nursery; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "is_powered": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the item uses electricity, via power cord or batteries (Yes or No).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Health; Beauty."
+    },
+    "light_bulb_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of light bulb, such as LED or Halogen.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods."
+    },
+    "mount_type": {
+      "type": "string",
+      "required": false,
+      "description": "Method by which the item is attached or anchored, such as Wall Mount.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: furniture; Electronics: accessories."
+    },
+    "number_of_lights": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of lights or bulbs in a light or fixture.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods."
+    },
+    "occasion": {
+      "type": "string",
+      "required": false,
+      "description": "Special occasion the item is intended for; several values accepted.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Jewelry."
+    },
+    "power_type": {
+      "type": "string",
+      "required": false,
+      "description": "Power source of the item, such as Battery, Hardwired or Plug-In.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: furniture; Home: large appliances; Health; Beauty; Watches."
+    },
+    "product_weight": {
+      "type": "string",
+      "required": false,
+      "description": "Weight of the fully assembled product: a number and a unit (mg, g, kg, oz, lb).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: furniture; Home: large appliances; Electronics: accessories; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "recommended_rooms": {
+      "type": "string",
+      "required": false,
+      "description": "Rooms where the item is likely or recommended to be used.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: furniture."
+    },
+    "shape": {
+      "type": "string",
+      "required": false,
+      "description": "General shape of the product, such as Rectangle or Oval.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: home goods; Home: furniture; Baby: nursery."
+    },
+    "bed_frame_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type or style of the bed, not including futons, day beds or sleepers.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Home: bedding."
+    },
+    "comfort_level": {
+      "type": "string",
+      "required": false,
+      "description": "Firmness or softness of a mattress.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Baby: nursery."
+    },
+    "fill_material": {
+      "type": "string",
+      "required": false,
+      "description": "Material used to fill the item, such as Foam or Down.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Home: bedding; Baby: nursery."
+    },
+    "indoor_outdoor": {
+      "type": "string",
+      "required": false,
+      "description": "Whether the item is for indoor use only, outdoor use only or both.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture."
+    },
+    "mattress_thickness": {
+      "type": "string",
+      "required": false,
+      "description": "Measure from the bottom of the mattress to the crown: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Baby: nursery."
+    },
+    "number_of_drawers": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of drawers included in the product.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Baby: nursery."
+    },
+    "number_of_seats": {
+      "type": "integer",
+      "required": false,
+      "description": "Seating capacity of the furniture.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Baby: transport."
+    },
+    "number_of_shelves": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of shelves included in the product.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture; Home: large appliances; Baby: nursery."
+    },
+    "seat_back_height": {
+      "type": "string",
+      "required": false,
+      "description": "Height from the base of the seat to the top of the back.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture."
+    },
+    "seat_height": {
+      "type": "string",
+      "required": false,
+      "description": "Height from the floor to the top of the seat: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture."
+    },
+    "seat_material": {
+      "type": "string",
+      "required": false,
+      "description": "Material of the item's seat cushion.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: furniture."
+    },
+    "is_set": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the product contains two or more different items sold as a set (Yes or No).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: bedding; Home: large appliances."
+    },
+    "pieces_in_set": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of items included in the set.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: bedding."
+    },
+    "additional_features": {
+      "type": "string",
+      "required": false,
+      "description": "Special features of the item that might matter to buyers.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances; Home: cleaning supplies; Baby: nursery; Baby: toys; Baby: feeding; Baby: transport; Baby: diapering & potty training."
+    },
+    "btu": {
+      "type": "number",
+      "required": false,
+      "description": "Number of British Thermal Units for heating and cooling appliances.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "fuel_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of fuel used to power certain appliances: Electric, Gas or Dual.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "load_position": {
+      "type": "string",
+      "required": false,
+      "description": "Load position of washers and dryers: Top Load or Front Load.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "number_of_burners": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of burners included in the product.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "number_of_doors": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of doors included in the product.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "smart_home_compatibility": {
+      "type": "string",
+      "required": false,
+      "description": "Type of smart home devices the product is compatible with.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "sound_rating": {
+      "type": "integer",
+      "required": false,
+      "description": "Sound decibel rating for the noise level of the appliance.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "volts": {
+      "type": "string",
+      "required": false,
+      "description": "Voltage the product produces or requires: a number and a unit (V, KV).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "watts": {
+      "type": "number",
+      "required": false,
+      "description": "Wattage the product processes or requires.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: large appliances."
+    },
+    "bag_type": {
+      "type": "string",
+      "required": false,
+      "description": "Whether the vacuum cleaner is bag or bagless.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: cleaning supplies."
+    },
+    "instructions": {
+      "type": "string",
+      "required": false,
+      "description": "How the item should be assembled, consumed or used.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: cleaning supplies; Baby: diapering & potty training."
+    },
+    "product_form": {
+      "type": "string",
+      "required": false,
+      "description": "Consistency, texture or formulation of the item and how it is consumed or dispensed.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: cleaning supplies; Health; Beauty; Baby: feeding; Baby: diapering & potty training."
+    },
+    "shelf_life": {
+      "type": "integer",
+      "required": false,
+      "description": "Time in days the product can be stored without spoiling or losing quality.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: cleaning supplies."
+    },
+    "vacuum_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of vacuum cleaner, such as Canister or Robotic.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: cleaning supplies."
+    },
+    "warnings": {
+      "type": "string",
+      "required": false,
+      "description": "Warnings associated with the product, such as Flammable.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Home: cleaning supplies."
+    },
+    "gemstone": {
+      "type": "string",
+      "required": false,
+      "description": "Type of gemstone in the item, such as Diamond or Ruby.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry & Watches (recommended)."
+    },
+    "chain_length": {
+      "type": "string",
+      "required": false,
+      "description": "Length of the jewelry chain: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "clasp_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of clasp or closure of the item.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "earring_back_finding": {
+      "type": "string",
+      "required": false,
+      "description": "Type of fastening for the backs of earrings.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "earring_drop_length": {
+      "type": "string",
+      "required": false,
+      "description": "Length of an earring from top to bottom, including the clasp.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_clarity": {
+      "type": "string",
+      "required": false,
+      "description": "Quality and clarity of the gemstone, especially diamonds, such as VS1 or SI2.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_color": {
+      "type": "string",
+      "required": false,
+      "description": "Color of the gemstone, accounting for hue, tone and saturation.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_creation_method": {
+      "type": "string",
+      "required": false,
+      "description": "Whether the stone is natural or man-made: Natural, Simulated, Synthetic or Lab-Created.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_cut": {
+      "type": "string",
+      "required": false,
+      "description": "Style in which the gemstones were cut and their general shape.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry; Watches."
+    },
+    "gemstone_height": {
+      "type": "number",
+      "required": false,
+      "description": "Height of the gemstone in millimeters.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_length": {
+      "type": "number",
+      "required": false,
+      "description": "Length of the gemstone in millimeters.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_treatment": {
+      "type": "string",
+      "required": false,
+      "description": "Treatments or processing of the stone that change its color, clarity or durability.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "gemstone_weight": {
+      "type": "number",
+      "required": false,
+      "description": "Weight of the individual gemstone in carats.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry; Watches."
+    },
+    "gemstone_width": {
+      "type": "number",
+      "required": false,
+      "description": "Width of the gemstone in millimeters.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "inscription": {
+      "type": "string",
+      "required": false,
+      "description": "Text engraved on the item; several values accepted.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "jewelry_setting_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style in which stones are set in or attached to the piece.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry."
+    },
+    "metal_stamp_or_purity": {
+      "type": "string",
+      "required": false,
+      "description": "Metal purity of the item, such as 14k or 925 Sterling.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry; Watches."
+    },
+    "plating_material": {
+      "type": "string",
+      "required": false,
+      "description": "Metal or material the item is plated or covered with.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry; Watches."
+    },
+    "total_gemstone_weight": {
+      "type": "number",
+      "required": false,
+      "description": "Total combined weight of all stones in the piece, in carats.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Jewelry; Watches."
+    },
+    "battery_life": {
+      "type": "string",
+      "required": false,
+      "description": "Maximum run time or life of the battery: hours as a number for electronics, a number and a unit (s, m, h, d) for watches.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Watches; Electronics: phones & smart watches; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: cameras."
+    },
+    "display_technology": {
+      "type": "string",
+      "required": false,
+      "description": "Type of technology that powers the display, such as LED, LCD or OLED.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Watches; Electronics: phones & smart watches; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: TVs & monitors (recommended); Electronics: projectors (recommended); Electronics: cameras."
+    },
+    "watch_band_width": {
+      "type": "string",
+      "required": false,
+      "description": "Width of the watch band: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Watches; Electronics: phones & smart watches."
+    },
+    "watch_case_thickness": {
+      "type": "string",
+      "required": false,
+      "description": "Thickness of the watch case or dial: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Watches."
+    },
+    "watch_movement_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of movement within the watch, such as Quartz or Mechanical.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Watches."
+    },
+    "ingredients": {
+      "type": "string",
+      "required": false,
+      "description": "List of active ingredients as shown on the item label.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health & Beauty (recommended); Baby: feeding; Baby: diapering & potty training."
+    },
+    "absorbency": {
+      "type": "string",
+      "required": false,
+      "description": "Ability of the product to absorb moisture, for personal care items such as pads.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "batteries_required": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether batteries are required to use the item (Yes or No).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "body_part": {
+      "type": "string",
+      "required": false,
+      "description": "Body part the item is intended for.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "dosage": {
+      "type": "string",
+      "required": false,
+      "description": "Amount of a medication or supplement directed to be taken or applied at one time or over a period.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "eyewear_rim": {
+      "type": "string",
+      "required": false,
+      "description": "Whether eyewear has full rims, partial rims or no rim.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "flavor": {
+      "type": "string",
+      "required": false,
+      "description": "Taste or flavor of the item as described by the manufacturer.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Baby: feeding."
+    },
+    "inactive_ingredients": {
+      "type": "string",
+      "required": false,
+      "description": "Inactive ingredients as shown on the item label.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "ingredient_composition": {
+      "type": "json",
+      "required": false,
+      "description": "Ingredients with their composition value, as a list of name and value objects.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "keywords": {
+      "type": "string",
+      "required": false,
+      "description": "Keywords for searching for the item, including synonyms and related terms.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "lens_material": {
+      "type": "string",
+      "required": false,
+      "description": "Substance an optical lens is made of.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "lens_tint": {
+      "type": "string",
+      "required": false,
+      "description": "Color of the lens tint.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "lens_type": {
+      "type": "string",
+      "required": false,
+      "description": "Whether the lens is single vision, multifocal or tinted.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "nutrient_amount": {
+      "type": "number",
+      "required": false,
+      "description": "Amount of the nutrient in one serving; used with nutrient_name and nutrient_percentage_daily_value.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "nutrient_name": {
+      "type": "string",
+      "required": false,
+      "description": "Name of additional nutrients; used with nutrient_amount and nutrient_percentage_daily_value.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "nutrient_percentage_daily_value": {
+      "type": "number",
+      "required": false,
+      "description": "Amount of the nutrient as a percentage of the daily value.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "package_quantity": {
+      "type": "integer",
+      "required": false,
+      "description": "Total number of items in the package or box.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Baby: feeding."
+    },
+    "result_time": {
+      "type": "string",
+      "required": false,
+      "description": "Time needed to see the outcome of using the product, typically for test kits and monitors.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "serving_size": {
+      "type": "string",
+      "required": false,
+      "description": "Amount of the item typically used as the label reference for per-serving information: a number and a unit (ml, l, oz, cu_ft, cu_m).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "skin_care_concerns": {
+      "type": "string",
+      "required": false,
+      "description": "Skin care issue the item is meant to alleviate (name as in the Health table).",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "skin_care_concern": {
+      "type": "string",
+      "required": false,
+      "description": "Skin care issue the item is meant to alleviate (name as in the Beauty table).",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Beauty."
+    },
+    "skin_type": {
+      "type": "string",
+      "required": false,
+      "description": "Skin type the product is intended for on the oily/dry spectrum.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "spf_value": {
+      "type": "integer",
+      "required": false,
+      "description": "Strength of Sun Protection Factor in the item.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty."
+    },
+    "stop_use_indications": {
+      "type": "string",
+      "required": false,
+      "description": "Symptoms or reactions that indicate when to stop taking the medicine.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health; Beauty; Baby: diapering & potty training."
+    },
+    "uv_rating": {
+      "type": "number",
+      "required": false,
+      "description": "Ultraviolet rating for eyewear.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Health."
+    },
+    "care_instructions": {
+      "type": "string",
+      "required": false,
+      "description": "How the item should be cleaned, cared for or maintained.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Beauty."
+    },
+    "hair_type": {
+      "type": "string",
+      "required": false,
+      "description": "Hair types the product is intended for, such as Coarse, Curly or Fine.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Beauty."
+    },
+    "health_concern": {
+      "type": "string",
+      "required": false,
+      "description": "Health issue, illness or life stage the item is meant to alleviate.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Beauty."
+    },
+    "skin_tone": {
+      "type": "enum",
+      "required": false,
+      "description": "Color or shade of skin the product is targeted for.",
+      "vocabulary": "meta_skin_tone",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Beauty."
+    },
+    "wig_cap_type": {
+      "type": "string",
+      "required": false,
+      "description": "Construction style of the wig cap, such as Lace Front or Monofilament.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Beauty."
+    },
+    "educational_focus": {
+      "type": "string",
+      "required": false,
+      "description": "Educational skill the item is intended to improve.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: toys; Electronics: software."
+    },
+    "allergens": {
+      "type": "string",
+      "required": false,
+      "description": "Statement about ingredients that may be food allergens, such as Contains Peanuts.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding."
+    },
+    "life_stage": {
+      "type": "string",
+      "required": false,
+      "description": "Life stage of a child: Newborn, Infant or Toddler.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding; Baby: diapering & potty training."
+    },
+    "maximum_weight": {
+      "type": "string",
+      "required": false,
+      "description": "Upper weight limit of an item: a number and a unit (mg, g, kg, oz, lb).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding; Baby: diapering & potty training."
+    },
+    "minimum_weight": {
+      "type": "string",
+      "required": false,
+      "description": "Lower weight limit of an item: a number and a unit (mg, g, kg, oz, lb).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding; Baby: diapering & potty training."
+    },
+    "product_height": {
+      "type": "string",
+      "required": false,
+      "description": "Height of the fully assembled product: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding; Electronics: accessories (recommended); Electronics: printers & scanners (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors (recommended); Electronics: cameras."
+    },
+    "product_length": {
+      "type": "string",
+      "required": false,
+      "description": "Length of the fully assembled product: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding; Electronics: accessories (recommended); Electronics: printers & scanners (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors (recommended); Electronics: cameras."
+    },
+    "product_width": {
+      "type": "string",
+      "required": false,
+      "description": "Width of the fully assembled product: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: feeding; Electronics: accessories (recommended); Electronics: printers & scanners (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors (recommended); Electronics: cameras."
+    },
+    "baby_carrier_position": {
+      "type": "string",
+      "required": false,
+      "description": "Part of the body against which the child is placed in a wearable baby carrier, and which way it faces.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "baby_carrier_style": {
+      "type": "string",
+      "required": false,
+      "description": "Baby carrier or car seat direction style (see unverified: the page swaps the description with car_seat_facing_direction).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "car_seat_facing_direction": {
+      "type": "string",
+      "required": false,
+      "description": "Prominent wearable baby carrier styles, per the page (see unverified).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "car_seat_max_child_height": {
+      "type": "string",
+      "required": false,
+      "description": "Maximum height of the child occupant given by the manufacturer: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "child_car_seat_style": {
+      "type": "string",
+      "required": false,
+      "description": "Prominent car seat styles, such as Infant Seat or High-back Booster.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "safety_harness_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of the occupant restraint harness in the car seat, stroller or carrier.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "stroller_type": {
+      "type": "string",
+      "required": false,
+      "description": "Prominent stroller styles, such as jogging or umbrella.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: transport."
+    },
+    "diaper_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of diaper: Cloth, Disposable or Training Pants.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Baby: diapering & potty training."
+    },
+    "model": {
+      "type": "string",
+      "required": false,
+      "description": "Common name of the product model, without model numbers.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches (recommended); Electronics: computers & tablets (recommended); Electronics: video games & consoles (recommended); Electronics: printers & scanners (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors (recommended); Electronics: cameras (recommended)."
+    },
+    "operating_system": {
+      "type": "string",
+      "required": false,
+      "description": "Type of preloaded operating system, such as Android, iOS or Windows.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches (recommended); Electronics: computers & tablets (recommended); Electronics: video games & consoles."
+    },
+    "screen_size": {
+      "type": "string",
+      "required": false,
+      "description": "Diagonal measurement of the device screen: a number and a unit (mm, cm, m, in, ft).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches (recommended); Electronics: computers & tablets (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors; Electronics: video games & consoles; Electronics: cameras."
+    },
+    "storage_capacity": {
+      "type": "string",
+      "required": false,
+      "description": "Storage space on the hard drive: a number and a unit (KB, MB, GB, TB).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches (recommended); Electronics: computers & tablets (recommended); Electronics: video games & consoles."
+    },
+    "compatible_devices": {
+      "type": "string",
+      "required": false,
+      "description": "Devices compatible with the item.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories (recommended); Electronics: cameras."
+    },
+    "video_game_platform": {
+      "type": "string",
+      "required": false,
+      "description": "Platform on which the video game software runs.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles (recommended)."
+    },
+    "number_of_licenses": {
+      "type": "integer",
+      "required": false,
+      "description": "Maximum number of users or installations allowed under the software license.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: software (recommended)."
+    },
+    "software_system_requirements": {
+      "type": "string",
+      "required": false,
+      "description": "Basic requirements to run the software.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: software (recommended)."
+    },
+    "resolution": {
+      "type": "number",
+      "required": false,
+      "description": "Screen resolution in megapixels as a number only; a unit makes it fail validation.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: printers & scanners (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors (recommended); Electronics: phones & smart watches; Electronics: computers & tablets; Electronics: video games & consoles."
+    },
+    "digital_zoom": {
+      "type": "number",
+      "required": false,
+      "description": "Magnification of electronic enlargement, as a number only (20X is rejected).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras (recommended)."
+    },
+    "megapixels": {
+      "type": "number",
+      "required": false,
+      "description": "Resolution at which the item records images, in megapixels.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras (recommended)."
+    },
+    "optical_zoom": {
+      "type": "number",
+      "required": false,
+      "description": "Magnification of a physical optical zoom lens, as a number.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras (recommended)."
+    },
+    "bluetooth_technology": {
+      "type": "string",
+      "required": false,
+      "description": "Bluetooth version the item is compatible with, such as Bluetooth 4.0.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: printers & scanners; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "cell_phone_service_provider": {
+      "type": "string",
+      "required": false,
+      "description": "Company that provides the phone's cellular service, if not unlocked.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "cellular_band": {
+      "type": "string",
+      "required": false,
+      "description": "Cellular band or network technology used by the device, such as GSM or LTE.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "cellular_generation": {
+      "type": "string",
+      "required": false,
+      "description": "Network generation of the phone: 3G, 4G or 5G.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "connector_type": {
+      "type": "string",
+      "required": false,
+      "description": "Types of connections supported by the item, such as HDMI.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: accessories; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: printers & scanners; Electronics: TVs & monitors; Electronics: projectors; Electronics: cameras."
+    },
+    "front_facing_camera_megapixel": {
+      "type": "number",
+      "required": false,
+      "description": "Maximum resolution of the front facing camera in megapixels.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: computers & tablets."
+    },
+    "number_of_sim_card_slots": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of SIM card slots of the product.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "rear_facing_camera_megapixel": {
+      "type": "number",
+      "required": false,
+      "description": "Maximum resolution of the rear facing camera in megapixels.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: computers & tablets."
+    },
+    "sim_type_supported": {
+      "type": "string",
+      "required": false,
+      "description": "SIM types compatible with the product, such as Nano SIM.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "stand-by_time": {
+      "type": "number",
+      "required": false,
+      "description": "Total stand-by time of the phone in hours.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "talk_time": {
+      "type": "number",
+      "required": false,
+      "description": "Total talk time of the phone in hours.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "usb_technology": {
+      "type": "string",
+      "required": false,
+      "description": "USB version designated for the product, such as USB 3.0.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: accessories; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: printers & scanners; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "usb_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of USB connector designated for the product, such as USB-C.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: accessories; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: printers & scanners; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "video_resolution": {
+      "type": "number",
+      "required": false,
+      "description": "Resolution of the video recordings of the product, in megapixels.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches; Electronics: computers & tablets; Electronics: video games & consoles; Electronics: projectors."
+    },
+    "watch_band_length": {
+      "type": "string",
+      "required": false,
+      "description": "Length of the watch band: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "watch_band_material": {
+      "type": "string",
+      "required": false,
+      "description": "Primary material of the watch band.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "watch_case_shape": {
+      "type": "string",
+      "required": false,
+      "description": "Shape of the watch case, such as Round or Square.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "watch_style": {
+      "type": "string",
+      "required": false,
+      "description": "Style of the watch, such as Wristwatch or Diving Watch.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: phones & smart watches."
+    },
+    "cable_length": {
+      "type": "string",
+      "required": false,
+      "description": "Total length of an electronics cable: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories."
+    },
+    "headphone_features": {
+      "type": "string",
+      "required": false,
+      "description": "Features specific to headphones, such as In-Ear or Over-Ear.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories."
+    },
+    "maximum_load_weight": {
+      "type": "string",
+      "required": false,
+      "description": "Weight the TV or monitor mount can support, as certified by the manufacturer.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories."
+    },
+    "maximum_screen_size": {
+      "type": "string",
+      "required": false,
+      "description": "Largest TV or monitor the mount can accommodate: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories."
+    },
+    "minimum_screen_size": {
+      "type": "string",
+      "required": false,
+      "description": "Smallest TV or monitor the mount can accommodate: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories."
+    },
+    "wireless_technologies": {
+      "type": "string",
+      "required": false,
+      "description": "Wireless technologies the product can use, such as Bluetooth or WiFi.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: accessories; Electronics: computers & tablets; Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "computer_case_form_factor": {
+      "type": "string",
+      "required": false,
+      "description": "Standard physical size of the computer case, such as Mid Tower.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "cpu_socket_type": {
+      "type": "string",
+      "required": false,
+      "description": "Interface of, or required by, the CPU, such as AM3 or LGA 1150.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "graphics_card_model": {
+      "type": "string",
+      "required": false,
+      "description": "Model of the graphics card included with the product.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "hard_drive_type": {
+      "type": "string",
+      "required": false,
+      "description": "Whether the hard drives are Internal or External.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "maximum_supported_ram": {
+      "type": "string",
+      "required": false,
+      "description": "Maximum RAM the product supports: a number and a unit (KB, MB, GB, TB).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "motherboard_form_factor": {
+      "type": "string",
+      "required": false,
+      "description": "Standard physical size of the motherboard, such as ATX or Mini ITX.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "optical_drive": {
+      "type": "string",
+      "required": false,
+      "description": "Optical drives included with the product, such as DVD ROM.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "processor_speed": {
+      "type": "string",
+      "required": false,
+      "description": "Operating frequency of the CPU: a number and a unit (Hz, KHz, MHz, GHz).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets; Electronics: video games & consoles."
+    },
+    "processor_type": {
+      "type": "string",
+      "required": false,
+      "description": "Commonly used name of the CPU, such as Intel Core i7.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "ram_memory": {
+      "type": "string",
+      "required": false,
+      "description": "Preinstalled RAM: a number and a unit (KB, MB, GB, TB).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: computers & tablets."
+    },
+    "physical_media_format": {
+      "type": "string",
+      "required": false,
+      "description": "Standard media format of the product, such as CD, DVD or Blu-Ray.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles; Electronics: software."
+    },
+    "release_date": {
+      "type": "string",
+      "required": false,
+      "description": "Date the product was made available for public distribution, in the format MM-DD-YYYY (the sample is 9/19/2019).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles; Electronics: software."
+    },
+    "required_peripherals": {
+      "type": "string",
+      "required": false,
+      "description": "Accessory or peripheral needed to operate the item or play the game.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles; Electronics: software."
+    },
+    "video_game_genre": {
+      "type": "string",
+      "required": false,
+      "description": "Genre of the video game, such as Shooter or Racing.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles."
+    },
+    "video_game_rating": {
+      "type": "string",
+      "required": false,
+      "description": "Standard content rating of the video game, such as PEGI 12.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles."
+    },
+    "video_game_series": {
+      "type": "string",
+      "required": false,
+      "description": "Name of the video game series the game belongs to.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: video games & consoles."
+    },
+    "software_category": {
+      "type": "string",
+      "required": false,
+      "description": "General category of the software, such as Antivirus & Security.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: software."
+    },
+    "software_version": {
+      "type": "string",
+      "required": false,
+      "description": "Version number of this release of the software.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: software."
+    },
+    "color_pages_per_minute": {
+      "type": "number",
+      "required": false,
+      "description": "Color pages the device produces per minute.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: printers & scanners."
+    },
+    "monochrome_pages_per_minute": {
+      "type": "number",
+      "required": false,
+      "description": "Monochrome pages the device produces per minute.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: printers & scanners."
+    },
+    "monochrome_color": {
+      "type": "string",
+      "required": false,
+      "description": "Whether the device handles color or monochrome only: Monochrome or Color.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: printers & scanners."
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "required": false,
+      "description": "Relationship between the product's width and height, such as 16:9.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "audio_features": {
+      "type": "string",
+      "required": false,
+      "description": "Special audio features of the product, such as Surround Sound.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "audio_power_output": {
+      "type": "number",
+      "required": false,
+      "description": "Power of the speakers' audio output in watts.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "backlight_technology": {
+      "type": "string",
+      "required": false,
+      "description": "Backlight technology (see unverified: the page copies the audio_power_output description).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "maximum_contrast_ratio": {
+      "type": "string",
+      "required": false,
+      "description": "Ratio between the brightest and the darkest color the display can show, such as 20,000:1.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "number_of_hdmi_ports": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of HDMI ports on the television or monitor.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors."
+    },
+    "refresh_rate": {
+      "type": "string",
+      "required": false,
+      "description": "How many times per second the picture is updated: a number and a unit (Hz, KHz, MHz, GHz).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "response_time": {
+      "type": "number",
+      "required": false,
+      "description": "Time the pixels of a display need to change, in milliseconds.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors; Electronics: projectors."
+    },
+    "vesa_mounting_standard": {
+      "type": "string",
+      "required": false,
+      "description": "Distance in millimeters between the four mounting holes on the back of a TV, horizontal x vertical.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: TVs & monitors."
+    },
+    "brightness": {
+      "type": "number",
+      "required": false,
+      "description": "Brightness per bulb in lumens.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: projectors."
+    },
+    "lamp_life": {
+      "type": "number",
+      "required": false,
+      "description": "Expected life of the projection lamp in hours.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: projectors."
+    },
+    "throw_ratio": {
+      "type": "string",
+      "required": false,
+      "description": "Projector throw ratio such as 1.8:1 (see unverified: the page copies a monitor description).",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: projectors."
+    },
+    "flash_type": {
+      "type": "string",
+      "required": false,
+      "description": "Type of flash the camera has or can accommodate.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "focal_length": {
+      "type": "number",
+      "required": false,
+      "description": "Distance between image sensor and lens when the subject is in focus, in millimeters.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "focal_ratio": {
+      "type": "string",
+      "required": false,
+      "description": "Ratio of the lens focal length to the entrance pupil diameter (f-number), such as f/5.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "lens_coating": {
+      "type": "string",
+      "required": false,
+      "description": "Thin layer applied to the lens surface for specific effects, such as Scratch-Resistant.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "lens_diameter": {
+      "type": "number",
+      "required": false,
+      "description": "Diameter of the front portion of the lens in mm.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "lens_filter": {
+      "type": "string",
+      "required": false,
+      "description": "Kind of filter attached to a lens, such as UV or Polarizing.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "maximum_aperture": {
+      "type": "string",
+      "required": false,
+      "description": "Largest aperture the item accommodates, as an f-number.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "maximum_shutter_speed": {
+      "type": "number",
+      "required": false,
+      "description": "Maximum shutter speed in 1/seconds; for 1/4000 write 4000.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "minimum_aperture": {
+      "type": "string",
+      "required": false,
+      "description": "Smallest aperture the item accommodates, as an f-number.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "minimum_shutter_speed": {
+      "type": "number",
+      "required": false,
+      "description": "Minimum shutter speed in seconds.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "product_depth": {
+      "type": "string",
+      "required": false,
+      "description": "Depth of the fully assembled product: a number and a unit.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: printers & scanners (recommended); Electronics: TVs & monitors (recommended); Electronics: projectors (recommended)."
+    },
+    "self-timer_delay": {
+      "type": "number",
+      "required": false,
+      "description": "Time the self-timer waits before taking a photo, in seconds.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "sensor_resolution": {
+      "type": "string",
+      "required": false,
+      "description": "Smallest detectable change the image sensor can detect; units can be megapixels, dots per square, pixels per inch and so on.",
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    },
+    "shooting_modes": {
+      "type": "string",
+      "required": false,
+      "description": "Settings for different photographic situations, such as Portrait or Burst.",
+      "repeated": true,
+      "note": "Category-specific, needs google_product_category or fb_product_category. Used in: Electronics: cameras."
+    }
+  }
+}

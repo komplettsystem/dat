@@ -1,0 +1,128 @@
+{
+  "schema": "google_education",
+  "vertical": "education",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Ads dynamic remarketing feed for education programs. Field names are the exact column headers of Google's CSV template, which Google says must stay as written, also for non-English feeds.",
+  "sources": [
+    {
+      "url": "https://support.google.com/google-ads/answer/6053288?hl=en",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://www.gstatic.com/adextensions/education-feed-template.csv",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The spec gives no closed value lists for this business type (text attributes are only described as \"Text\"), so no google_ads_* vocabulary was written for it.",
+    "The 25-character limit is stated for the ad text; whether upload rejects or truncates longer values is not stated on the page.",
+    "The help page table for this business type does not list Android app link, iOS app link and iOS app store ID; they are included because the CSV template header (also fetched) contains them."
+  ],
+  "fields": {
+    "Program ID": {
+      "type": "string",
+      "required": true,
+      "description": "Program ID. Matches the `id` parameter of the item object. Any sequence of letters and digits. IDs must be unique and match the values from your Google tag."
+    },
+    "Location ID": {
+      "type": "string",
+      "required": false,
+      "description": "Matches the event parameter `location_id`. Any sequence of letters and digits. ID sequence (program ID + Location ID, or just Location ID) must be unique."
+    },
+    "Program name": {
+      "type": "string",
+      "required": true,
+      "description": "Program name. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "School name": {
+      "type": "string",
+      "required": false,
+      "description": "School name. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "Final URL": {
+      "type": "url",
+      "required": false,
+      "description": "Same domain as your website. Begins with \"http://\" or \"https://\"",
+      "required_when": "Required if you're not using \"Destination URL\""
+    },
+    "Thumbnail image URL": {
+      "type": "url",
+      "required": false,
+      "description": "PNG (recommended), JPG, or GIF. JPG or GIF must be saved in RGB color code with an ICC profile. 300 px x 300 px and 72 dpi recommended. 11.4MB and 6 million pixels maximum."
+    },
+    "Image URL": {
+      "type": "url",
+      "required": false,
+      "description": "PNG (recommended), JPG, or GIF. JPG or GIF must be saved in RGB color code with an ICC profile. 300 px x 300 px and 72 dpi recommended. 11.4MB and 6 million pixels maximum."
+    },
+    "Area of study": {
+      "type": "string",
+      "required": false,
+      "description": "Area of study. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "Program description": {
+      "type": "string",
+      "required": false,
+      "description": "Program description. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "Contextual keywords": {
+      "type": "string",
+      "required": false,
+      "description": "Text. Use semicolons to separate multiple keywords."
+    },
+    "Address": {
+      "type": "string",
+      "required": false,
+      "description": "Use one of these formatting methods: City, state code, country; Full address with zip code; Latitude-longitude in the DDD format. Use commas to separate your address."
+    },
+    "Tracking template": {
+      "type": "string",
+      "required": false,
+      "description": "Include any ValueTrack parameters, custom parameters, or tracking redirects for your item URL."
+    },
+    "Custom parameter": {
+      "type": "string",
+      "required": false,
+      "description": "Include up to 3 key:value pairs, which are automatically filled up in the click URL. Neither one can exceed 16 characters or 200 bytes. Use semicolons to separate key:value pairs."
+    },
+    "Destination URL": {
+      "type": "url",
+      "required": false,
+      "description": "Same domain as your website. Begins with \"http://\" or \"https://\"",
+      "required_when": "Required if you're not using \"Final URL\""
+    },
+    "Final mobile URL": {
+      "type": "url",
+      "required": false,
+      "description": "Your product's mobile-optimized landing page when you have a different URL for mobile web and desktop traffic."
+    },
+    "Similar Program IDs": {
+      "type": "string",
+      "required": false,
+      "description": "String list of recommended Program IDs to show together with this item.",
+      "note": "Comma separated, e.g. 1275,1285,1255"
+    },
+    "Android app link": {
+      "type": "string",
+      "required": false,
+      "description": "Adds a deep link for Android in the form of android-app://{package_id}/{scheme}/{host_path}."
+    },
+    "iOS app link": {
+      "type": "string",
+      "required": false,
+      "description": "Adds a deep link for iOS in the form of {scheme}://{host}/{path}.",
+      "note": "If present, iOS app store ID must also be present"
+    },
+    "iOS app store ID": {
+      "type": "integer",
+      "required": false,
+      "description": "Used to check if the user has the app installed on their device before deep linking. This value is an integer.",
+      "note": "If present, iOS app link must also be present"
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "schema": "google_hotel_prices",
+  "vertical": "hotel",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Hotel Ads price and availability feed: Transaction messages with Result elements (price per property, check-in date and number of nights), including Rates and RoomBundle pricing. Flat field names are the XML element and attribute paths joined with dots; Result children have no prefix. The hotel list feed is the separate google_hotel schema.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/hotels/hotel-prices/xml-reference/transaction-messages",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.google.com/hotels/hotel-prices/xml-reference/datetime",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The pages named in the task, .../xml-reference/transaction-message and .../xml-reference/hotel-price-feed, returned HTTP 404. The content comes from .../xml-reference/transaction-messages (the 'Pricing & Room Inventory (Transactions)' page, read in full for Transaction, Result, Rates, RoomBundle and OccupancyDetails) and the Date/Time Formats page.",
+    "Not fetched: the ARI pages (ari-overview, ari-property, ari-rate for OTA_HotelRateAmountNotifRQ, ari-avail, ari-inv, ari-tax, ari-promotions, ari-rate-modifications, ari-extra-guest-charges), the Rate Rules page, the Query & Hint Messages page, the Country codes and Currency Codes pages, and the landing pages file reference. The ARI (OTA_*) message family is therefore not covered by this schema.",
+    "Not modelled: PropertyDataSet, RoomData, RoomFeatures and PackageData (room and package metadata, read on the page but not price or availability data), the Custom1-5 elements (deprecated), and the contents of Result/RoomBundle/Rates beyond one nesting level: RoomBundle.Rates is only described in a note (it takes the same children as Result.Rates), and Unavailable is not offered inside Rates.Rate.",
+    "XML nesting, element order, repeated Result elements (one per Property/Checkin/Nights itinerary) and Rate-level inheritance of Result values are not modelled. The 100 MB message size limit and the rule that HTML in any element rejects the message are not encoded.",
+    "Unavailable is flattened by this project: Unavailable.reason holds the element name of the reason, and Unavailable.value, first_open, first_closed and reason_text hold the attributes of whichever reason element carries them; the flat name does not say which reason they belong to.",
+    "Baserate, Tax and OtherFees: the page's text for Result says Tax and OtherFees are required when Baserate is greater than zero and that Tax is optional when all_inclusive is true; for OtherFees in Result the all_inclusive exception is stated only on the Rates page. The numeric fields are typed number (the page says float); money-free as specified.",
+    "The page does not state a code standard for currency (it links a currency code page, not fetched) or the two-letter language code list; iso_currency and iso_language are assumed to match them.",
+    "The Result-level Occupancy minimum of 2 is not encoded as a numeric constraint (the schema format has no min/max keys); the 1-99, 1-20, 0-330 ranges for RoomBundle.Occupancy, OccupancyDetails.NumAdults and Refundable.refundable_until_days are stated in descriptions only.",
+    "Boolean elements (BreakfastIncluded, InternetIncluded, ParkingIncluded, Refundable.available) accept 0/1 or false/true on the page; how the engine writes a boolean to XML is not covered here.",
+    "Fields typed required: false with required_when are required only when their parent element is sent (for example every RoomBundle or Rate that appears); the only unconditional requirements are Transaction.id, Transaction.timestamp, Property, Checkin and Nights (Transaction.id and timestamp are attributes of the root, the others children of every Result).",
+    "The page header says at least one of PropertyDataSet or Result is required in a Transaction; a message without any Result is outside this schema.",
+    "Transaction.partner, Transaction.id and Transaction.timestamp describe one message, not one price row; a flat output row has to repeat them per Result."
+  ],
+  "fields": {
+    "Transaction.id": {
+      "type": "string",
+      "required": true,
+      "description": "A unique identifier for each Transaction message.",
+      "note": "Attribute of the root element <Transaction>; one value per message."
+    },
+    "Transaction.partner": {
+      "type": "string",
+      "required": false,
+      "description": "The partner account that the Transaction message is for. You typically use this if your backend provides price feeds for multiple partner accounts. This string value is the \"Partner key\" value listed on the Account settings page in Hotel Center.",
+      "note": "Attribute of <Transaction>"
+    },
+    "Transaction.timestamp": {
+      "type": "datetime",
+      "required": true,
+      "description": "The moment in time that the Transaction message was sent. Any message sent with a timestamp within the prior 24 hours will be processed, and those that haven't will be discarded. Messages are processed in order of timestamp and not in the order of being received.",
+      "note": "Attribute of <Transaction>; DateTime is RFC 3339 on the Date/Time Formats page, for example 2017-12-31T16:20:00-04:00."
+    },
+    "Result.mergeable": {
+      "type": "boolean",
+      "required": false,
+      "description": "By default, new prices for a specific hotel and itinerary pair will overwrite any previous (non-expired) prices in Google's cache. The mergeable attribute lets you store additional prices without deleting previous pricing information.",
+      "note": "Attribute of <Result>. Live Pricing Query with Context responses always have it set to true."
+    },
+    "Property": {
+      "type": "string",
+      "required": true,
+      "description": "The ID of a hotel affected by the associated data (price, itinerary, Room Bundle, or metadata). Must match the listing id you defined in your Hotel List Feed.",
+      "note": "Matches google_hotel field id."
+    },
+    "Checkin": {
+      "type": "date",
+      "required": true,
+      "description": "The check-in date for an itinerary. The combination of Nights and Checkin make up an itinerary.",
+      "note": "Date format YYYY-MM-DD."
+    },
+    "Nights": {
+      "type": "integer",
+      "required": true,
+      "description": "The number of nights for an itinerary. Must be a positive integer."
+    },
+    "Baserate": {
+      "type": "number",
+      "required": false,
+      "description": "The price of the room for the stay. For a private room, set the least expensive double-occupancy rate that you offer. Leave empty for a shared room and use RoomBundle. This value should be the total base price for all nights, not the average nightly rate.",
+      "note": "Omit or send -1 together with Unavailable when the room is unavailable. No digit grouping symbols; use a period as the decimal mark, for example 1200.40."
+    },
+    "Baserate.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code, for example USD for US dollars.",
+      "vocabulary": "iso_currency",
+      "note": "Optional attribute of Baserate on the page. Google's own currency code list page was not fetched."
+    },
+    "Baserate.all_inclusive": {
+      "type": "boolean",
+      "required": false,
+      "description": "Indicates if this rate includes taxes and fees. In general, set to false for US and Canadian end-users and supply Tax and OtherFees. For all other end-users you typically include taxes and fees in the base rate and set it to true. The default value is false.",
+      "note": "Optional attribute of Baserate."
+    },
+    "Tax": {
+      "type": "number",
+      "required": false,
+      "description": "The taxes that are calculated for the final price of a room.",
+      "required_when": "Required when Baserate is greater than zero; optional if Baserate has all_inclusive set to true."
+    },
+    "Tax.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code for the taxes, for example USD.",
+      "vocabulary": "iso_currency",
+      "required_when": "Required attribute whenever Tax is sent."
+    },
+    "OtherFees": {
+      "type": "number",
+      "required": false,
+      "description": "Fees other than the base rate and taxes that influence the final price of a room.",
+      "required_when": "Required if Baserate is greater than zero."
+    },
+    "OtherFees.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code for the fees, for example USD.",
+      "vocabulary": "iso_currency",
+      "required_when": "Required attribute whenever OtherFees is sent."
+    },
+    "Refundable.available": {
+      "type": "boolean",
+      "required": false,
+      "description": "Set to 1 (or true) to indicate the rate allows a full refund; otherwise 0 (or false). If not provided, no information about a refund is displayed.",
+      "required_when": "Required whenever Refundable is sent.",
+      "note": "Attribute of Refundable. If false, the other Refundable attributes are ignored. A refund policy at the Rates level overrides PackageData, which overrides Result."
+    },
+    "Refundable.refundable_until_days": {
+      "type": "integer",
+      "required": false,
+      "description": "Specifies the number of days in advance of check-in that a full refund can be requested. Must be an integer between 0 and 330, inclusive.",
+      "required_when": "Required if Refundable available is true."
+    },
+    "Refundable.refundable_until_time": {
+      "type": "string",
+      "required": false,
+      "description": "Specifies the latest time of day, in the local time of the hotel, that a full refund request will be honored. If not set, the value defaults to midnight.",
+      "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+      "note": "Highly recommended if available is true. Time format HH:MM[:SS] on the Date/Time Formats page, for example 16:20."
+    },
+    "ChargeCurrency": {
+      "type": "enum",
+      "required": false,
+      "description": "When and where the user pays for a booking: web (charged online at booking, the default), hotel (charged at check-in), deposit (part now, remainder later) or installments.",
+      "vocabulary": "google_hotel_prices_charge_currency"
+    },
+    "Occupancy": {
+      "type": "integer",
+      "required": false,
+      "description": "Specifies the maximum allowed occupants for this rate. When it appears directly under Result, it must specify 2 or more. If not provided, occupancy defaults to 2.",
+      "note": "Child occupancy rates only through Live pricing with context. Single-occupancy rates can only be specified in Rates."
+    },
+    "OccupancyDetails.NumAdults": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of adult guests. Min 1, max 20.",
+      "required_when": "Required whenever OccupancyDetails is sent. OccupancyDetails is always preceded by Occupancy.",
+      "note": "Child occupancy rates should only be sent through Live pricing queries with context, not through Pull or Changed pricing."
+    },
+    "OccupancyDetails.Children.Child.age": {
+      "type": "integer",
+      "required": false,
+      "description": "The maximum age for this Child, for example <Child age=\"17\">.",
+      "repeated": true,
+      "note": "One Child element per child guest"
+    },
+    "MilesIncluded.NumberOfMiles": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of miles per itinerary. If not set, the points earned are determined by the Loyalty Campaign configuration.",
+      "note": "Optional child of MilesIncluded (rate includes frequent flyer miles)"
+    },
+    "MilesIncluded.Provider.text": {
+      "type": "string",
+      "required": false,
+      "description": "Frequent flyer miles provider, for example \"United Airlines\".",
+      "note": "Attribute text of <Provider>/<Text>; optional."
+    },
+    "MilesIncluded.Provider.language": {
+      "type": "string",
+      "required": false,
+      "description": "Two-letter language code of the provider text, for example en.",
+      "vocabulary": "iso_language",
+      "note": "Attribute language of <Provider>/<Text>"
+    },
+    "MilesIncluded.LoyaltyCampaignID": {
+      "type": "string",
+      "required": false,
+      "description": "A unique ID that identifies the specific Loyalty Campaign configured and updated with Google. It adds loyalty points to the hotel price; the campaign ID must be configured in the Loyalty Campaign configuration."
+    },
+    "RoomID": {
+      "type": "string",
+      "required": false,
+      "description": "The unique ID of the room to map it to predefined room data. Also used to populate the PARTNER-ROOM-ID landing page variable.",
+      "note": "Mandatory to include RoomBundle to define RoomID and PackageID in Result, but the page prefers specifying them only within RoomBundle."
+    },
+    "PackageID": {
+      "type": "string",
+      "required": false,
+      "description": "The unique ID of the package to map it to predefined package data. Also used to populate the PACKAGE-ID landing page variable.",
+      "note": "Mandatory to include RoomBundle to define RoomID and PackageID in Result, but the page prefers specifying them only within RoomBundle."
+    },
+    "ExpirationTime": {
+      "type": "datetime",
+      "required": false,
+      "description": "The date and time at which the price is considered expired (3 hours minimum). Google doesn't serve any prices that are expired. We recommend that you don't provide expiration timestamps if it isn't critical to your pricing structure.",
+      "note": "DateTime, RFC 3339."
+    },
+    "AllowablePointsOfSale.PointOfSale.id": {
+      "type": "string",
+      "required": false,
+      "description": "One or more landing pages that are eligible for the hotel: the id attribute of a PointOfSale element that matches the landing pages file. If you don't include this element, all landing pages defined in the landing pages file are eligible.",
+      "repeated": true
+    },
+    "Unavailable.reason": {
+      "type": "enum",
+      "required": false,
+      "description": "Indicates that the itinerary is unavailable for booking; one or more reasons may be nested under the Unavailable element (NoVacancy, MinNightStay, MaxNightStay, MinAdvancePurchase, MaxAdvancePurchase, ClosedToArrival, ClosedToDeparture, PropertyClosed, NotFetched, InvalidProperty, InvalidOccupancy, PriceIssue, InternalError, OtherRestriction).",
+      "vocabulary": "google_hotel_prices_unavailable_reason",
+      "repeated": true,
+      "note": "Flat mapping by this project: the page models each reason as a child element of <Unavailable>; the canonical value here is the element name."
+    },
+    "Unavailable.value": {
+      "type": "integer",
+      "required": false,
+      "description": "The N of MinNightStay, MaxNightStay, MinAdvancePurchase or MaxAdvancePurchase: the minimum or maximum night stay or advance booking window that the itinerary fell outside of.",
+      "note": "Attribute value of the reason element; which reason it belongs to is not carried by this flat name."
+    },
+    "Unavailable.first_open": {
+      "type": "date",
+      "required": false,
+      "description": "For PropertyClosed: the first date greater than or equal to the arrival date for which the property is open.",
+      "note": "Recommended attribute of PropertyClosed"
+    },
+    "Unavailable.first_closed": {
+      "type": "date",
+      "required": false,
+      "description": "For PropertyClosed: the first date greater than or equal to the arrival date for which the property is closed.",
+      "note": "Recommended attribute of PropertyClosed"
+    },
+    "Unavailable.reason_text": {
+      "type": "string",
+      "required": false,
+      "description": "Free text for InternalError (attribute reason) or OtherRestriction (attribute restriction): an unenumerated error or booking restriction reported as text.",
+      "note": "Optional attribute"
+    },
+    "Rates.Rate.rate_rule_id": {
+      "type": "string",
+      "required": false,
+      "description": "For conditional rates, this ID matches a rate to a definition in your Rate Rule Definition file. The character limit is 40 characters. It cannot be an empty string.",
+      "max_length": 40,
+      "note": "Attribute of <Rate>; Rates is optional and holds one or more Rate blocks, each a different price for the same room and itinerary."
+    },
+    "Rates.Rate.Baserate": {
+      "type": "number",
+      "required": false,
+      "description": "The price of the room for the stay. Same syntax as Baserate in Result. It cannot be defined as being unavailable.",
+      "required_when": "Required in every Rate element that is sent."
+    },
+    "Rates.Rate.Baserate.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code, for example USD for US dollars.",
+      "vocabulary": "iso_currency",
+      "note": "Optional attribute of Baserate on the page. Google's own currency code list page was not fetched."
+    },
+    "Rates.Rate.Baserate.all_inclusive": {
+      "type": "boolean",
+      "required": false,
+      "description": "Indicates if this rate includes taxes and fees. In general, set to false for US and Canadian end-users and supply Tax and OtherFees. For all other end-users you typically include taxes and fees in the base rate and set it to true. The default value is false.",
+      "note": "Optional attribute of Baserate."
+    },
+    "Rates.Rate.Tax": {
+      "type": "number",
+      "required": false,
+      "description": "The taxes that are calculated for the final price of a room.",
+      "required_when": "Required in every Rate element that is sent; optional if Baserate has all_inclusive set to true."
+    },
+    "Rates.Rate.Tax.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code for the taxes, for example USD.",
+      "vocabulary": "iso_currency",
+      "required_when": "Required attribute whenever Tax is sent."
+    },
+    "Rates.Rate.OtherFees": {
+      "type": "number",
+      "required": false,
+      "description": "Fees other than the base rate and taxes that influence the final price of a room.",
+      "required_when": "Required in every Rate element that is sent; optional if Baserate has all_inclusive set to true."
+    },
+    "Rates.Rate.OtherFees.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code for the fees, for example USD.",
+      "vocabulary": "iso_currency",
+      "required_when": "Required attribute whenever OtherFees is sent."
+    },
+    "Rates.Rate.Refundable.available": {
+      "type": "boolean",
+      "required": false,
+      "description": "Set to 1 (or true) to indicate the rate allows a full refund; otherwise 0 (or false). If not provided, no information about a refund is displayed.",
+      "required_when": "Required whenever Refundable is sent.",
+      "note": "Attribute of Refundable. If false, the other Refundable attributes are ignored. A refund policy at the Rates level overrides PackageData, which overrides Result."
+    },
+    "Rates.Rate.Refundable.refundable_until_days": {
+      "type": "integer",
+      "required": false,
+      "description": "Specifies the number of days in advance of check-in that a full refund can be requested. Must be an integer between 0 and 330, inclusive.",
+      "required_when": "Required if Refundable available is true."
+    },
+    "Rates.Rate.Refundable.refundable_until_time": {
+      "type": "string",
+      "required": false,
+      "description": "Specifies the latest time of day, in the local time of the hotel, that a full refund request will be honored. If not set, the value defaults to midnight.",
+      "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+      "note": "Highly recommended if available is true. Time format HH:MM[:SS] on the Date/Time Formats page, for example 16:20."
+    },
+    "Rates.Rate.ChargeCurrency": {
+      "type": "enum",
+      "required": false,
+      "description": "When and where the user pays for a booking: web (charged online at booking, the default), hotel (charged at check-in), deposit (part now, remainder later) or installments.",
+      "vocabulary": "google_hotel_prices_charge_currency"
+    },
+    "Rates.Rate.Occupancy": {
+      "type": "integer",
+      "required": false,
+      "description": "Specifies the maximum allowed occupants for this rate. If not specified, it is assumed to be the same as the parent rate.",
+      "note": "May be accompanied by OccupancyDetails."
+    },
+    "Rates.Rate.OccupancyDetails.NumAdults": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of adult guests. Min 1, max 20.",
+      "required_when": "Required whenever OccupancyDetails is sent. OccupancyDetails is always preceded by Occupancy.",
+      "note": "Child occupancy rates should only be sent through Live pricing queries with context, not through Pull or Changed pricing."
+    },
+    "Rates.Rate.OccupancyDetails.Children.Child.age": {
+      "type": "integer",
+      "required": false,
+      "description": "The maximum age for this Child, for example <Child age=\"17\">.",
+      "repeated": true,
+      "note": "One Child element per child guest"
+    },
+    "Rates.Rate.MilesIncluded.NumberOfMiles": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of miles per itinerary. If not set, the points earned are determined by the Loyalty Campaign configuration.",
+      "note": "Optional child of MilesIncluded (rate includes frequent flyer miles)"
+    },
+    "Rates.Rate.MilesIncluded.Provider.text": {
+      "type": "string",
+      "required": false,
+      "description": "Frequent flyer miles provider, for example \"United Airlines\".",
+      "note": "Attribute text of <Provider>/<Text>; optional."
+    },
+    "Rates.Rate.MilesIncluded.Provider.language": {
+      "type": "string",
+      "required": false,
+      "description": "Two-letter language code of the provider text, for example en.",
+      "vocabulary": "iso_language",
+      "note": "Attribute language of <Provider>/<Text>"
+    },
+    "Rates.Rate.MilesIncluded.LoyaltyCampaignID": {
+      "type": "string",
+      "required": false,
+      "description": "A unique ID that identifies the specific Loyalty Campaign configured and updated with Google. It adds loyalty points to the hotel price; the campaign ID must be configured in the Loyalty Campaign configuration."
+    },
+    "Rates.Rate.ExpirationTime": {
+      "type": "datetime",
+      "required": false,
+      "description": "The date and time at which the rate is considered expired. Same syntax as ExpirationTime in Result.",
+      "note": "DateTime, RFC 3339."
+    },
+    "Rates.Rate.AllowablePointsOfSale.PointOfSale.id": {
+      "type": "string",
+      "required": false,
+      "description": "One or more landing pages that are eligible for the hotel. Same syntax as AllowablePointsOfSale in Result.",
+      "repeated": true
+    },
+    "RoomBundle.RoomID": {
+      "type": "string",
+      "required": false,
+      "description": "The unique ID for the room data. Use this ID to match the Room Bundle data with what you sent in RoomData.",
+      "required_when": "Required in every RoomBundle element that is sent."
+    },
+    "RoomBundle.PackageID": {
+      "type": "string",
+      "required": false,
+      "description": "The unique ID for the package data. Use this ID to match the Room Bundle data with what was sent in PackageData.",
+      "note": "Optional, recommended."
+    },
+    "RoomBundle.Baserate": {
+      "type": "number",
+      "required": false,
+      "description": "Defines the price of the Room Bundle for the stay. Same syntax as Baserate in Result, except that to indicate the room is no longer in inventory the RoomBundle element is removed.",
+      "required_when": "Required in every RoomBundle element that is sent."
+    },
+    "RoomBundle.Baserate.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code, for example USD for US dollars.",
+      "vocabulary": "iso_currency",
+      "note": "Optional attribute of Baserate on the page. Google's own currency code list page was not fetched."
+    },
+    "RoomBundle.Baserate.all_inclusive": {
+      "type": "boolean",
+      "required": false,
+      "description": "Indicates if this rate includes taxes and fees. In general, set to false for US and Canadian end-users and supply Tax and OtherFees. For all other end-users you typically include taxes and fees in the base rate and set it to true. The default value is false.",
+      "note": "Optional attribute of Baserate."
+    },
+    "RoomBundle.Tax": {
+      "type": "number",
+      "required": false,
+      "description": "The taxes that are calculated for the final price of a room.",
+      "required_when": "Required in every RoomBundle element that is sent."
+    },
+    "RoomBundle.Tax.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code for the taxes, for example USD.",
+      "vocabulary": "iso_currency",
+      "required_when": "Required attribute whenever Tax is sent."
+    },
+    "RoomBundle.OtherFees": {
+      "type": "number",
+      "required": false,
+      "description": "Fees other than the base rate and taxes that influence the final price of a room.",
+      "required_when": "Required in every RoomBundle element that is sent."
+    },
+    "RoomBundle.OtherFees.currency": {
+      "type": "string",
+      "required": false,
+      "description": "The three-letter currency code for the fees, for example USD.",
+      "vocabulary": "iso_currency",
+      "required_when": "Required attribute whenever OtherFees is sent."
+    },
+    "RoomBundle.Refundable.available": {
+      "type": "boolean",
+      "required": false,
+      "description": "Set to 1 (or true) to indicate the rate allows a full refund; otherwise 0 (or false). If not provided, no information about a refund is displayed.",
+      "required_when": "Required whenever Refundable is sent.",
+      "note": "Attribute of Refundable. If false, the other Refundable attributes are ignored. A refund policy at the Rates level overrides PackageData, which overrides Result."
+    },
+    "RoomBundle.Refundable.refundable_until_days": {
+      "type": "integer",
+      "required": false,
+      "description": "Specifies the number of days in advance of check-in that a full refund can be requested. Must be an integer between 0 and 330, inclusive.",
+      "required_when": "Required if Refundable available is true."
+    },
+    "RoomBundle.Refundable.refundable_until_time": {
+      "type": "string",
+      "required": false,
+      "description": "Specifies the latest time of day, in the local time of the hotel, that a full refund request will be honored. If not set, the value defaults to midnight.",
+      "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+      "note": "Highly recommended if available is true. Time format HH:MM[:SS] on the Date/Time Formats page, for example 16:20."
+    },
+    "RoomBundle.ChargeCurrency": {
+      "type": "enum",
+      "required": false,
+      "description": "When and where the user pays for a booking: web (charged online at booking, the default), hotel (charged at check-in), deposit (part now, remainder later) or installments.",
+      "vocabulary": "google_hotel_prices_charge_currency"
+    },
+    "RoomBundle.Occupancy": {
+      "type": "integer",
+      "required": false,
+      "description": "Specifies the maximum allowed occupants for this rate, a positive integer between 1 and 99, inclusive. Defaults to 2 adults and 0 children.",
+      "note": "Required on the page ('strongly recommended so flagged as required'; omitting it throws a 1097 error), but only within a RoomBundle that is sent. Comes from RoomBundle, then PackageData, then RoomData, else 2."
+    },
+    "RoomBundle.OccupancyDetails.NumAdults": {
+      "type": "integer",
+      "required": false,
+      "description": "The number of adult guests. Min 1, max 20.",
+      "required_when": "Required whenever OccupancyDetails is sent. OccupancyDetails is always preceded by Occupancy.",
+      "note": "Child occupancy rates should only be sent through Live pricing queries with context, not through Pull or Changed pricing."
+    },
+    "RoomBundle.OccupancyDetails.Children.Child.age": {
+      "type": "integer",
+      "required": false,
+      "description": "The maximum age for this Child, for example <Child age=\"17\">.",
+      "repeated": true,
+      "note": "One Child element per child guest"
+    },
+    "RoomBundle.MilesIncluded.NumberOfMiles": {
+      "type": "integer",
+      "required": false,
+      "description": "Number of miles per itinerary. If not set, the points earned are determined by the Loyalty Campaign configuration.",
+      "note": "Optional child of MilesIncluded (rate includes frequent flyer miles)"
+    },
+    "RoomBundle.MilesIncluded.Provider.text": {
+      "type": "string",
+      "required": false,
+      "description": "Frequent flyer miles provider, for example \"United Airlines\".",
+      "note": "Attribute text of <Provider>/<Text>; optional."
+    },
+    "RoomBundle.MilesIncluded.Provider.language": {
+      "type": "string",
+      "required": false,
+      "description": "Two-letter language code of the provider text, for example en.",
+      "vocabulary": "iso_language",
+      "note": "Attribute language of <Provider>/<Text>"
+    },
+    "RoomBundle.MilesIncluded.LoyaltyCampaignID": {
+      "type": "string",
+      "required": false,
+      "description": "A unique ID that identifies the specific Loyalty Campaign configured and updated with Google. It adds loyalty points to the hotel price; the campaign ID must be configured in the Loyalty Campaign configuration."
+    },
+    "RoomBundle.BreakfastIncluded": {
+      "type": "boolean",
+      "required": false,
+      "description": "Specifies whether this Room Bundle includes breakfast with the rate."
+    },
+    "RoomBundle.InternetIncluded": {
+      "type": "boolean",
+      "required": false,
+      "description": "If a Room Bundle includes internet access at no charge, while other bundles wouldn't include that amenity. Don't set it for a hotel that provides free internet to all rooms."
+    },
+    "RoomBundle.ParkingIncluded": {
+      "type": "boolean",
+      "required": false,
+      "description": "Whether a Room Bundle includes parking at no charge, where parking would otherwise be a paid service at this hotel. Valid values are 0 (or false) and 1 (or true). The default value is false."
+    },
+    "RoomBundle.RatePlanID": {
+      "type": "string",
+      "required": false,
+      "description": "The unique identifier for a room and package combination. For example, a RoomID of 5 and a PackageID of ABC could give 5-ABC. Should be within 50 characters for optimal performance.",
+      "note": "Strongly recommended by the page as a variable for building the landing page URL."
+    }
+  }
+}

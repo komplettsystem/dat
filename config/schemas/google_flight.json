@@ -1,0 +1,132 @@
+{
+  "schema": "google_flight",
+  "vertical": "flight",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Ads dynamic remarketing feed for flights. Field names are the exact column headers of Google's CSV template, which Google says must stay as written, also for non-English feeds.",
+  "sources": [
+    {
+      "url": "https://support.google.com/google-ads/answer/6053288?hl=en",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://www.gstatic.com/adextensions/flights-feed-template.csv",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The spec gives no closed value lists for this business type (text attributes are only described as \"Text\"), so no google_ads_* vocabulary was written for it.",
+    "The 25-character limit is stated for the ad text; whether upload rejects or truncates longer values is not stated on the page.",
+    "Whether Origin ID matches the event parameter `origin` or `destination`: the page says `destination` in the flights table (likely a typo), `origin` in the travel table."
+  ],
+  "fields": {
+    "Destination ID": {
+      "type": "string",
+      "required": true,
+      "description": "Destination ID. Matches the `id` parameter of the item object. Any sequence of letters and digits. IDs must be unique and match the values from your Google tag."
+    },
+    "Origin ID": {
+      "type": "string",
+      "required": false,
+      "description": "Any sequence of letters and digits. ID sequence (for example Destination ID + Origin ID) must be unique.",
+      "note": "The flights table says this matches the event parameter `destination`; the travel table says `origin`. Treated as a typo on the page, not confirmed."
+    },
+    "Flight description": {
+      "type": "string",
+      "required": true,
+      "description": "Flight description. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "Final URL": {
+      "type": "url",
+      "required": false,
+      "description": "Same domain as your website. Begins with \"http://\" or \"https://\"",
+      "required_when": "Required if you're not using \"Destination URL\""
+    },
+    "Image URL": {
+      "type": "url",
+      "required": false,
+      "description": "PNG (recommended), JPG, or GIF. JPG or GIF must be saved in RGB color code with an ICC profile. 300 px x 300 px and 72 dpi recommended. 11.4MB and 6 million pixels maximum.",
+      "note": "Highly recommended"
+    },
+    "Destination name": {
+      "type": "string",
+      "required": false,
+      "description": "Destination name. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "Origin name": {
+      "type": "string",
+      "required": false,
+      "description": "Origin name. 25 characters maximum (12 for double-width languages).",
+      "max_length": 25
+    },
+    "Flight price": {
+      "type": "money",
+      "required": false,
+      "description": "Number followed by the alphabetic currency code, ISO 4217 standard. Use '.' as the decimal mark.",
+      "note": "Highly recommended"
+    },
+    "Flight sale price": {
+      "type": "money",
+      "required": false,
+      "description": "Number followed by the alphabetic currency code, ISO 4217 standard. Use '.' as the decimal mark. Make values for the sale price less than values for the price."
+    },
+    "Tracking template": {
+      "type": "string",
+      "required": false,
+      "description": "Include any ValueTrack parameters, custom parameters, or tracking redirects for your item URL."
+    },
+    "Custom parameter": {
+      "type": "string",
+      "required": false,
+      "description": "Include up to 3 key:value pairs, which are automatically filled up in the click URL. Neither one can exceed 16 characters or 200 bytes. Use semicolons to separate key:value pairs."
+    },
+    "Destination URL": {
+      "type": "url",
+      "required": false,
+      "description": "Same domain as your website. Begins with \"http://\" or \"https://\"",
+      "required_when": "Required if you're not using \"Final URL\""
+    },
+    "Final mobile URL": {
+      "type": "url",
+      "required": false,
+      "description": "Your product's mobile-optimized landing page when you have a different URL for mobile web and desktop traffic."
+    },
+    "Similar Destination IDs": {
+      "type": "string",
+      "required": false,
+      "description": "String list of recommended Destination IDs to show together with this item.",
+      "note": "Comma separated, e.g. 1275,1285,1255"
+    },
+    "Android app link": {
+      "type": "string",
+      "required": false,
+      "description": "Adds a deep link for Android in the form of android-app://{package_id}/{scheme}/{host_path}."
+    },
+    "iOS app link": {
+      "type": "string",
+      "required": false,
+      "description": "Adds a deep link for iOS in the form of {scheme}://{host}/{path}.",
+      "note": "If present, iOS app store ID must also be present"
+    },
+    "iOS app store ID": {
+      "type": "integer",
+      "required": false,
+      "description": "Used to check if the user has the app installed on their device before deep linking. This value is an integer.",
+      "note": "If present, iOS app link must also be present"
+    },
+    "Formatted price": {
+      "type": "string",
+      "required": false,
+      "description": "20 characters maximum. If included in your feed, this attribute is used in your ad instead of \"Price.\" For better results, use this attribute in addition to \"Price.\" Not recommended if prices change frequently.",
+      "max_length": 20
+    },
+    "Formatted sale price": {
+      "type": "string",
+      "required": false,
+      "description": "20 characters maximum. If included in your feed, this attribute is used in your ad instead of \"Sale price.\" For better results, use this attribute in addition to \"Sale price.\" Not recommended if prices change frequently.",
+      "max_length": 20
+    }
+  }
+}

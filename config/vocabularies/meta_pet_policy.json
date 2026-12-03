@@ -1,0 +1,54 @@
+{
+  "name": "meta_pet_policy",
+  "kind": "closed",
+  "description": "Values of the home listing field pet_policy (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "cat": [
+      "cats",
+      "katze",
+      "katzen",
+      "chat",
+      "chats",
+      "gatto",
+      "gatti",
+      "gato",
+      "gatos"
+    ],
+    "dog": [
+      "dogs",
+      "hund",
+      "hunde",
+      "chien",
+      "chiens",
+      "cane",
+      "cani",
+      "perro",
+      "perros"
+    ],
+    "all": [
+      "all pets",
+      "cats and dogs",
+      "pets allowed",
+      "alle haustiere",
+      "haustiere erlaubt",
+      "tous les animaux",
+      "tutti gli animali",
+      "todas las mascotas"
+    ],
+    "none": [
+      "no",
+      "no pets",
+      "keine haustiere",
+      "aucun animal",
+      "nessun animale",
+      "sin mascotas"
+    ]
+  }
+}

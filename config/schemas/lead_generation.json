@@ -1,0 +1,93 @@
+{
+ "schema": "lead_generation",
+ "vertical": "leads",
+ "kind": "leads",
+ "family": "own",
+ "description": "Leads for financial or insurance products: the person asks for an offer, the product itself is sold elsewhere. Own definition: neither Google nor Meta publishes a catalog feed for this.",
+ "sources": [],
+ "unverified": [
+  "Own definition. Field names and types are a proposal to be replaced by the real target schema of the vertical."
+ ],
+ "fields": {
+  "lead_id": {
+   "type": "string",
+   "required": true,
+   "description": "Unique id of the lead in the customer's system."
+  },
+  "email": {
+   "personal": true,
+   "type": "string",
+   "required": true,
+   "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+   "description": "Contact email address."
+  },
+  "product_type": {
+   "type": "enum",
+   "vocabulary": "lead_product_type",
+   "required": true,
+   "description": "Product the person asked about."
+  },
+  "requested_at": {
+   "type": "datetime",
+   "required": true,
+   "description": "When the lead was created, ISO 8601."
+  },
+  "consent": {
+   "type": "boolean",
+   "required": true,
+   "description": "Did the person consent to be contacted."
+  },
+  "phone": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "Contact phone number."
+  },
+  "first_name": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "Given name."
+  },
+  "last_name": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "Family name."
+  },
+  "birth_date": {
+   "personal": true,
+   "type": "date",
+   "required": false,
+   "description": "Date of birth, ISO 8601 date."
+  },
+  "country": {
+   "type": "string",
+   "vocabulary": "iso_country",
+   "required": false,
+   "description": "Country as ISO 3166-1 alpha-2 code."
+  },
+  "postal_code": {
+   "personal": true,
+   "type": "string",
+   "required": false,
+   "description": "Postal code."
+  },
+  "language": {
+   "type": "string",
+   "vocabulary": "iso_language",
+   "required": false,
+   "description": "Language as ISO 639-1 code."
+  },
+  "source_url": {
+   "type": "url",
+   "required": false,
+   "description": "Page the form was submitted on."
+  },
+  "campaign": {
+   "type": "string",
+   "required": false,
+   "description": "Campaign or channel that produced the lead."
+  }
+ }
+}

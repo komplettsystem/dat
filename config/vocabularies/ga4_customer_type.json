@@ -1,0 +1,37 @@
+{
+  "name": "ga4_customer_type",
+  "kind": "closed",
+  "description": "Values of the purchase event parameter customer_type: whether the conversion is from a new or a returning customer.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/analytics/devguides/collection/ga4/reference/events",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Spellings other than the two canonical values are guesses, not from the documentation."
+  ],
+  "values": {
+    "new": [
+      "new customer",
+      "neukunde",
+      "nouveau client",
+      "first time",
+      "first-time"
+    ],
+    "returning": [
+      "returning customer",
+      "existing",
+      "existing customer",
+      "repeat",
+      "bestandskunde",
+      "wiederkehrend",
+      "client existant",
+      "client fidèle"
+    ]
+  }
+}

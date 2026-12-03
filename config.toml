@@ -1,0 +1,81 @@
+# provider "openrouter": model ids such as "anthropic/claude-haiku-5.5", billed per token, needs OPENROUTER_API_KEY.
+# provider "claude-cli": the local `claude` command on your plan, models "haiku", "sonnet" or "opus", no cost data.
+# Cheapest model that passes the task; change here, not in code.
+provider = "openrouter"
+model = "anthropic/claude-haiku-5.5"
+
+# A run stops when its model calls have cost this much (US dollars).
+max_cost_usd = 1.0
+# claude-cli: a run stops after this many model calls.
+max_calls = 300
+# openrouter: the most one model answer may hold, thinking included. An answer that hits it is cut off, so the run fails with a clear message instead of using a half answer.
+max_output_tokens = 16384
+# openrouter: how much a model may think before it writes: none, minimal, low, medium or high; "" leaves it to the model. The mapping steps want JSON, not thinking:
+# with the default (medium) Haiku used its whole 4096-token allowance on thinking once and wrote nothing.
+reasoning_effort = "none"
+# Repair attempts after the first mapping before the engine gives up.
+max_iterations = 5
+# Rows the reviewer looks at per evaluation.
+sample_size = 200
+# Every required field must reach this score for a mapping to be "good".
+field_threshold = 0.95
+# Mapped optional fields must reach this score.
+optional_threshold = 0.8
+# Mean field score must reach this.
+overall_threshold = 0.9
+# A sample counts as biased if its distance from the full data exceeds
+# bias_factor times what a random sample of this size would show, and bias_min.
+bias_factor = 2.0
+bias_min = 0.02
+max_resamples = 3
+seed = 7
+
+# Output. csv is the default because it opens in any spreadsheet; xlsx, jsonl and parquet (smaller and typed, for pipelines) exist.
+# Compression: auto (snappy inside parquet, none for text files),
+# none, gzip, bz2, xz, zstd; snappy only for parquet. Text files get the matching suffix, for example .jsonl.gz.
+output_format = "csv"
+# A Google product category is written as its full English path (readable) or as its numeric id (the same in every language; Google and Meta take either). Per customer: category_as.
+category_as = "path"
+output_compression = "auto"
+
+# After a mapping is signed off: find values in titles, descriptions and category columns, and classify categories.
+# Policy per field (override per customer in config/customers): fill_empty | suggest_only | reconcile | off.
+enrich_enabled = true
+enrich_policy = "fill_empty"
+# An extraction rule is dropped when fewer than this share of reviewed cases are judged correct.
+enrich_min_precision = 0.9
+
+# A customer may set a schedule no more often than this many hours apart (24 = once a day). More frequent schedules are set by an
+# administrator (command line, job file, administrator token). 0 lifts the limit.
+customer_min_schedule_hours = 24
+
+# Data held for a short time: uploads, outputs the service keeps for download, failing example values in review reports, and the example
+# row a consumer typed into a flag. They are deleted by `purge` (run by `serve`, by `run-due`, and at the start of a customer's run).
+# A plan in config/plans.json can set its own `retention_days`. Locked mappings, profiles and category tables are not part of this.
+retention_days = 1
+
+# The model sees the shape of personal values (emails, phone numbers, names, IBANs), not the values. See transformer/masking.py.
+mask_samples = true
+
+# At most this many runs at the same moment. More are answered with 429 and a time to retry (a run uses one processor core at a time, and
+# memory adds up). 1 is for a 2-core, 2 GB server that also runs other apps and gives this container one core;
+# on a server of its own, 2 is fine.
+max_parallel_runs = 1
+
+# A page (/request) where a person leaves an email address to ask for an invitation. Nothing is sent to them: you read the list
+# (python -m transformer invite requests) and send a link by hand. It is personal data: switch it on only once the imprint and privacy text
+# of the public site exist. Unhandled requests are deleted after this many days.
+invitation_requests = false
+invitation_request_days = 30
+
+# Optional: a different model for one step, to compare models per responsibility.
+# Tasks: propose_mapping, repair_mapping, review_fields, choose_merge_key
+[models]
+# repair_mapping = "anthropic/claude-sonnet-5.5"
+# review_fields = "deepseek/deepseek-v4-flash"
+
+# Cloud storage options per protocol. Non-secret settings only; credentials come from each cloud's own
+# environment variables or profiles (AWS_*, GOOGLE_APPLICATION_CREDENTIALS, AZURE_STORAGE_*).
+# S3-compatible stores (MinIO, Cloudflare R2, Backblaze B2, Wasabi) use the s3 protocol with an endpoint:
+# [storage_options.s3]
+# endpoint_url = "https://<account>.r2.cloudflarestorage.com"

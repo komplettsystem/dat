@@ -1,0 +1,36 @@
+{
+  "name": "google_return_shipping_fee_type",
+  "kind": "closed",
+  "description": "Values of the shipping_fee_type sub-attribute of return.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/7052112",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "DEDUCTED_FROM_REFUND": [
+      "deducted from refund",
+      "deducted",
+      "vom erstattungsbetrag abgezogen",
+      "déduit du remboursement",
+      "deduit du remboursement",
+      "detratto dal rimborso",
+      "deducido del reembolso"
+    ],
+    "CUSTOMER_RESPONSIBILITY": [
+      "customer responsibility",
+      "customer pays",
+      "paid by customer",
+      "kunde trägt",
+      "kunde traegt",
+      "à la charge du client",
+      "a la charge du client",
+      "a carico del cliente",
+      "a cargo del cliente"
+    ]
+  }
+}

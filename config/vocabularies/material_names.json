@@ -1,0 +1,130 @@
+{
+ "name": "material_names",
+ "kind": "closed",
+ "description": "Common materials, for finding a material in free text.",
+ "sources": [],
+ "unverified": [
+  "Own definition: values and spellings are not taken from any specification. Used to find values in free text."
+ ],
+ "values": {
+  "cotton": [
+   "baumwolle",
+   "coton",
+   "cotone",
+   "algodón"
+  ],
+  "leather": [
+   "leder",
+   "cuir",
+   "pelle",
+   "cuero"
+  ],
+  "faux leather": [
+   "kunstleder",
+   "similicuir",
+   "synthetic leather",
+   "vegan leather"
+  ],
+  "suede": [
+   "wildleder",
+   "daim",
+   "camoscio",
+   "ante"
+  ],
+  "wool": [
+   "wolle",
+   "laine",
+   "lana"
+  ],
+  "cashmere": [
+   "kaschmir",
+   "cachemire",
+   "cachemira"
+  ],
+  "silk": [
+   "seide",
+   "soie",
+   "seta",
+   "seda"
+  ],
+  "linen": [
+   "leinen",
+   "lin",
+   "lino"
+  ],
+  "polyester": [],
+  "nylon": [],
+  "viscose": [
+   "rayon"
+  ],
+  "denim": [
+   "jeans fabric",
+   "jeansstoff"
+  ],
+  "fleece": [],
+  "down": [
+   "daunen",
+   "duvet",
+   "piumino"
+  ],
+  "steel": [
+   "stahl",
+   "acier",
+   "acciaio",
+   "acero"
+  ],
+  "stainless steel": [
+   "edelstahl",
+   "acier inoxydable",
+   "acciaio inox"
+  ],
+  "aluminium": [
+   "aluminum",
+   "aluminio",
+   "alluminio"
+  ],
+  "plastic": [
+   "kunststoff",
+   "plastique",
+   "plastica",
+   "plástico"
+  ],
+  "wood": [
+   "holz",
+   "bois",
+   "legno",
+   "madera"
+  ],
+  "bamboo": [
+   "bambus",
+   "bambou"
+  ],
+  "glass": [
+   "glas",
+   "verre",
+   "vetro",
+   "vidrio"
+  ],
+  "ceramic": [
+   "keramik",
+   "céramique",
+   "ceramica",
+   "cerámica"
+  ],
+  "rubber": [
+   "gummi",
+   "caoutchouc",
+   "gomma",
+   "caucho"
+  ],
+  "silicone": [
+   "silikon",
+   "silicium"
+  ],
+  "metal": [
+   "metall",
+   "métal",
+   "metallo"
+  ]
+ }
+}

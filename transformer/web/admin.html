@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitations</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <h1>Invitations</h1>
+
+  <section id="signin">
+    <p>Paste the administrator token to unlock this page. It stays in this browser tab's memory only: reload the page and you are asked again.</p>
+    <label for="token">Administrator token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <button id="unlock" type="button">Unlock</button>
+    <p id="signin-msg" class="msg" role="status"></p>
+  </section>
+
+  <section id="work" hidden>
+    <h2>Make an invitation link</h2>
+    <label for="customer">Account name <span class="hint">(letters, digits and _ . - only; an existing account gets a new link, a new name makes the account)</span></label>
+    <input id="customer" type="text" list="customers" autocomplete="off" spellcheck="false">
+    <datalist id="customers"></datalist>
+    <label for="hours">Link works for (hours, at most 720)</label>
+    <input id="hours" type="text" inputmode="numeric" value="72">
+    <label for="label">What it is for <span class="hint">(optional, only you see it)</span></label>
+    <input id="label" type="text" autocomplete="off">
+    <button id="make" type="button">Make the link</button>
+    <p id="make-msg" class="msg" role="status"></p>
+    <div id="made" hidden>
+      <p>Send this link. It works once and is not shown again:</p>
+      <span id="link" class="token"></span>
+      <button id="copy" class="quiet" type="button">Copy the link</button>
+    </div>
+
+    <h2>Invitations so far</h2>
+    <button id="refresh" class="quiet" type="button">Refresh</button>
+    <p id="list-msg" class="msg" role="status"></p>
+    <table id="list" hidden>
+      <thead><tr><th>Account</th><th>For</th><th>Status</th><th>Expires</th><th>Notice confirmed</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

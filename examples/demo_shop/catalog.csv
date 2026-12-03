@@ -1,0 +1,61 @@
+sku;product_name;price_eur;colour;in_stock;link;long_text;image_url;category
+A-1000;  Classic Jacket 0 ;360,76 €;;YES;https://shop.example/p/A-1000;Classic jacket in red, made of cotton, model 0.;https://cdn.shop.example/img/A-1000.jpg;Jacken & Mäntel
+A-1001;  Lightweight Wallet 1 ;199,98;navy blue;YES;https://shop.example/p/A-1001;Lightweight wallet in navy blue, made of leather, model 1.;https://cdn.shop.example/img/A-1001.jpg;Portemonnaies
+A-1002;  Compact Coffee Grinder 2 ;713,71 €;black;YES;https://shop.example/p/A-1002;Compact coffee grinder in black, made of wool, model 2.;https://cdn.shop.example/img/A-1002.jpg;Küchengeräte
+A-1003;  Premium Headphones 3 ;102,97;forest green;yes;https://shop.example/p/A-1003;Premium headphones in white, made of steel, model 3.;https://cdn.shop.example/img/A-1003.jpg;Audio
+A-1004;  Urban Sneakers 4 ;1.363,68 €;forest green;no;https://shop.example/p/A-1004;Urban sneakers in forest green, made of plastic, model 4.;https://cdn.shop.example/img/A-1004.jpg;Schuhe
+A-1005;  Vintage Desk Lamp 5 ;392,73;;yes;https://shop.example/p/A-1005;Vintage desk lamp in grey, made of cotton, model 5.;https://cdn.shop.example/img/A-1005.jpg;Beleuchtung
+A-1006;  Classic Kettle 6 ;291,66 €;red;YES;https://shop.example/p/A-1006;Classic kettle in red, made of leather, model 6.;https://cdn.shop.example/img/A-1006.jpg;Küchengeräte
+A-1007;  Lightweight Backpack 7 ;708,04;navy blue;YES;https://shop.example/p/A-1007;Lightweight backpack in navy blue, made of wool, model 7.;https://cdn.shop.example/img/A-1007.jpg;Taschen & Rucksäcke
+A-1008;  Compact Jacket 8 ;717,15 €;black;YES;https://shop.example/p/A-1008;Compact jacket in black, made of steel, model 8.;https://cdn.shop.example/img/A-1008.jpg;Jacken & Mäntel
+A-1009;  Premium Wallet 9 ;1.292,23;white;yes;https://shop.example/p/A-1009;Premium wallet in white, made of plastic, model 9.;https://cdn.shop.example/img/A-1009.jpg;Portemonnaies
+A-1010;  Urban Coffee Grinder 10 ;954,12 €;;YES;https://shop.example/p/A-1010;Urban coffee grinder in forest green, made of cotton, model 10.;https://cdn.shop.example/img/A-1010.jpg;Küchengeräte
+A-1011;  Vintage Headphones 11 ;587,96;grey;yes;https://shop.example/p/A-1011;Vintage headphones in grey, made of leather, model 11.;https://cdn.shop.example/img/A-1011.jpg;Audio
+A-1012;  Classic Sneakers 12 ;1.008,76 €;red;yes;https://shop.example/p/A-1012;Classic sneakers in red, made of wool, model 12.;https://cdn.shop.example/img/A-1012.jpg;Schuhe
+A-1013;  Lightweight Desk Lamp 13 ;243,30;black;YES;https://shop.example/p/A-1013;Lightweight desk lamp in navy blue, made of steel, model 13.;https://cdn.shop.example/img/A-1013.jpg;Beleuchtung
+A-1014;  Compact Kettle 14 ;68,97 €;black;yes;https://shop.example/p/A-1014;Compact kettle in black, made of plastic, model 14.;https://cdn.shop.example/img/A-1014.jpg;Küchengeräte
+A-1015;  Premium Backpack 15 ;1.236,24;;no;https://shop.example/p/A-1015;Premium backpack in white, made of cotton, model 15.;https://cdn.shop.example/img/A-1015.jpg;Taschen & Rucksäcke
+A-1016;  Urban Jacket 16 ;711,76 €;forest green;YES;https://shop.example/p/A-1016;Urban jacket in forest green, made of leather, model 16.;https://cdn.shop.example/img/A-1016.jpg;Jacken & Mäntel
+A-1017;  Vintage Wallet 17 ;1.380,63;grey;no;https://shop.example/p/A-1017;Vintage wallet in grey, made of wool, model 17.;https://cdn.shop.example/img/A-1017.jpg;Portemonnaies
+A-1018;  Classic Coffee Grinder 18 ;1.072,62 €;red;no;https://shop.example/p/A-1018;Classic coffee grinder in red, made of steel, model 18.;https://cdn.shop.example/img/A-1018.jpg;Küchengeräte
+A-1019;  Lightweight Headphones 19 ;595,47;navy blue;YES;https://shop.example/p/A-1019;Lightweight headphones in navy blue, made of plastic, model 19.;https://cdn.shop.example/img/A-1019.jpg;Audio
+A-1020;  Compact Sneakers 20 ;669,71 €;;yes;https://shop.example/p/A-1020;Compact sneakers in black, made of cotton, model 20.;https://cdn.shop.example/img/A-1020.jpg;Schuhe
+A-1021;  Premium Desk Lamp 21 ;1.318,91;white;yes;https://shop.example/p/A-1021;Premium desk lamp in white, made of leather, model 21.;https://cdn.shop.example/img/A-1021.jpg;Beleuchtung
+A-1022;  Urban Kettle 22 ;58,65 €;forest green;no;https://shop.example/p/A-1022;Urban kettle in forest green, made of wool, model 22.;https://cdn.shop.example/img/A-1022.jpg;Küchengeräte
+A-1023;  Vintage Backpack 23 ;329,40;red;YES;https://shop.example/p/A-1023;Vintage backpack in grey, made of steel, model 23.;https://cdn.shop.example/img/A-1023.jpg;Taschen & Rucksäcke
+A-1024;  Classic Jacket 24 ;657,06 €;red;YES;https://shop.example/p/A-1024;Classic jacket in red, made of plastic, model 24.;https://cdn.shop.example/img/A-1024.jpg;Jacken & Mäntel
+A-1025;  Lightweight Wallet 25 ;1.283,56;;no;https://shop.example/p/A-1025;Lightweight wallet in navy blue, made of cotton, model 25.;https://cdn.shop.example/img/A-1025.jpg;Portemonnaies
+A-1026;  Compact Coffee Grinder 26 ;763,33 €;black;no;https://shop.example/p/A-1026;Compact coffee grinder in black, made of leather, model 26.;https://cdn.shop.example/img/A-1026.jpg;Küchengeräte
+A-1027;  Premium Headphones 27 ;863,16;white;YES;https://shop.example/p/A-1027;Premium headphones in white, made of wool, model 27.;https://cdn.shop.example/img/A-1027.jpg;Audio
+A-1028;  Urban Sneakers 28 ;879,69 €;forest green;YES;https://shop.example/p/A-1028;Urban sneakers in forest green, made of steel, model 28.;https://cdn.shop.example/img/A-1028.jpg;Schuhe
+A-1029;  Vintage Desk Lamp 29 ;352,42;grey;no;https://shop.example/p/A-1029;Vintage desk lamp in grey, made of plastic, model 29.;https://cdn.shop.example/img/A-1029.jpg;Beleuchtung
+A-1030;  Classic Kettle 30 ;1.024,56 €;;yes;https://shop.example/p/A-1030;Classic kettle in red, made of cotton, model 30.;https://cdn.shop.example/img/A-1030.jpg;Küchengeräte
+A-1031;  Lightweight Backpack 31 ;1.285,32;navy blue;YES;https://shop.example/p/A-1031;Lightweight backpack in navy blue, made of leather, model 31.;https://cdn.shop.example/img/A-1031.jpg;Taschen & Rucksäcke
+A-1032;  Compact Jacket 32 ;1.008,55 €;black;yes;https://shop.example/p/A-1032;Compact jacket in black, made of wool, model 32.;https://cdn.shop.example/img/A-1032.jpg;Jacken & Mäntel
+A-1033;  Premium Wallet 33 ;1.049,43;forest green;no;https://shop.example/p/A-1033;Premium wallet in white, made of steel, model 33.;https://cdn.shop.example/img/A-1033.jpg;Portemonnaies
+A-1034;  Urban Coffee Grinder 34 ;1.447,13 €;forest green;YES;https://shop.example/p/A-1034;Urban coffee grinder in forest green, made of plastic, model 34.;https://cdn.shop.example/img/A-1034.jpg;Küchengeräte
+A-1035;  Vintage Headphones 35 ;855,82;;YES;https://shop.example/p/A-1035;Vintage headphones in grey, made of cotton, model 35.;https://cdn.shop.example/img/A-1035.jpg;Audio
+A-1036;  Classic Sneakers 36 ;984,99 €;red;YES;https://shop.example/p/A-1036;Classic sneakers in red, made of leather, model 36.;https://cdn.shop.example/img/A-1036.jpg;Schuhe
+A-1037;  Lightweight Desk Lamp 37 ;1.248,25;navy blue;YES;https://shop.example/p/A-1037;Lightweight desk lamp in navy blue, made of wool, model 37.;https://cdn.shop.example/img/A-1037.jpg;Beleuchtung
+A-1038;  Compact Kettle 38 ;404,29 €;black;yes;https://shop.example/p/A-1038;Compact kettle in black, made of steel, model 38.;https://cdn.shop.example/img/A-1038.jpg;Küchengeräte
+A-1039;  Premium Backpack 39 ;99,87;white;YES;https://shop.example/p/A-1039;Premium backpack in white, made of plastic, model 39.;https://cdn.shop.example/img/A-1039.jpg;Taschen & Rucksäcke
+A-1040;  Urban Jacket 40 ;1.484,76 €;;yes;https://shop.example/p/A-1040;Urban jacket in forest green, made of cotton, model 40.;https://cdn.shop.example/img/A-1040.jpg;Jacken & Mäntel
+A-1041;  Vintage Wallet 41 ;519,40;grey;yes;https://shop.example/p/A-1041;Vintage wallet in grey, made of leather, model 41.;https://cdn.shop.example/img/A-1041.jpg;Portemonnaies
+A-1042;  Classic Coffee Grinder 42 ;618,64 €;red;yes;https://shop.example/p/A-1042;Classic coffee grinder in red, made of wool, model 42.;https://cdn.shop.example/img/A-1042.jpg;Küchengeräte
+A-1043;  Lightweight Headphones 43 ;35,09;black;no;https://shop.example/p/A-1043;Lightweight headphones in navy blue, made of steel, model 43.;https://cdn.shop.example/img/A-1043.jpg;Audio
+A-1044;  Compact Sneakers 44 ;1.154,34 €;black;yes;https://shop.example/p/A-1044;Compact sneakers in black, made of plastic, model 44.;https://cdn.shop.example/img/A-1044.jpg;Schuhe
+A-1045;  Premium Desk Lamp 45 ;71,06;;YES;https://shop.example/p/A-1045;Premium desk lamp in white, made of cotton, model 45.;https://cdn.shop.example/img/A-1045.jpg;Beleuchtung
+A-1046;  Urban Kettle 46 ;1.143,64 €;forest green;no;https://shop.example/p/A-1046;Urban kettle in forest green, made of leather, model 46.;https://cdn.shop.example/img/A-1046.jpg;Küchengeräte
+A-1047;  Vintage Backpack 47 ;1.079,07;grey;no;https://shop.example/p/A-1047;Vintage backpack in grey, made of wool, model 47.;https://cdn.shop.example/img/A-1047.jpg;Taschen & Rucksäcke
+A-1048;  Classic Jacket 48 ;828,52 €;red;no;https://shop.example/p/A-1048;Classic jacket in red, made of steel, model 48.;https://cdn.shop.example/img/A-1048.jpg;Jacken & Mäntel
+A-1049;  Lightweight Wallet 49 ;760,60;navy blue;yes;https://shop.example/p/A-1049;Lightweight wallet in navy blue, made of plastic, model 49.;https://cdn.shop.example/img/A-1049.jpg;Portemonnaies
+A-1050;  Compact Coffee Grinder 50 ;467,96 €;;yes;https://shop.example/p/A-1050;Compact coffee grinder in black, made of cotton, model 50.;https://cdn.shop.example/img/A-1050.jpg;Küchengeräte
+A-1051;  Premium Headphones 51 ;166,64;white;YES;https://shop.example/p/A-1051;Premium headphones in white, made of leather, model 51.;https://cdn.shop.example/img/A-1051.jpg;Audio
+A-1052;  Urban Sneakers 52 ;51,91 €;forest green;yes;https://shop.example/p/A-1052;Urban sneakers in forest green, made of wool, model 52.;https://cdn.shop.example/img/A-1052.jpg;Schuhe
+A-1053;  Vintage Desk Lamp 53 ;1.457,29;red;no;https://shop.example/p/A-1053;Vintage desk lamp in grey, made of steel, model 53.;https://cdn.shop.example/img/A-1053.jpg;Beleuchtung
+A-1054;  Classic Kettle 54 ;917,65 €;red;yes;https://shop.example/p/A-1054;Classic kettle in red, made of plastic, model 54.;https://cdn.shop.example/img/A-1054.jpg;Küchengeräte
+A-1055;  Lightweight Backpack 55 ;1.036,15;;no;https://shop.example/p/A-1055;Lightweight backpack in navy blue, made of cotton, model 55.;https://cdn.shop.example/img/A-1055.jpg;Taschen & Rucksäcke
+A-1056;  Compact Jacket 56 ;474,18 €;black;yes;https://shop.example/p/A-1056;Compact jacket in black, made of leather, model 56.;https://cdn.shop.example/img/A-1056.jpg;Jacken & Mäntel
+A-1057;  Premium Wallet 57 ;1.345,51;white;no;https://shop.example/p/A-1057;Premium wallet in white, made of wool, model 57.;https://cdn.shop.example/img/A-1057.jpg;Portemonnaies
+A-1058;  Urban Coffee Grinder 58 ;568,24 €;forest green;YES;https://shop.example/p/A-1058;Urban coffee grinder in forest green, made of steel, model 58.;https://cdn.shop.example/img/A-1058.jpg;Küchengeräte
+A-1059;  Vintage Headphones 59 ;582,36;grey;YES;https://shop.example/p/A-1059;Vintage headphones in grey, made of plastic, model 59.;https://cdn.shop.example/img/A-1059.jpg;Audio

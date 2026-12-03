@@ -1,0 +1,44 @@
+{
+  "schema": "google_ads_remarketing_event",
+  "vertical": "events",
+  "kind": "events",
+  "family": "google",
+  "description": "Google Ads dynamic remarketing event sent with the Google tag (gtag event): an event name, an optional total value and an items array whose parameters depend on the business type.",
+  "sources": [
+    {
+      "url": "https://support.google.com/google-ads/answer/7305793",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The page documents the item parameters per business type (retail, education, flights, hotels and rentals, jobs, local deals, real estate, travel, custom) but not the legacy ecomm_*, flight_*, hotel_*, edu_*, local_*, job_* parameter names; those were not on the fetched page and are not modelled.",
+    "Item parameters are described in the items field instead of separate fields, because the page defines them per business type inside one items array.",
+    "The sample snippet for jobs on the page contains a stray quote ('value': 150'), treated as a typo. The page does not state the value type of the id parameter; its examples use both numbers and strings.",
+    "Only the five event names the page recommends are listed; the page says to use a specific set of recommended event names but does not state that other names are rejected."
+  ],
+  "fields": {
+    "event_name": {
+      "type": "enum",
+      "required": true,
+      "description": "Event name. A string describing the event, used by Google Ads to assign users to automatically generated user lists. Use one of the recommended names.",
+      "values": [
+        "view_search_results",
+        "view_item_list",
+        "view_item",
+        "add_to_cart",
+        "purchase"
+      ],
+      "note": "view_search_results: user visits a search results page. view_item_list: user visits a category page. view_item: user visits a product page. add_to_cart: user adds an item to the shopping cart. purchase: purchases."
+    },
+    "value": {
+      "type": "number",
+      "required": false,
+      "description": "Optionally, the total value of the products or services."
+    },
+    "items": {
+      "type": "json",
+      "required": true,
+      "description": "Array of item objects; always pass at least one. Each item needs the key for the item's primary identifier and, recommended, google_business_vertical (the feed type). Parameters by business type (R = required, Rec = recommended, O = optional). retail: id (R; must match id, item_group_id or display_ads_id of the Merchant Center feed), google_business_vertical 'retail'. education: id (R; Program ID), location_id (O; Location ID), google_business_vertical 'education'. flights: destination (R; three-letter airport codes recommended), origin (Rec), start_date (O, YYYY-MM-DD), end_date (O, YYYY-MM-DD; recommended because the product stops showing after it passes), google_business_vertical 'flights'. hotel_rental: id (R; Property ID), start_date (O), end_date (O), google_business_vertical 'hotel_rental'. jobs: id (R; Job ID), location_id (O), google_business_vertical 'jobs'. local: id (R; Deal ID), google_business_vertical 'local'. real_estate: id (R; Listing ID), google_business_vertical 'real_estate'. travel: destination (R), origin (O), start_date (O), end_date (O), google_business_vertical 'travel'. custom: id (R), location_id (O; matches the ID2 column of the feed), google_business_vertical 'custom'."
+    }
+  }
+}

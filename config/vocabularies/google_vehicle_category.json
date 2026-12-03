@@ -1,0 +1,40 @@
+{
+  "name": "google_vehicle_category",
+  "kind": "closed",
+  "description": "Values of the vehicle_category attribute (Japan only).",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15957326",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The canonical values are the spec's exact strings. The extra spellings (English variants and German, French, Italian, Spanish wording) are common-usage additions by the author, not taken from Google's page."
+  ],
+  "values": {
+    "kei_jidosha": [
+      "kei jidosha",
+      "kei car",
+      "kei",
+      "light vehicle",
+      "軽自動車"
+    ],
+    "futsu_sha": [
+      "futsu sha",
+      "futsusha",
+      "standard car",
+      "普通車"
+    ],
+    "ogata_sha": [
+      "ogata sha",
+      "ogatasha",
+      "large car",
+      "large vehicle",
+      "大型車"
+    ]
+  }
+}

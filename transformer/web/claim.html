@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your token</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body data-notice="{{notice_version}}">
+<main>
+  <h1>Your token</h1>
+  <section id="before">
+    <p>You were invited to use this service. Before you get your token, please read what happens with your data.</p>
+    <h2>What is sent to a language model</h2>
+    <p>When you send a file whose structure the service has not seen before, a language model proposes how its columns map to the target layout. For that the service sends the model the column names and up to 8 example values for each column, then up to 15 values of each field of the result to check it, and, to find more values in free text (this can be switched off), about 25 whole rows, together with the description of the target layout, including any you wrote yourself, and the text of any problem report you make. A later file with the same structure usually needs no model.</p>
+    <p>Personal values the service recognises are replaced by their shape first: email addresses, IBANs, international telephone numbers, columns named like personal data, and columns you list. It does not recognise names written inside free text, and identifiers or other personal columns with innocent names unless you list them. If your files hold personal data about other people, list those columns, or do not send such data in files that need a new mapping.</p>
+    <p>The model is reached through {{model_route}}. They handle what they receive under their own terms, possibly outside the EU, and the operator has no separate agreement with them. What the service keeps, and for how long, is on the <a href="/privacy">privacy page</a>.</p>
+    <label class="check"><input id="agree" type="checkbox"> I have read this and I agree to this processing.</label>
+    <button id="get" type="button" disabled>Show my token</button>
+  </section>
+  <section id="after" hidden>
+    <p>Your token. It is shown once, on this page, and the link you used stops working now.</p>
+    <code id="token" class="token"></code>
+    <button id="copy" type="button">Copy</button>
+    <p>Store it in a password manager now. Whoever holds it can act as you. Do not paste it into a chat or a shared document.</p>
+    <p><button id="open" type="button">Open the upload page with this token</button></p>
+    <p class="hint">The upload page keeps the token in this browser tab only.</p>
+  </section>
+  <p id="msg" class="msg" role="status"></p>
+</main>
+<footer class="hint"><a href="/imprint">Imprint</a> · <a href="/privacy">Privacy</a></footer>
+<script src="/claim.js"></script>
+</body>
+</html>

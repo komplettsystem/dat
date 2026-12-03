@@ -1,0 +1,51 @@
+{
+  "name": "meta_parking_type",
+  "kind": "closed",
+  "description": "Values of the home listing field parking_type (commerce only).",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/real-estate-ads/get-started.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [],
+  "values": {
+    "garage": [
+      "garage parking",
+      "tiefgarage",
+      "box auto",
+      "cochera"
+    ],
+    "street": [
+      "street parking",
+      "straße",
+      "strasse",
+      "rue",
+      "strada",
+      "calle"
+    ],
+    "off-street": [
+      "off street",
+      "offstreet",
+      "off-street parking",
+      "stellplatz",
+      "parking privé",
+      "posto auto privato",
+      "aparcamiento privado"
+    ],
+    "other": [
+      "sonstige",
+      "autre",
+      "altro",
+      "otro"
+    ],
+    "none": [
+      "no",
+      "no parking",
+      "keine",
+      "aucun",
+      "nessuno",
+      "ninguno"
+    ]
+  }
+}

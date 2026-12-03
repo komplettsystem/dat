@@ -1,0 +1,79 @@
+{
+  "name": "meta_vehicle_offer_fuel_type",
+  "kind": "closed",
+  "description": "Fuel type of the vehicle in the automotive model ads feed.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/auto-ads/reference.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The spec lists both Gasoline and Petrol as values; which one a customer's generic petrol maps to is not stated. English petrol maps to Petrol, the other spellings to Gasoline; this split is a guess.",
+    "The pixel parameter list on the model ads guide writes PLUGIN_HYBRID in capitals; the feed field table spelling PlugIn_Hybrid is used."
+  ],
+  "values": {
+    "Diesel": [
+      "diesel fuel",
+      "gasóleo",
+      "gasolio"
+    ],
+    "Electric": [
+      "electric vehicle",
+      "ev",
+      "elektro",
+      "elektrisch",
+      "électrique",
+      "electrique",
+      "elettrico",
+      "eléctrico",
+      "electrico"
+    ],
+    "Gasoline": [
+      "gas",
+      "benzin",
+      "benzina",
+      "essence",
+      "gasolina",
+      "otto"
+    ],
+    "Flex": [
+      "flex fuel",
+      "flexfuel",
+      "flex-fuel"
+    ],
+    "Hybrid": [
+      "hybrid electric",
+      "hybride",
+      "ibrido",
+      "híbrido",
+      "hibrido"
+    ],
+    "Petrol": [],
+    "PlugIn_Hybrid": [
+      "plug-in hybrid",
+      "plugin hybrid",
+      "plug in hybrid",
+      "plug-in-hybrid",
+      "phev",
+      "hybride rechargeable",
+      "ibrido plug-in",
+      "híbrido enchufable",
+      "plug-in-hybrid elektro"
+    ],
+    "Other": [
+      "sonstige",
+      "sonstiges",
+      "andere",
+      "autre",
+      "altro",
+      "otro"
+    ],
+    "None": [
+      "keine",
+      "aucun",
+      "nessuno",
+      "ninguno"
+    ]
+  }
+}

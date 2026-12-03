@@ -1,0 +1,549 @@
+{
+  "schema": "google_vehicle_ads",
+  "vertical": "vehicle",
+  "kind": "catalog",
+  "family": "google",
+  "description": "Google Merchant Center vehicle ads data source (vehicle listings): the vehicle ads data source specification plus the 25 vehicle-specific attribute pages.",
+  "sources": [
+    {
+      "url": "https://support.google.com/merchants/answer/11192663",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15174112",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156166",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156475",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156980",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156981",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14156068",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14157085",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14543580",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14546149",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14546146",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14546138",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14152816",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14154094",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14154510",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14154171",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14154511",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14154176",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14592783",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/14869021",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15162033",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15162232",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15957154",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15957326",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15957626",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/15956630",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/17035779",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/13528839",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://support.google.com/merchants/answer/11190480",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The common attributes (id, title, link, image_link, price, brand, condition, color, description, custom labels, destinations) were taken from the vehicle ads data source specification table (answer 11192663), not from their retail attribute pages (for example 6324405, 6324416, 6324351, 6324469), which were not fetched.",
+    "The data source specification page was read up to character 38600 of 41770; the rest is page chrome. The vehicle_fulfillment, vehicle_price_type and installment attribute pages were read only in part (first 4,000 to 5,000 characters of the body), so later notes on those pages may be missing.",
+    "condition: the specification writes `Used` and `New` (capitalised) while retail values are lower case; the vocabulary uses lower case. Whether Google reads these values case-insensitively is not stated on the fetched pages. The condition attribute page itself was not fetched.",
+    "certification sub-attributes were taken from the retail certification page (answer 13528839, first part only); the vehicle specification names only 'Group attribute'. The vehicle-specific certification values (ADEME, BMWK) were not read from their own pages (answers 16567985, 16569641).",
+    "The older Content API page (answer 11190480) conflicts with the newer pages on three value lists (body_style has only 10 values, vehicle_price_type lacks vehicle_base_price, vehicle_fulfillment has ship_to_store, engine lacks petrol/lpg/methane/natural_gas/plug-in_hybrid/other). The newer attribute pages and the data source specification were followed.",
+    "Number-plus-unit patterns (mileage, fuel consumption, CO2, energy consumption, electric range, mileage_allowance) were written by the author from the units and examples on the pages; the pages give no regular expressions. installment.apr and installment.total_amount types are inferred from the sub-attribute descriptions.",
+    "Link and tracking-URL fields (link_template, mobile_link_template, ads_redirect) are typed string because they contain the literal placeholder {store_code}.",
+    "The retail-only attributes of the product data specification that vehicle ads do not list (for example gtin, mpn, availability values other than build_to_order, shipping, return) were left out; the page says 'Vehicle ads generally don't have availability as an attribute'.",
+    "Build-to-order details (answer 17231734) and the low mileage annotation (answer 16275915) were not fetched."
+  ],
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true,
+      "description": "Your product's unique identifier. Can be an internal stock number or the VIN. In the EEA and UK it must also appear on the vehicle's landing page. Must be unique."
+    },
+    "availability": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for build-to-order vehicle offers only; omit otherwise.",
+      "description": "Only for build-to-order offers: the value build_to_order. Omit it for other vehicle offers.",
+      "vocabulary": "google_vehicle_availability"
+    },
+    "google_product_category": {
+      "type": "string",
+      "required": true,
+      "description": "Google product category: 916 Cars, Trucks & Vans; 920 Recreational Vehicles; 4243 Travel Trailers; 3018 ATVs & UTVs (US only).",
+      "vocabulary": "google_product_category",
+      "note": "Only these four categories are supported for vehicle ads."
+    },
+    "vehicle_fulfillment.option": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Marked Required in the data source specification; the attribute page says Required for online offers and optional for in-store offers that use the top-level store_code.",
+      "description": "Vehicle fulfillment: in_store or online. The attribute can be repeated up to 3 times per offer, once per option.",
+      "vocabulary": "google_vehicle_fulfillment_option",
+      "repeated": true,
+      "note": "Group attribute vehicle_fulfillment. Online fulfillment is a beta feature for build-to-order offers with national delivery. Text-feed example in_store:1111."
+    },
+    "vehicle_fulfillment.store_code": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required if option is in_store.",
+      "description": "Vehicle fulfillment: store code(s) for in-store fulfillment, up to 500 separated by a colon.",
+      "max_length": 64,
+      "repeated": true
+    },
+    "title": {
+      "type": "string",
+      "required": false,
+      "description": "Specific title for the vehicle. Generated automatically from other attributes; dealers can list it but it won't be used."
+    },
+    "product_type": {
+      "type": "string",
+      "required": false,
+      "description": "Your own product categorization system."
+    },
+    "VIN": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for each vehicle ad; optional in France, Germany, Italy, Japan, Spain, Netherlands and the United Kingdom and for build-to-order offers (then submit id).",
+      "description": "Vehicle Identification Number, a unique identifier for each vehicle, up to 17 characters. Must be unique in the data source.",
+      "max_length": 17,
+      "note": "Technical name VIN; the XML example uses <g:vin>. Required also for ATV, RV and travel trailer categories."
+    },
+    "store_code": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for in-store offers.",
+      "description": "Unique alphanumeric identifier for each dealership. Case-sensitive; must match the store codes in your Business Profile.",
+      "repeated": true
+    },
+    "image_link": {
+      "type": "url",
+      "required": true,
+      "description": "Single image of the specific vehicle: the URL of your main vehicle image."
+    },
+    "additional_image_link": {
+      "type": "url",
+      "required": false,
+      "description": "Up to 10 additional images of the specific vehicle, for example from different angles.",
+      "repeated": true
+    },
+    "link_template": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for in-store offers.",
+      "description": "Link to the specific vehicle description page (VDP) including the {store_code} ValueTrack parameter, written as the literal text {store_code}.",
+      "note": "URL template, for example http://mikemart.com/123?store={store_code}."
+    },
+    "link": {
+      "type": "url",
+      "required": false,
+      "required_when": "Required for online offers.",
+      "description": "Link to the specific vehicle description page (VDP) on your desktop site."
+    },
+    "mobile_link_template": {
+      "type": "string",
+      "required": false,
+      "description": "Link to the VDP for mobile devices, including the {store_code} ValueTrack parameter.",
+      "note": "URL template."
+    },
+    "mobile_link": {
+      "type": "url",
+      "required": false,
+      "description": "Link to the VDP for mobile devices."
+    },
+    "ads_redirect": {
+      "type": "string",
+      "required": false,
+      "description": "Like link_template but can include ads tracking parameters and the {store_code} ValueTrack parameter.",
+      "note": "URL template, for example https://tracking.example.com?product=sports-car&store={store_code}&src=google&param=abc."
+    },
+    "price": {
+      "type": "money",
+      "required": true,
+      "description": "The selling price shown on the ad, number plus ISO 4217 currency. Meaning differs by country (US: price any consumer can pay excluding required government charges; Japan: vehicle base price; UK: all taxes and non-optional charges). For lease-only offers with no cash price, set 0."
+    },
+    "vehicle_price_type": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for new cars in Australia, Canada and Japan and used cars in Australia and Japan; leave blank elsewhere.",
+      "description": "Describes the kind of price in `price`: all_in_price, drive_away_price, estimated_drive_away_price, excluding_government_charges_price or vehicle_base_price.",
+      "vocabulary": "google_vehicle_price_type"
+    },
+    "vehicle_msrp": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required for new cars (optional in Canada and for used cars).",
+      "description": "Manufacturer Suggested Retail Price for the vehicle in its current configuration. Must be greater than 0.00 for new cars."
+    },
+    "vehicle_all_in_price": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required for new cars in Canada; optional for used cars.",
+      "description": "The all-in advertised price, including accessories, environmental levies, extra warranty, fuel, freight, PDI and dealer fees; excludes sales tax, licensing, trade-in and financing costs. Canada only."
+    },
+    "installment.months": {
+      "type": "integer",
+      "required": false,
+      "description": "Installment: the number of monthly payments.",
+      "note": "Group attribute installment: installment-based pricing for purchase or lease. Not available in Australia. Available in Canada, France, Germany, Italy, Japan, Netherlands, Spain, United Kingdom and United States. All sub-attributes must be submitted in English only."
+    },
+    "installment.amount": {
+      "type": "money",
+      "required": false,
+      "description": "Installment: the monthly payment amount (ISO 4217)."
+    },
+    "installment.apr": {
+      "type": "number",
+      "required": false,
+      "required_when": "Required in some countries.",
+      "description": "Installment: annual percentage rate as a decimal number where 2.00 represents 2%."
+    },
+    "installment.downpayment": {
+      "type": "money",
+      "required": false,
+      "description": "Installment: the upfront payment required (ISO 4217). Defaults to 0."
+    },
+    "installment.credit_type": {
+      "type": "enum",
+      "required": false,
+      "description": "Installment: finance (default) or lease.",
+      "vocabulary": "google_credit_type"
+    },
+    "installment.total_amount": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required in Spain and Italy when credit_type is finance.",
+      "description": "Installment: the total amount of credit or total amount owed, depending on regional requirements (ISO 4217)."
+    },
+    "installment.mileage_allowance": {
+      "type": "string",
+      "required": false,
+      "description": "Installment: the maximum distance the vehicle can be driven per year under the contract without extra charges, integer plus unit (km or miles). Germany only.",
+      "pattern": "^\\d+ ?(km|KM|Km|miles|MILES|Miles)$",
+      "note": "Unit format assumed to follow the mileage attribute; the installment page states 'Number (Integer) and Unit (km or miles)'."
+    },
+    "condition": {
+      "type": "enum",
+      "required": true,
+      "description": "The condition of the vehicle: new or used.",
+      "vocabulary": "google_vehicle_condition"
+    },
+    "certified_pre-owned": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the car is OEM certified pre-owned (yes or no).",
+      "vocabulary": "google_yes_no"
+    },
+    "brand": {
+      "type": "string",
+      "required": true,
+      "description": "The name of the company that manufactured the vehicle."
+    },
+    "model": {
+      "type": "string",
+      "required": true,
+      "description": "Model of the car without trim specifics, for example Silverado 1500.",
+      "max_length": 150
+    },
+    "trim": {
+      "type": "string",
+      "required": false,
+      "description": "Trim of the model, for example S, SV, SL, 1LT. Don't include the model.",
+      "max_length": 150
+    },
+    "year": {
+      "type": "integer",
+      "required": false,
+      "required_when": "Required for all vehicle ads; optional in France, Italy, Spain and Germany.",
+      "description": "Model year, a 4-digit integer."
+    },
+    "mileage": {
+      "type": "string",
+      "required": true,
+      "description": "Number of miles or kilometers on the vehicle, integer plus unit (Km/KM/km or Miles/MILES/miles). For new cars 0 km or 0 miles is acceptable.",
+      "pattern": "^\\d+ ?(Km|KM|km|Miles|MILES|miles)$"
+    },
+    "color": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required; optional for build-to-order offers.",
+      "description": "OEM-specified exterior color, text. Up to 3 colors separated by ' / '."
+    },
+    "vehicle_option": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for free vehicle ads; optional otherwise.",
+      "description": "List of installed options or features, for example Leatherette Seats, Rear View Camera. Up to 200 values of 256 characters.",
+      "max_length": 256,
+      "repeated": true
+    },
+    "body_style": {
+      "type": "enum",
+      "required": false,
+      "description": "The vehicle's body style.",
+      "vocabulary": "google_vehicle_body_style"
+    },
+    "engine": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for vehicle ads listed in Germany, Italy and Spain; optional elsewhere.",
+      "description": "The vehicle's engine type.",
+      "vocabulary": "google_vehicle_engine"
+    },
+    "description": {
+      "type": "string",
+      "required": false,
+      "description": "Free text: seller notes and installed options, for example single owner."
+    },
+    "custom_label_0": {
+      "type": "string",
+      "required": false,
+      "description": "Custom label for filters, reporting and bidding in Ads campaigns (for example make, model, year). Not shown to users.",
+      "note": "Up to 5 custom labels (custom_label_0 to custom_label_4)."
+    },
+    "custom_label_1": {
+      "type": "string",
+      "required": false,
+      "description": "Custom label for filters, reporting and bidding in Ads campaigns (for example make, model, year). Not shown to users."
+    },
+    "custom_label_2": {
+      "type": "string",
+      "required": false,
+      "description": "Custom label for filters, reporting and bidding in Ads campaigns (for example make, model, year). Not shown to users."
+    },
+    "custom_label_3": {
+      "type": "string",
+      "required": false,
+      "description": "Custom label for filters, reporting and bidding in Ads campaigns (for example make, model, year). Not shown to users."
+    },
+    "custom_label_4": {
+      "type": "string",
+      "required": false,
+      "description": "Custom label for filters, reporting and bidding in Ads campaigns (for example make, model, year). Not shown to users."
+    },
+    "included_destination": {
+      "type": "enum",
+      "required": false,
+      "description": "Include the offer in additional destinations beyond your data source settings. Supported value: vehicle_ads.",
+      "values": [
+        "vehicle_ads"
+      ]
+    },
+    "excluded_destination": {
+      "type": "enum",
+      "required": false,
+      "description": "Prevent the offer from appearing in certain destinations. Supported value: vehicle_ads.",
+      "values": [
+        "vehicle_ads"
+      ]
+    },
+    "date_first_registered": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for used vehicles in France, Italy, Spain and Germany; optional elsewhere.",
+      "description": "The year and month the vehicle was first registered (YYYY-MM, or YYYY in Japan).",
+      "max_length": 25,
+      "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$"
+    },
+    "fuel_consumption": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for new cars in Germany, Italy, Spain and Netherlands when engine is gasoline, diesel, hybrid or plug-in hybrid.",
+      "description": "Fuel consumed in liters to travel 100 km (kg/100km for natural gas engines), combined test cycle; for plug-in hybrids the combined weighted value. Example 6.2 l/100km (lowercase L).",
+      "pattern": "^\\d+(\\.\\d+)? ?(l|kg)/100km$"
+    },
+    "fuel_consumption_discharged_battery": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required in Germany when engine is plug-in hybrid and condition is new; optional when used.",
+      "description": "Fuel consumed per 100 km when the hybrid battery is discharged. Example 6.2 l/100km. Only for plug-in hybrids.",
+      "pattern": "^\\d+(\\.\\d+)? ?(l|kg)/100km$"
+    },
+    "co2_emissions": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for new cars in Germany, Italy, Spain and Netherlands.",
+      "description": "CO2 emissions in g/km, combined test cycle. Example 120 g/km; enter 0 g/km for electric engines.",
+      "pattern": "^\\d+(\\.\\d+)? ?g/km$"
+    },
+    "energy_consumption": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for new cars in Germany, Italy, Spain and Netherlands when engine is electric or plug-in hybrid.",
+      "description": "Energy consumption, combined test cycle, number plus kWh/100km. Example 17.2 kWh/100km.",
+      "pattern": "^\\d+(\\.\\d+)? ?kWh/100km$"
+    },
+    "electric_range": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required for new cars in Germany when engine is electric or plug-in hybrid; optional when used.",
+      "description": "Electric range, integer plus unit (km or miles); for plug-in hybrids the Equivalent All Electric Range per the local regulator. Example 484 KM.",
+      "pattern": "^\\d+ ?(Km|KM|km|Miles|MILES|miles)$"
+    },
+    "certification.certification_authority": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required in Germany for new cars, used cars with less than 1,000 km, or used cars registered within the last 8 months.",
+      "description": "Certification: the authority that issued the emissions certification (for example BMWK for Germany or ADEME for France).",
+      "repeated": true,
+      "note": "Group attribute certification. Vehicle example: ADEME:Vehicle_CO2_Class:C."
+    },
+    "certification.certification_name": {
+      "type": "string",
+      "required": false,
+      "required_when": "Required together with certification_authority.",
+      "description": "Certification: the name of the certification.",
+      "repeated": true
+    },
+    "certification.certification_code": {
+      "type": "string",
+      "required": false,
+      "required_when": "Sometimes required.",
+      "description": "Certification: the code of the certification.",
+      "repeated": true
+    },
+    "certification.certification_value": {
+      "type": "string",
+      "required": false,
+      "required_when": "Sometimes required.",
+      "description": "Certification: the value of the certification, for example the class C in ADEME:Vehicle_CO2_Class:C.",
+      "repeated": true
+    },
+    "certification.certification_label_link": {
+      "type": "url",
+      "required": false,
+      "required_when": "Sometimes required.",
+      "description": "Certification: URL to a label related to the certification.",
+      "repeated": true
+    },
+    "certification.certification_document_link": {
+      "type": "url",
+      "required": false,
+      "required_when": "Sometimes required.",
+      "description": "Certification: URL to a document related to the certification.",
+      "repeated": true
+    },
+    "emissions_standard": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required for new cars in Italy.",
+      "description": "Emission standard associated with the CO2 emissions value.",
+      "vocabulary": "google_vehicle_emissions_standard"
+    },
+    "vehicle_expenses": {
+      "type": "money",
+      "required": false,
+      "required_when": "Required in Japan for used vehicles.",
+      "description": "Miscellaneous expenses including insurance, registration fees and more."
+    },
+    "vehicle_category": {
+      "type": "enum",
+      "required": false,
+      "description": "The vehicle category: kei_jidosha (light vehicles, engines up to about 660 cc), futsu_sha (660-2000 cc and others) or ogata_sha (large vehicles). Japan only.",
+      "vocabulary": "google_vehicle_category"
+    },
+    "warranty.duration": {
+      "type": "integer",
+      "required": false,
+      "description": "Warranty: the length of the vehicle's warranty in months. For unlimited mileage based on a time frame only, give the duration and leave mileage blank.",
+      "note": "Group attribute warranty, optional and only available in Japan; when not specified it equals 'No warranty'. Text-feed header warranty(duration:mileage), example value 36:30000 km."
+    },
+    "warranty.duration_unit": {
+      "type": "enum",
+      "required": false,
+      "description": "Warranty: the unit of the duration. For vehicle ads it is month; defaults to month if unspecified.",
+      "vocabulary": "google_warranty_duration_unit"
+    },
+    "warranty.mileage": {
+      "type": "integer",
+      "required": false,
+      "description": "Warranty: the mileage of the warranty coverage in kilometers."
+    },
+    "vehicle_mandatory_inspection_included": {
+      "type": "enum",
+      "required": false,
+      "required_when": "Required in Japan for used vehicles.",
+      "description": "Whether the vehicle is sold with mandatory inspection and maintenance performed before delivery (yes or no). Shown in Japan as 'regular inspection maintenance included'.",
+      "vocabulary": "google_yes_no"
+    }
+  }
+}

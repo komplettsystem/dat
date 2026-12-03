@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for an invitation</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <h1>Ask for an invitation</h1>
+  <section id="ask">
+    <p>Leave your email address. If your request is accepted, you get a one-time link that shows you your access token. The link is sent by hand, so it can take a few days.</p>
+    <label for="email">Email address</label>
+    <input id="email" type="text" inputmode="email" autocomplete="email" spellcheck="false" maxlength="254">
+    <div class="trap" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button id="send" type="button">Ask for an invitation</button>
+    <p id="msg" class="msg" role="status"></p>
+    <p class="hint">What is kept: your address, and the time of your request, for at most {{days}} days. It is used only to send you the invitation, and it is deleted as soon as your request has been handled. Nothing is sent to you automatically, and this page sets no cookies and stores nothing in your browser. Your network address is held in memory for an hour, to limit how often one visitor can ask, and is not written to disk.</p>
+  </section>
+  <p><a href="/">I already have a token</a></p>
+</main>
+<footer class="hint"><a href="/imprint">Imprint</a> · <a href="/privacy">Privacy</a></footer>
+<script src="/request.js"></script>
+</body>
+</html>

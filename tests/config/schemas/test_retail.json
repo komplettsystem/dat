@@ -1,0 +1,64 @@
+{
+ "schema": "test_retail",
+ "vertical": "retail",
+ "kind": "catalog",
+ "family": "own",
+ "description": "Small retail schema for tests.",
+ "fields": {
+  "id": {
+   "type": "string",
+   "required": true,
+   "description": "Unique product id (SKU)."
+  },
+  "title": {
+   "type": "string",
+   "required": true,
+   "description": "Product name shown to shoppers."
+  },
+  "price": {
+   "type": "number",
+   "required": true,
+   "description": "Current price as a number, no currency symbol."
+  },
+  "currency": {
+   "type": "enum",
+   "vocabulary": "test_currency",
+   "required": true,
+   "description": "ISO currency code."
+  },
+  "availability": {
+   "type": "enum",
+   "vocabulary": "test_availability",
+   "required": true,
+   "description": "Can the product be bought now."
+  },
+  "link": {
+   "type": "url",
+   "required": true,
+   "description": "Product page URL."
+  },
+  "color": {
+   "type": "string",
+   "required": false,
+   "description": "Colour name such as red or navy blue. Never a size or a number.",
+   "lookup": "test_colors"
+  },
+  "stock_quantity": {
+   "type": "integer",
+   "required": false,
+   "description": "Units in stock."
+  },
+  "material": {
+   "type": "string",
+   "required": false,
+   "lookup": "test_materials",
+   "description": "Main material."
+  },
+  "category": {
+   "type": "string",
+   "required": false,
+   "vocabulary": "test_categories",
+   "description": "Product category from the standard taxonomy."
+  }
+ }
+}

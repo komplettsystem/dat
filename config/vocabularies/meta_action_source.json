@@ -1,0 +1,79 @@
+{
+  "name": "meta_action_source",
+  "kind": "closed",
+  "description": "Values of the Conversions API action_source: where the conversion happened.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "Spellings other than the canonical values are customer-spelling guesses, not taken from the documentation."
+  ],
+  "values": {
+    "email": [
+      "e-mail",
+      "mail"
+    ],
+    "website": [
+      "web",
+      "site",
+      "online",
+      "webshop",
+      "web shop",
+      "browser",
+      "onlineshop"
+    ],
+    "app": [
+      "mobile app",
+      "ios",
+      "android",
+      "mobile"
+    ],
+    "phone_call": [
+      "phone call",
+      "phone",
+      "call",
+      "telefon",
+      "téléphone",
+      "telephone"
+    ],
+    "chat": [
+      "sms",
+      "messaging app",
+      "online chat",
+      "live chat"
+    ],
+    "physical_store": [
+      "physical store",
+      "store",
+      "in store",
+      "in-store",
+      "offline",
+      "pos",
+      "retail store",
+      "filiale",
+      "ladengeschäft",
+      "magasin"
+    ],
+    "system_generated": [
+      "system generated",
+      "system",
+      "automatic",
+      "auto",
+      "recurring",
+      "renewal"
+    ],
+    "business_messaging": [
+      "business messaging",
+      "messenger",
+      "instagram dm"
+    ],
+    "other": [
+      "unknown",
+      "sonstige",
+      "autre"
+    ]
+  }
+}

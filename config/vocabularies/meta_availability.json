@@ -1,0 +1,75 @@
+{
+  "name": "meta_availability",
+  "kind": "closed",
+  "description": "Values of the retail catalog field availability.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/commerce-platform/catalog/fields.md",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "url": "https://www.facebook.com/business/help/120325381656392",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "`preorder` is accepted only for eligible preorder integrations (fields page). The Business Help Center page lists only in stock and out of stock."
+  ],
+  "values": {
+    "in stock": [
+      "instock",
+      "in_stock",
+      "available",
+      "yes",
+      "y",
+      "true",
+      "1",
+      "auf lager",
+      "lagernd",
+      "verfügbar",
+      "verfuegbar",
+      "en stock",
+      "disponible",
+      "disponibile",
+      "in magazzino",
+      "a magazzino",
+      "en existencia"
+    ],
+    "out of stock": [
+      "outofstock",
+      "out_of_stock",
+      "sold out",
+      "soldout",
+      "unavailable",
+      "not available",
+      "no",
+      "n",
+      "false",
+      "0",
+      "ausverkauft",
+      "nicht auf lager",
+      "nicht verfügbar",
+      "nicht verfuegbar",
+      "épuisé",
+      "epuise",
+      "rupture de stock",
+      "non disponible",
+      "esaurito",
+      "non disponibile",
+      "agotado",
+      "sin stock",
+      "no disponible"
+    ],
+    "preorder": [
+      "pre-order",
+      "pre order",
+      "vorbestellung",
+      "vorbestellbar",
+      "précommande",
+      "precommande",
+      "preordine",
+      "pre-ordine",
+      "preventa"
+    ]
+  }
+}

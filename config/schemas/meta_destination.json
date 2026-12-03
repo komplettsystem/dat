@@ -1,0 +1,190 @@
+{
+  "schema": "meta_destination",
+  "vertical": "destination",
+  "kind": "catalog",
+  "family": "meta",
+  "description": "Meta destination ads feed: one row per destination.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/destination-ads/catalog.md",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "unverified": [
+    "The localized-catalog variant of the destination fields (catalog reference, #loc-cat-destination) was not fetched.",
+    "address.addr1 is the top-level addr1 in the spec's address table; its required flag is not stated."
+  ],
+  "fields": {
+    "destination_id": {
+      "type": "string",
+      "required": true,
+      "description": "Your unique identifier for the destination within the catalog; matched with content_ids in destination app and pixel events. Avoid spaces.",
+      "max_length": 100
+    },
+    "address.addr1": {
+      "type": "string",
+      "required": false,
+      "description": "Street address of the destination."
+    },
+    "address.city": {
+      "type": "string",
+      "required": true,
+      "description": "City where the destination is located."
+    },
+    "address.region": {
+      "type": "string",
+      "required": true,
+      "description": "State, county, region or province for the destination."
+    },
+    "address.postal_code": {
+      "type": "string",
+      "required": false,
+      "description": "Postal or zip code for the destination.",
+      "required_when": "Required unless the country has no postal code system."
+    },
+    "address.country": {
+      "type": "string",
+      "required": true,
+      "description": "Country of the destination.",
+      "vocabulary": "iso_country",
+      "note": "The spec example is United States; the accepted forms were not checked."
+    },
+    "address.city_id": {
+      "type": "string",
+      "required": false,
+      "description": "Value to use in the deep link URL (template_url) in the universal creative."
+    },
+    "image[0].url": {
+      "type": "url",
+      "required": true,
+      "description": "URL of the destination image; JPG, GIF or PNG, up to 20 images (image[0].url, image[1].url ...), each up to 4 MB; minimum 500 x 500 px.",
+      "repeated": true
+    },
+    "image[0].tag[0]": {
+      "type": "string",
+      "required": false,
+      "description": "Tag that shows what is in the image; several tags per image are allowed (image[0].tag[0], image[0].tag[1] ...). INSTAGRAM_STANDARD_PREFERRED marks the default Instagram image and is case-sensitive.",
+      "repeated": true
+    },
+    "url": {
+      "type": "url",
+      "required": true,
+      "description": "Link to the external site where the destination page can be viewed. A URL on ad level takes precedence."
+    },
+    "type": {
+      "type": "string",
+      "required": true,
+      "description": "Type of destination, such as beach, city, food, sightseeing, culture, history, shopping, museum, nature, mountain, hiking; up to 20 types per destination.",
+      "repeated": true
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Most common name of the destination."
+    },
+    "neighborhood": {
+      "type": "string",
+      "required": false,
+      "description": "One or more neighborhoods for the destination, up to 20.",
+      "repeated": true
+    },
+    "latitude": {
+      "type": "number",
+      "required": false,
+      "description": "Latitude of the destination."
+    },
+    "longitude": {
+      "type": "number",
+      "required": false,
+      "description": "Longitude of the destination."
+    },
+    "description": {
+      "type": "string",
+      "required": false,
+      "description": "Short paragraph describing the destination.",
+      "max_length": 5000
+    },
+    "price": {
+      "type": "money",
+      "required": false,
+      "description": "Lowest or average price for this destination, specified with currency."
+    },
+    "price_change": {
+      "type": "integer",
+      "required": false,
+      "description": "Price change in percent: 0 no change, -10 a 10% drop, 20 a 20% increase."
+    },
+    "applink": {
+      "type": "json",
+      "required": false,
+      "description": "Deep link to the item's page in your mobile app (App Links): ios_url, ios_app_store_id, ios_app_name, iphone_*, ipad_*, android_url, android_package, android_app_name."
+    },
+    "status": {
+      "type": "enum",
+      "required": false,
+      "description": "Whether the item is active or archived in your catalog; only active items can be seen in ads, shops or other channels. Items are active by default. Formerly visibility.",
+      "vocabulary": "meta_status"
+    },
+    "internal_label": {
+      "type": "string",
+      "required": false,
+      "description": "Internal labels to filter items when you create product sets; each label in single quotes, separated by commas. Up to 5,000 labels per item, 110 characters per label. Formerly product_tags.",
+      "repeated": true
+    },
+    "custom_label_0": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_1": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_2": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_3": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_label_4": {
+      "type": "string",
+      "required": false,
+      "description": "Custom text field to filter items by when you create sets.",
+      "max_length": 100
+    },
+    "custom_number_0": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_1": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_2": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_3": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    },
+    "custom_number_4": {
+      "type": "integer",
+      "required": false,
+      "description": "Custom number field to filter items by number ranges when you create sets; whole numbers between 0 and 4294967295."
+    }
+  }
+}
