@@ -9,7 +9,7 @@ AGENT_INSTRUCTIONS = """\
 
 This service maps a customer's file (Excel .xlsx, CSV, JSON, JSONL or parquet; text formats may also be .gz .bz2 .xz .zst) to a fixed target schema (product catalogs, events, leads) and gives back the transformed file. The first file with a new structure is mapped with a model; later files with the same columns run without one and cost nothing.
 
-An MCP client can use the same service at the address `/mcp` of this site, sending the customer's token as a bearer header.
+An MCP client can use the same service at the address `/mcp` of this site, sending the customer's token as a bearer header. Claude.ai, Claude Desktop and mobile app connectors cannot use it (they need an OAuth sign-in, which this service does not have); use the HTTP API there.
 
 ## The short way
 1. `usage`: your plan and what is left (GET /usage).
