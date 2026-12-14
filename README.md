@@ -1,6 +1,6 @@
 # data-transformer
 
-You send a file in whatever shape your systems export it. You get the same data back in the layout a channel expects: a Google Merchant or Meta product catalog, a GA4 or Meta event list, a list of leads, or a layout you describe yourself. You don't write the conversion and you don't keep it up to date.
+You send a file in whatever shape your systems export it. You get the same data back in the layout a channel expects: a Google Merchant or Meta product catalog, a GA4 or Meta event list, a list of leads, or a layout you describe yourself. You don't write the conversion, you don't keep it up to date, and you need no technical knowledge to use it.
 
 ## The problem it solves
 
