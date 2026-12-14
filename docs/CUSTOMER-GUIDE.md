@@ -1,6 +1,8 @@
 # Sending your data: a guide for customers
 
-This guide is for people who use the service, not for people who run it. You do not need a username or a password. You identify yourself with a token, which is a long secret code that we give you once. When the guide says "we", it means the people who run the service.
+Send a file in the layout your system exports (a product catalog, events, leads) and get it back in the layout a channel needs, for example Google Merchant or a Meta product catalog. A model works out the mapping for the first file with a new layout; later files with the same columns run on fixed rules, with no model cost. The quickest way to start is the upload page ([Way 0](#way-0-the-upload-page-the-easiest)).
+
+This guide is for people who use the service, not for people who run it. You do not need a username or a password: you identify yourself with a token, a long secret code that we give you once. When the guide says "we", it means the people who run the service.
 
 ## What we give you
 
